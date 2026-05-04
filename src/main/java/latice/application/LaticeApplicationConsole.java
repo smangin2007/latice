@@ -29,6 +29,8 @@ public class LaticeApplicationConsole {
 		rack2.initTiles();
 		
 		rack1.toString();
+		
+		
 	}
 
 }
