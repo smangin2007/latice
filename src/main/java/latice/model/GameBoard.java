@@ -15,7 +15,7 @@ public class GameBoard {
 			return board;
 		}
 
-		public boolean isDiscAt(Position position) {
+		public boolean isSquareAt(Position position) {
 			return board.get(position) != null;
 		}
 
@@ -24,7 +24,7 @@ public class GameBoard {
 		}
 
 		public boolean put(Position position, Square square) {
-			if (this.isDiscAt(position)) {
+			if (this.isSquareAt(position)) {
 				return false;
 			} else {
 				board.put(position, square);
@@ -36,15 +36,15 @@ public class GameBoard {
 			board.clear();
 		}
 
-		public int howManyDiscsOnBoard() {
+		public int howManySquaresOnBoard() {
 			return board.size();
 		}
 
-		public Square discAt(Position position) {
+		public Square squareAt(Position position) {
 			return board.get(position);
 		}
 
-		public Square removeDiscAt(Position position) {
+		public Square removeSquareAt(Position position) {
 			return board.remove(position);
 			
 		}
