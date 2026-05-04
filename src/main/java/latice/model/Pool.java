@@ -30,7 +30,7 @@ public class Pool {
         if (allTiles.isEmpty()) {
             return null;
         }
-        return allTiles.getFirst();
+        return allTiles.removeFirst();
     }
 	
 	//public void initTiles(TileBag tileBag, int nb_Pools, int poolIndex) {
