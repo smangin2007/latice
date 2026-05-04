@@ -7,8 +7,6 @@ public class Rack {
 	private ArrayList<Tile> tiles;
 	private Pool pool;
 	
-	
-	
 	public Rack(ArrayList<Tile> tiles, Pool pool) {
 		this.tiles = tiles;
 		this.pool = pool;
