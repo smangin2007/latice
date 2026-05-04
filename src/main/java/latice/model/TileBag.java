@@ -35,7 +35,7 @@ public class TileBag {
 		 for (i=0; i < nb_Pools;i++) {
 			 	pools.add(new ArrayList<Tile>());
 		 	}
-		 for (i=0; i < allTiles.size();i++) {
+		 for (i=0; i < allTiles.size()/nb_Pools;i++) {
 			 	for (ArrayList<Tile> pool : pools) {
 			 		pool.add(allTiles.removeFirst());
 			 	}
