@@ -1,9 +1,9 @@
 package latice.model;
 
 public enum SquareType {
-	NORMAL("\uD83C\uDF19"), 
+	NORMAL(""), 
 	SUN("\u2600\uFE0F"), 
-	MOON("");
+	MOON("\uD83C\uDF19");
 	
 	private final String ascii;
 
