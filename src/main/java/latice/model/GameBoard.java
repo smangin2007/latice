@@ -40,7 +40,7 @@ public class GameBoard {
 		
 		public void initMoonSquares(){
 			//TODO refacto enum ? set ?
-			this.put(new Position(9,5), new Square(SquareType.MOON));
+			this.put(new Position(5,5), new Square(SquareType.MOON));
 		}
 		
 		public boolean isSquareAt(Position position) {
@@ -86,9 +86,10 @@ public class GameBoard {
 				for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 					Position positionSearched = new Position(i,j);
 					if (board.containsKey(positionSearched)) {
-						squareToAscii = squareToAscii + "|" + board.get(positionSearched).ascii();
+						System.out.println(board.get(positionSearched));
+						squareToAscii = squareToAscii + "| " + board.get(positionSearched).ascii() + " ";
 					} else {
-						squareToAscii = squareToAscii + "|  ";
+						squareToAscii = squareToAscii + "|   ";
 					}
 				}
 				squareToAscii = squareToAscii + "|\n";

@@ -32,7 +32,8 @@ public class LaticeApplicationConsole {
 		rack1.toString();
 		
 		GameBoard gameBoard = new GameBoard();
-		
+		gameBoard.initMoonSquares();
+		gameBoard.initSunSquares();
 		System.out.println(gameBoard.toAscii());
 	}
 

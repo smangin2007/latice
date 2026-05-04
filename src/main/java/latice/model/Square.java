@@ -28,10 +28,16 @@ public class Square {
 	}
 
 	public String ascii() {
-		
+		System.out.println("a");
 		return type.ascii();
 		//return tile.getShape().ascii() + tile.getColor().ascii();
 	}
+
+	@Override
+	public String toString() {
+		return "Square [type=" + type + ", tile=" + tile + "]";
+	}
+	
 	
 	
 }
