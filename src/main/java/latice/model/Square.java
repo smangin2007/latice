@@ -28,7 +28,6 @@ public class Square {
 	}
 
 	public String ascii() {
-		System.out.println("a");
 		return type.ascii();
 		//return tile.getShape().ascii() + tile.getColor().ascii();
 	}

@@ -86,7 +86,6 @@ public class GameBoard {
 				for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 					Position positionSearched = new Position(i,j);
 					if (board.containsKey(positionSearched)) {
-						System.out.println(board.get(positionSearched));
 						squareToAscii = squareToAscii + "| " + board.get(positionSearched).ascii() + " ";
 					} else {
 						squareToAscii = squareToAscii + "|   ";
