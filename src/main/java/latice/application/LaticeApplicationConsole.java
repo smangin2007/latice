@@ -1,13 +1,35 @@
 package latice.application;
 
+import java.util.ArrayList;
+
+import latice.model.TileBag;
+import latice.model.Pool;
+import latice.model.Rack;
+
 public class LaticeApplicationConsole {
 
 	public static void main(String[] args) {
 		System.out.println("-----------------------------------------------------");
 		System.out.println("-- Bienvenue dans notre magnifique jeu de lattice! --");
 		System.out.println("-- développé par Thomas                            --");
-		System.out.println("-- et par Sacha                                    --");
+		System.out.println("-- et par Sacha et Julian                          --");
 		System.out.println("-----------------------------------------------------");
+		
+		TileBag tileBag = new TileBag();
+		
+		ArrayList<Pool> pools = tileBag.splitIntoPools(2);
+		
+		Pool pool1 = pools.getFirst();
+		Pool pool2 = pools.getFirst();
+		
+		Rack rack1 = new Rack(pool1);
+		Rack rack2 = new Rack(pool2);
+		
+		rack1.initTiles();
+		rack2.initTiles();
+		
+		System.out.println(rack1.toString());
+		
 	}
 
 }

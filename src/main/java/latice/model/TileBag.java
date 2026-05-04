@@ -29,18 +29,18 @@ public class TileBag {
 		Collections.shuffle(allTiles);
 	}
 	
-	public ArrayList<ArrayList<Tile>> splitIntoPools(Integer nb_Pools) {
+	public ArrayList<Pool> splitIntoPools(Integer nb_Pools) {
 		this.shuffle();
-		ArrayList<ArrayList<Tile>> pools = new ArrayList<ArrayList<Tile>>();
+		ArrayList<Pool> pools = new ArrayList<Pool>();
 		
 		int i;
 		for (i=0; i < nb_Pools;i++) {
-		 	pools.add(new ArrayList<Tile>());
+		 	pools.add(new Pool());
 		}
 		
 		for (i=0; i < allTiles.size()/nb_Pools;i++) {
-			for (ArrayList<Tile> pool : pools) {
-				pool.add(allTiles.removeFirst());
+			for (Pool pool : pools) {
+				pool.addTile(allTiles.removeFirst());
 			}
 		}
 		return pools;

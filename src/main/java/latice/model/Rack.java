@@ -4,7 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rack {
-	private List<Tile> tiles;
+	private ArrayList<Tile> tiles;
+	private Pool pool;
+	
+	
+	
+	public Rack(ArrayList<Tile> tiles, Pool pool) {
+		this.tiles = tiles;
+		this.pool = pool;
+	}
+
+	public Rack(Pool pool) {
+		this.tiles = new ArrayList<Tile>();
+		this.pool = pool;
+	}
 	
 	public void addTile(Tile tile) {
 		tiles.add(tile);
@@ -22,8 +35,17 @@ public class Rack {
 		tiles.clear();
 	}
 	
-	public void initTiles(TileBag tileBag, int nb_Pools, int rackIndex) {
-		List<ArrayList<Tile>> pools = tileBag.splitIntoPools(nb_Pools);
-		this.tiles = pools.get(rackIndex);
+	public void initTiles() {
+		int i;
+		for (i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
+			this.addTile(pool.drawTile());
+		}
 	}
+
+	@Override
+	public String toString() {
+		return "Rack [tiles=" + tiles + ", pool=" + pool + "]";
+	}
+	
+	
 }
