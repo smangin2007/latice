@@ -28,8 +28,7 @@ public class LaticeApplicationConsole {
 		rack1.initTiles();
 		rack2.initTiles();
 		
-		System.out.println(rack1.toString());
-		
+		rack1.toString();
 	}
 
 }

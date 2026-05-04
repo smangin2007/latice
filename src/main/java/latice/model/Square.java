@@ -20,4 +20,10 @@ public class Square {
 	public void placeTile(Tile tile) {
 		this.tile = tile;
 	}
+
+	public String ascii() {
+		return tile.getShape().ascii() + tile.getColor().ascii();
+	}
+	
+	
 }
