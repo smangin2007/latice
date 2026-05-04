@@ -18,6 +18,6 @@ public class Square {
 	}
 	
 	public void placeTile(Tile tile) {
-		// TODO
+		this.tile = tile;
 	}
 }
