@@ -1,0 +1,23 @@
+package latice.model;
+
+public class Square {
+	private SquareType type;
+	private Tile tile;
+	
+	public Square(SquareType type) {
+		this.type = type;
+		this.tile = null;
+	}
+	
+	public SquareType getType() {
+		return type;
+	}
+	
+	public Tile getTile() {
+		return tile;
+	}
+	
+	public void placeTile(Tile tile) {
+		// TODO
+	}
+}
