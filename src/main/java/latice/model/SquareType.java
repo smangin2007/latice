@@ -1,5 +1,7 @@
 package latice.model;
 
 public enum SquareType {
-	Normal, Sun, Moon
+	NORMAL, 
+	SUN, 
+	MOON
 }
