@@ -78,6 +78,7 @@ public class GameBoard {
 		}
 
 		public String toAscii() {
+			//TODO fix
 			int i;
 			int j;
 			String squareToAscii = Constants.DIVIDER_GAMEBOARD + "\n";
