@@ -2,6 +2,7 @@ package latice.application;
 
 import java.util.ArrayList;
 
+import latice.model.Pool;
 import latice.model.Tile;
 import latice.model.TileBag;
 import latice.model.TileColor;
@@ -54,17 +55,17 @@ public class LaticeTestCases {
 		System.out.println("-------------------------------");
 		
 		//splitting TileBag into 2 pools
-		ArrayList<ArrayList<Tile>> pools = bag.splitIntoPools(2);
+		ArrayList<Pool> pools = bag.splitIntoPools(2);
 		
-		for (ArrayList<Tile> pool : pools)
+		for (Pool pool : pools)
 			System.out.println(pool);
 		
 		System.out.println("-------------------------------");
 		
 		//splitting TileBag into 4 pools
-		ArrayList<ArrayList<Tile>> poolsFour= bag.splitIntoPools(4);
+		ArrayList<Pool> poolsFour= bag.splitIntoPools(4);
 		
-		for (ArrayList<Tile> pool : poolsFour)
+		for (Pool pool : poolsFour)
 			System.out.println(pool);
 	}
 
