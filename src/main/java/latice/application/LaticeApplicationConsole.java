@@ -3,6 +3,7 @@ package latice.application;
 import java.util.ArrayList;
 
 import latice.model.TileBag;
+import latice.console.Console;
 import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Rack;
@@ -34,7 +35,7 @@ public class LaticeApplicationConsole {
 		GameBoard gameBoard = new GameBoard();
 		gameBoard.initMoonSquares();
 		gameBoard.initSunSquares();
-		System.out.println(gameBoard.toAscii());
+		System.out.println(Console.toAscii(gameBoard));
 	}
 
 }

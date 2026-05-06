@@ -1,5 +1,9 @@
 package latice.console;
 
+import latice.model.Constants;
+import latice.model.GameBoard;
+import latice.model.Position;
+
 public class Console {
 
 	public static final String HORIZONTAL_LINE = "--------------------------------------------";
@@ -17,5 +21,32 @@ public class Console {
 	}
 
 	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
+	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	
+	public static String newSquareAscii(String text) {
+		return "| " + text + " ";
+	}
+	
+	public static String newRowAscii() {
+		return "|\n" + Console.DIVIDER_GAMEBOARD +  "\n";
+	}
+	
+	public static String toAscii(GameBoard gameboard) {
+		int i;
+		int j;
+		String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
+		for (i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
+			for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
+				Position positionSearched = new Position(i,j);
+				if (gameboard.board().containsKey(positionSearched)) {
+					squareToAscii = squareToAscii + newSquareAscii(gameboard.board().get(positionSearched).ascii());
+				} else {
+					squareToAscii = squareToAscii + newSquareAscii( Console.EMPTY_SQUARE);
+				}
+			}
+			squareToAscii = squareToAscii + newRowAscii();
+		}
+		return squareToAscii;
+	}
 
 }

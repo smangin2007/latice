@@ -77,27 +77,8 @@ public class GameBoard {
 		public Square removeSquareAt(Position position) {
 			return board.remove(position);
 			
-		}
-
-		public String toAscii() {
-			//TODO fix
-			int i;
-			int j;
-			String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
-			for (i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
-				for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
-					Position positionSearched = new Position(i,j);
-					if (board.containsKey(positionSearched)) {
-						squareToAscii = squareToAscii + "| " + board.get(positionSearched).ascii() + " ";
-					} else {
-						squareToAscii = squareToAscii + "| \033[8m\u26a0\033[28m ";
-					}
-				}
-				squareToAscii = squareToAscii + "|\n";
-				squareToAscii = squareToAscii + Console.DIVIDER_GAMEBOARD +  "\n";
-			}
-			return squareToAscii;
-		}
+		}	
+		
 }
 
 
