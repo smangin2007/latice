@@ -42,13 +42,7 @@ public class LaticeTestCases {
 		System.out.println(featherYellow.matches(featherMagenta)); //same shape
 		System.out.println(featherYellow.matches(turtleYellow)); //same color
 
-		
-		
-		
-		
-		
-		
-		
+
 		System.out.println("\n-------------------------------");
 		System.out.println("------ Test TileBag      ------");
 		System.out.println("-------------------------------\n");
