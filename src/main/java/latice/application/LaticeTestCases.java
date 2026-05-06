@@ -9,12 +9,13 @@ import latice.model.TileBag;
 import latice.model.TileColor;
 import latice.model.TileShape;
 
+
 public class LaticeTestCases {
 
 	public static void main(String[] args) {
-		System.out.println("-------------------------------");
+		System.out.println();
 		System.out.println("------ Test Tile, TileShape and TileColor ------");
-		System.out.println("-------------------------------");
+		System.out.println("------------------------------------------------\n");
 		
 		//Creating tiles
 		System.out.println("------ Tile(TileShape shape, TileColor color) / TileColor / TileShape ------");
@@ -33,7 +34,7 @@ public class LaticeTestCases {
 		System.out.println(featherYellow);
 		
 		//Tests of method Matches from Tile
-		System.out.println("------ matches(Tile other) ------");
+		System.out.println("------ matches(Tile other) ------\n");
 		//false
 		System.out.println(featherYellow.matches(dolphinRed));
 		//true
@@ -61,13 +62,13 @@ public class LaticeTestCases {
 		System.out.println("------ getAllTiles() ------");
 		System.out.println(bag.getAllTiles());
 		
-		System.out.println("------ shuffle() ------");
+		System.out.println("\n------ shuffle() ------");
 		bag.shuffle();
 		System.out.println(bag.getAllTiles());		
 		
 		
 		//splitting TileBag into 2 pools
-		System.out.println("------ splitIntoPools(Integer nb_Pools) ------");
+		System.out.println("\n------ splitIntoPools(Integer nb_Pools) ------");
 		ArrayList<Pool> pools = bag.splitIntoPools(2);
 		
 		for (Pool pool : pools)
