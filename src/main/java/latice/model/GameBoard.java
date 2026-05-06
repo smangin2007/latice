@@ -3,6 +3,8 @@ package latice.model;
 import java.util.HashMap;
 import java.util.Map;
 
+import latice.console.Console;
+
 public class GameBoard {
 
 	private final Map<Position, Square> board;
@@ -81,7 +83,7 @@ public class GameBoard {
 			//TODO fix
 			int i;
 			int j;
-			String squareToAscii = Constants.DIVIDER_GAMEBOARD + "\n";
+			String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
 			for (i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
 				for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 					Position positionSearched = new Position(i,j);
@@ -92,7 +94,7 @@ public class GameBoard {
 					}
 				}
 				squareToAscii = squareToAscii + "|\n";
-				squareToAscii = squareToAscii + Constants.DIVIDER_GAMEBOARD +  "\n";
+				squareToAscii = squareToAscii + Console.DIVIDER_GAMEBOARD +  "\n";
 			}
 			return squareToAscii;
 		}
