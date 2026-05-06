@@ -35,6 +35,10 @@ public class LaticeTestCases {
 		System.out.println(featherYellow.getColor());
 		System.out.println(featherYellow);
 		
+		Console.message("ascii()");
+		System.out.println(featherYellow.getShape().ascii());
+		System.out.println(featherYellow.getColor().ascii());
+		
 		Console.message("matches(Tile other)");
 		System.out.println(featherYellow.matches(dolphinRed));//false
 		System.out.println(featherYellow.matches(featherYellow2)); //true
@@ -44,6 +48,10 @@ public class LaticeTestCases {
 	
 	public static void testTileBag() {
 		Console.title("Test TileBag");
+		
+		Console.message("TileBag(ArrayList<Tile> allTiles)");
+		ArrayList<Tile> allTiles = new ArrayList<>();
+		TileBag tileBagTest = new TileBag(allTiles);
 		
 		Console.message("TileBag()");
 		TileBag bag = new TileBag();
@@ -74,6 +82,10 @@ public class LaticeTestCases {
 	public static void testPool() {
 		Console.title("Test Pool");
 		
+		Console.message("Pool(ArrayList<Tile> allTiles)");
+		ArrayList<Tile> allTiles = new ArrayList<>();
+		Pool poolTest = new Pool(allTiles);
+		
 		Console.message("Pool()");
 		Pool pool = new Pool();
 		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
@@ -97,6 +109,11 @@ public class LaticeTestCases {
 	
 	public static void testRack() {
 		Console.title("Test Rack");
+		
+		Console.message("Rack(ArrayList<Tile> tiles, Pool pool)");
+		ArrayList<Tile> allTiles = new ArrayList<>();
+		Pool poolTest = new Pool(allTiles);
+		Rack rackTest = new Rack(allTiles,poolTest);
 		
 		Console.message("Rack(Pool pool)");
 		Pool pool = new Pool();
