@@ -90,7 +90,7 @@ public class GameBoard {
 					if (board.containsKey(positionSearched)) {
 						squareToAscii = squareToAscii + "| " + board.get(positionSearched).ascii() + " ";
 					} else {
-						squareToAscii = squareToAscii + "|   ";
+						squareToAscii = squareToAscii + "| \033[8m\u26a0\033[28m ";
 					}
 				}
 				squareToAscii = squareToAscii + "|\n";

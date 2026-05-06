@@ -16,6 +16,6 @@ public class Console {
 		System.out.println("\n");
 	}
 
-	public static final String DIVIDER_GAMEBOARD = "--------------------------------------";
+	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
 
 }
