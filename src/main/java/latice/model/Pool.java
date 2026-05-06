@@ -8,7 +8,7 @@ public class Pool {
 	public Pool(ArrayList<Tile> allTiles) {
 		this.allTiles = allTiles;
 	}
-	
+
 	public Pool() {
 		this.allTiles = new ArrayList<Tile>();
 	}
@@ -33,8 +33,9 @@ public class Pool {
         return allTiles.removeFirst();
     }
 	
-	//public void initTiles(TileBag tileBag, int nb_Pools, int poolIndex) {
-	//	this.allTiles = tileBag.splitIntoPools(nb_Pools).get(poolIndex);
-	//
+	@Override
+	public String toString() {
+		return "Pool [allTiles=" + allTiles + "]";
+	}
 
 }
