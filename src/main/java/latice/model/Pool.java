@@ -1,9 +1,10 @@
 package latice.model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Pool {
-	private ArrayList<Tile> allTiles;
+	private List<Tile> allTiles;
 	
 	public Pool(ArrayList<Tile> allTiles) {
 		this.allTiles = allTiles;

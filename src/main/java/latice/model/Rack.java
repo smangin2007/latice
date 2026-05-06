@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rack {
-	private ArrayList<Tile> tiles;
+	private List<Tile> tiles;
 	private Pool pool;
 	
 	public Rack(ArrayList<Tile> tiles, Pool pool) {

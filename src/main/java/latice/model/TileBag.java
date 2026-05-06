@@ -2,9 +2,10 @@ package latice.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 public class TileBag {
 
-	private ArrayList<Tile> allTiles;
+	private List<Tile> allTiles;
 
 	public TileBag(ArrayList<Tile> allTiles) {
 		this.allTiles = allTiles;
@@ -46,7 +47,7 @@ public class TileBag {
 		return pools;
 	}
 
-	public ArrayList<Tile> getAllTiles() {
+	public List<Tile> getAllTiles() {
 		return allTiles;
 	}
 
