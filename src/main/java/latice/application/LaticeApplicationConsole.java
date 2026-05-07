@@ -30,7 +30,11 @@ public class LaticeApplicationConsole {
 		rack1.initTiles();
 		rack2.initTiles();
 		
-		rack1.toString();
+		System.out.println(rack1.toString());
+		
+		System.out.println(rack1.playTile(0));
+		
+		System.out.println(rack1.toString());
 		
 		GameBoard gameBoard = new GameBoard();
 		gameBoard.initMoonSquares();

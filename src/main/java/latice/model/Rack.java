@@ -25,6 +25,13 @@ public class Rack {
 		tiles.remove(tile);
 	}
 	
+	public Tile playTile(Integer index) {
+		//TODO add exception for index 
+		Tile tile = tiles.get(index);
+		this.removeTile(tile);
+		return tile;
+	}
+	
 	public boolean isEmpty() {
 		return tiles.isEmpty();
 	}
