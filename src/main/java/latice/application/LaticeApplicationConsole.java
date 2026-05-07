@@ -30,16 +30,19 @@ public class LaticeApplicationConsole {
 		rack1.initTiles();
 		rack2.initTiles();
 		
-		System.out.println(rack1.toString());
+		System.out.println("rack 1 :\n");
+		Console.showRack(rack1);
 		
+		System.out.println("\nPlaying the first tile of rack 1 : \n");
 		System.out.println(rack1.playTile(0));
 		
-		System.out.println(rack1.toString());
+		System.out.println("\nrack 1 :\n");
+		Console.showRack(rack1);
 		
 		GameBoard gameBoard = new GameBoard();
 		gameBoard.initMoonSquares();
 		gameBoard.initSunSquares();
-		System.out.println(Console.toAscii(gameBoard));
+		Console.gameBoardToAscii(gameBoard);
 	}
 
 }

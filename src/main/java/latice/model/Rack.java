@@ -6,7 +6,7 @@ import java.util.List;
 import latice.model.tile.Tile;
 
 public class Rack {
-	private ArrayList<Tile> tiles;
+	private List<Tile> tiles;
 	private Pool pool;
 	
 	public Rack(ArrayList<Tile> tiles, Pool pool) {
@@ -47,6 +47,10 @@ public class Rack {
 		for (i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
 			this.addTile(pool.drawTile());
 		}
+	}
+	
+	public List<Tile> tiles(){
+		return tiles;
 	}
 
 	@Override

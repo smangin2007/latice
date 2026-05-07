@@ -3,11 +3,16 @@ package latice.console;
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Position;
+import latice.model.Rack;
+import latice.model.tile.Tile;
 
 public class Console {
 
 	public static final String HORIZONTAL_LINE = "--------------------------------------------";
-
+	
+	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
+	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	
 	public static void message(String text) {		
 		 System.out.println("\n" + "TESTING METHOD : " + text + "\n");
 	}
@@ -20,8 +25,12 @@ public class Console {
 		System.out.println("");
 	}
 
-	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
-	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	public static void showRack(Rack rack) {
+		for (Tile tile : rack.tiles()) {
+			System.out.println(tile);
+		}
+	}
+	
 	
 	public static String newSquareAscii(String text) {
 		return "| " + text + " ";
@@ -31,7 +40,7 @@ public class Console {
 		return "|\n" + Console.DIVIDER_GAMEBOARD +  "\n";
 	}
 	
-	public static String toAscii(GameBoard gameboard) {
+	public static void gameBoardToAscii(GameBoard gameboard) {
 		int i;
 		int j;
 		String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
@@ -46,7 +55,7 @@ public class Console {
 			}
 			squareToAscii = squareToAscii + newRowAscii();
 		}
-		return squareToAscii;
+		System.out.println(squareToAscii);
 	}
 
 }
