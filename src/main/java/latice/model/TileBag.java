@@ -2,6 +2,10 @@ package latice.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
 public class TileBag {
 
 	private ArrayList<Tile> allTiles;

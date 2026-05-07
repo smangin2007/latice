@@ -2,6 +2,8 @@ package latice.model;
 
 import java.util.ArrayList;
 
+import latice.model.tile.Tile;
+
 public class Pool {
 	private ArrayList<Tile> allTiles;
 	

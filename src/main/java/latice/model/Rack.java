@@ -3,6 +3,8 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import latice.model.tile.Tile;
+
 public class Rack {
 	private ArrayList<Tile> tiles;
 	private Pool pool;

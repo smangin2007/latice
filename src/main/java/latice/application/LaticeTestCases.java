@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import latice.console.Console;
 import latice.model.Pool;
 import latice.model.Rack;
-import latice.model.Tile;
 import latice.model.TileBag;
-import latice.model.TileColor;
-import latice.model.TileShape;
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
 
 
 public class LaticeTestCases {
