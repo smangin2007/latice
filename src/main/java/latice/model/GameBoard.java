@@ -2,32 +2,12 @@ package latice.model;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 import latice.console.Console;
 
 public class GameBoard {
 
 	private final Map<Position, Square> board;
-
-	private static final Set<Position> SUN_POSITIONS = Set.of(
-		new Position(1,1),
-		new Position(1,5),
-		new Position(1,9),
-		new Position(2,2),
-		new Position(2,8),
-		new Position(3,3),
-		new Position(3,7),
-		new Position(5,1),
-		new Position(5,9),
-		new Position(7,3),
-		new Position(7,7),
-		new Position(8,2),
-		new Position(8,8),
-		new Position(9,1),
-		new Position(9,5),
-		new Position(9,9)
-	);
 
 	public GameBoard() {
 		this.board = new HashMap<>();
@@ -40,13 +20,15 @@ public class GameBoard {
 	}
 	
 	public void initSunSquares(){	
-		for (Position pos : SUN_POSITIONS) {
+		for (Position pos : Constants.SUN_POSITIONS) {
 			this.put(pos, new Square(SquareType.SUN));
 		}
 	}
 	
 	public void initMoonSquares(){
-		this.put(new Position(5,5), new Square(SquareType.MOON));
+		for (Position pos : Constants.MOON_POSITIONS) {
+			this.put(pos, new Square(SquareType.MOON));
+		}
 	}
 	
 	public boolean isSquareAt(Position position) {
