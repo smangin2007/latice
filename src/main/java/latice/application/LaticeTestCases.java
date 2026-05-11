@@ -23,6 +23,7 @@ public class LaticeTestCases {
 		testPool();
 		testRack();
 		testGameBoard();
+		testSquareSquareType();
 	}
 	
 	public static void testTileTileShapeTileColor() {
@@ -185,5 +186,35 @@ public class LaticeTestCases {
 		Console.message("clear()");
 		gameBoard.clear();
 		System.out.println(gameBoard.isEmpty());//true
+	}
+	
+	public static void testSquareSquareType() {
+		Console.title("Test Square");
+		
+		Console.message("Square(SquareType type, Tile tile)");
+		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
+		Square normal = new Square(SquareType.NORMAL,featherYellow);
+		
+		Console.message("Square(SquareType type)");
+		Square sun = new Square(SquareType.SUN);
+		Square moon = new Square(SquareType.MOON);
+		
+		Console.message("ascii()");
+		System.out.println(normal.ascii());
+		System.out.println(sun.ascii());
+		System.out.println(moon.ascii());
+		
+		Console.message("getType()");
+		System.out.println(normal.getType());
+		System.out.println(sun.getType());
+		System.out.println(moon.getType());
+		
+		Console.message("getTile()");
+		System.out.println(normal.getTile());
+		System.out.println(sun.getTile());
+		
+		Console.message("placeTile(Tile tile)");
+		sun.placeTile(featherYellow);
+		System.out.println(sun.getTile());
 	}
 }
