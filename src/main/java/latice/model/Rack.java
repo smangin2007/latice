@@ -3,6 +3,7 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import latice.console.Console;
 import latice.model.tile.Tile;
 
 public class Rack {
@@ -33,6 +34,22 @@ public class Rack {
 		this.removeTile(tile);
 		return tile;
 	}
+	
+	public void draw() {
+		//TODO add a proper exception
+		//TODO add exception for no tiles pool
+		if (this.tiles.size() < 5) {
+			try {
+				this.tiles.add(this.pool.drawTile());
+			} catch (Exception e){
+				System.out.println(e.getMessage());
+			}
+			
+		} else {
+			System.out.println("The rack already has 5 tiles");
+		}
+	}
+	
 	
 	public boolean isEmpty() {
 		return tiles.isEmpty();
