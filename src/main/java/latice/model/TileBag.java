@@ -38,12 +38,12 @@ public class TileBag {
 		this.shuffle();
 		ArrayList<Pool> pools = new ArrayList<Pool>();
 		
-		int i;
-		for (i=0; i < nb_Pools;i++) {
+		
+		for (int i=0; i < nb_Pools;i++) {
 		 	pools.add(new Pool());
 		}
 		
-		for (i=0; i < allTiles.size()/nb_Pools;i++) {
+		for (int i=0; i < allTiles.size()/nb_Pools;i++) {
 			for (Pool pool : pools) {
 				pool.addTile(allTiles.removeFirst());
 			}

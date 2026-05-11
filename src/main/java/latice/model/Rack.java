@@ -60,8 +60,7 @@ public class Rack {
 	}
 	
 	public void initTiles() {
-		int i;
-		for (i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
+		for (int i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
 			this.addTile(pool.drawTile());
 		}
 	}

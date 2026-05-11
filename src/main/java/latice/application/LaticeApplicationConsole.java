@@ -31,11 +31,9 @@ public class LaticeApplicationConsole implements GameView{
 	
 	@Override
 	public void showGameBoard(GameBoard gameboard) {
-		int i;
-		int j;
 		String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
-		for (i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
-			for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
+		for (int i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
+			for (int j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 				Position positionSearched = new Position(i,j);
 				if (gameboard.board().containsKey(positionSearched)) {
 					squareToAscii = squareToAscii + newSquareAscii(gameboard.board().get(positionSearched).ascii());
