@@ -3,8 +3,12 @@ package latice.application;
 import java.util.ArrayList;
 
 import latice.console.Console;
+import latice.model.GameBoard;
 import latice.model.Pool;
+import latice.model.Position;
 import latice.model.Rack;
+import latice.model.Square;
+import latice.model.SquareType;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
 import latice.model.tile.TileColor;
@@ -18,6 +22,7 @@ public class LaticeTestCases {
 		testTileBag();
 		testPool();
 		testRack();
+		testGameBoard();
 	}
 	
 	public static void testTileTileShapeTileColor() {
@@ -138,5 +143,47 @@ public class LaticeTestCases {
 		Console.message("removeTile(Tile tile)");
 		rack.removeTile(featherYellow);
 		System.out.println(rack);
+	}
+	
+	public static void testGameBoard() {
+		Console.title("Test GameBoard");
+		
+		Console.message("GameBoard()");
+		GameBoard gameBoard = new GameBoard();
+		Position position = new Position(1, 2);
+		
+		Console.message("initSunSquares()");
+		gameBoard.initSunSquares();
+		
+		
+		Console.message("initMoonSquares()");
+		gameBoard.initMoonSquares();
+		
+		Console.message("board()");
+		System.out.println(gameBoard.board());
+		
+		Console.message("isSquareAt(Position position)");
+		System.out.println(gameBoard.isSquareAt(new Position(1,1))); //true
+		System.out.println(gameBoard.isSquareAt(position)); //false
+		
+		Console.message("put(Position position, Square square)");
+		gameBoard.put(position,new Square(SquareType.NORMAL));
+		
+		Console.message("howManySquaresOnBoard()");
+		System.out.println(gameBoard.howManySquaresOnBoard());
+		
+		Console.message("squareAt(Position position)");
+		System.out.println(gameBoard.squareAt(position));
+		
+		Console.message("removeSquareAt(Position position)");
+		System.out.println(gameBoard.removeSquareAt(position));
+		System.out.println(gameBoard.howManySquaresOnBoard());
+		
+		Console.message("isEmpty()");
+		System.out.println(gameBoard.isEmpty());//false
+		
+		Console.message("clear()");
+		gameBoard.clear();
+		System.out.println(gameBoard.isEmpty());//true
 	}
 }
