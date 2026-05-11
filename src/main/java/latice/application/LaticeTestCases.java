@@ -23,6 +23,7 @@ public class LaticeTestCases {
 		testPool();
 		testRack();
 		testGameBoard();
+		testPosition();
 	}
 	
 	public static void testTileTileShapeTileColor() {
@@ -185,5 +186,33 @@ public class LaticeTestCases {
 		Console.message("clear()");
 		gameBoard.clear();
 		System.out.println(gameBoard.isEmpty());//true
+	}
+	
+	public static void testPosition() {
+		Console.title("Test Position");
+
+		Console.message("Constructeur et accesseurs");
+		Position pos1 = new Position(2, 3);
+		System.out.println(pos1.row() == 2); // true
+		System.out.println(pos1.column() == 3); // true
+		System.out.println(pos1.row() == 3); // false
+		System.out.println(pos1.column() == 2); //false
+
+		Console.message("toString()");
+		System.out.println(pos1.toString().equals("2,3")); // true
+		System.out.println(pos1.toString().equals("3,2")); // false
+
+		Console.message("equals()");
+		Position pos2 = new Position(2, 3);
+		Position pos3 = new Position(3, 2);
+		System.out.println(pos1.equals(pos2)); // true
+		System.out.println(pos1.equals(pos3)); // false
+		System.out.println(pos1.equals(null)); // false
+		System.out.println(pos1.equals("not a Position")); // false
+		
+		Console.message("hashCode()");
+		System.out.println(pos1.hashCode() == pos2.hashCode()); // true
+		System.out.println(pos1.hashCode() == pos3.hashCode()); // false
+		
 	}
 }
