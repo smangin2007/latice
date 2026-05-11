@@ -49,12 +49,6 @@ public class LaticeApplicationConsole implements GameView{
 	}
 	
 	public static void main(String[] args) {
-		System.out.println("-----------------------------------------------------");
-		System.out.println("-- Bienvenue dans notre magnifique jeu de latice!  --");
-		System.out.println("-- développé par Thomas                            --");
-		System.out.println("-- ,Sacha et Julian                                --");
-		System.out.println("-----------------------------------------------------");
-		
 		LaticeApplicationConsole console = new LaticeApplicationConsole();
 		
 		TileBag tileBag = new TileBag();
@@ -90,5 +84,4 @@ public class LaticeApplicationConsole implements GameView{
 		gameBoard.initSunSquares();
 		console.showGameBoard(gameBoard);
 	}
-
 }

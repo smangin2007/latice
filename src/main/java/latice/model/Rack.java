@@ -38,7 +38,7 @@ public class Rack {
 	public void draw() {
 		//TODO add a proper exception
 		//TODO add exception for no tiles pool
-		if (this.tiles.size() < 5) {
+		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
 			try {
 				this.tiles.add(this.pool.drawTile());
 			} catch (Exception e){

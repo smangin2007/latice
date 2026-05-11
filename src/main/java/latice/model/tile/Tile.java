@@ -1,4 +1,4 @@
-package latice.model.tile;
+ package latice.model.tile;
 
 public class Tile {
 	private final TileShape shape;
