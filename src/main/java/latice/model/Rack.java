@@ -8,16 +8,14 @@ import latice.model.tile.Tile;
 
 public class Rack {
 	private List<Tile> tiles;
-	private Pool pool;
 	
-	public Rack(ArrayList<Tile> tiles, Pool pool) {
+	
+	public Rack(ArrayList<Tile> tiles) {
 		this.tiles = tiles;
-		this.pool = pool;
 	}
 
-	public Rack(Pool pool) {
+	public Rack() {
 		this.tiles = new ArrayList<Tile>();
-		this.pool = pool;
 	}
 	
 	public void addTile(Tile tile) {
@@ -35,12 +33,12 @@ public class Rack {
 		return tile;
 	}
 	
-	public void draw() {
+	public void draw(Pool pool) {
 		//TODO add a proper exception
 		//TODO add exception for no tiles pool
 		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
 			try {
-				this.tiles.add(this.pool.drawTile());
+				this.tiles.add(pool.drawTile());
 			} catch (Exception e){
 				System.out.println(e.getMessage());
 			}
@@ -59,7 +57,7 @@ public class Rack {
 		tiles.clear();
 	}
 	
-	public void initTiles() {
+	public void initTiles(Pool pool) {
 		for (int i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
 			this.addTile(pool.drawTile());
 		}
@@ -71,7 +69,7 @@ public class Rack {
 
 	@Override
 	public String toString() {
-		return "Rack [tiles=" + tiles + ", pool=" + pool + "]";
+		return "Rack [tiles=" + tiles + "]";
 	}
 	
 	

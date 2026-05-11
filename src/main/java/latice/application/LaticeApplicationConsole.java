@@ -56,11 +56,11 @@ public class LaticeApplicationConsole implements GameView{
 		Pool pool1 = pools.getFirst();
 		Pool pool2 = pools.getFirst();
 		
-		Rack rack1 = new Rack(pool1);
-		Rack rack2 = new Rack(pool2);
+		Rack rack1 = new Rack();
+		Rack rack2 = new Rack();
 		
-		rack1.initTiles();
-		rack2.initTiles();
+		rack1.initTiles(pool1);
+		rack2.initTiles(pool2);
 		
 		System.out.println("rack 1 :\n");
 		console.showRack(rack1);
@@ -72,10 +72,10 @@ public class LaticeApplicationConsole implements GameView{
 		console.showRack(rack1);
 		
 		System.out.println("\n\ndrawing a tile for rack 1 : \n");
-		rack1.draw();
+		rack1.draw(pool1);
 		console.showRack(rack1);
 		System.out.println("\n\n");
-		rack1.draw();
+		rack1.draw(pool1);
 		
 		GameBoard gameBoard = new GameBoard();
 		gameBoard.initMoonSquares();

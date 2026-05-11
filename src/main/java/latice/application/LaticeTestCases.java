@@ -120,18 +120,18 @@ public class LaticeTestCases {
 		Console.message("Rack(ArrayList<Tile> tiles, Pool pool)");
 		ArrayList<Tile> allTiles = new ArrayList<>();
 		Pool poolTest = new Pool(allTiles);
-		Rack rackTest = new Rack(allTiles,poolTest);
+		Rack rackTest = new Rack(allTiles);
 		
 		Console.message("Rack(Pool pool)");
 		Pool pool = new Pool();
-		Rack rack = new Rack(pool);
+		Rack rack = new Rack();
 		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
 		
 		Console.message("isEmpty()");
 		System.out.println(rack.isEmpty());//true
 		
 		Console.message("initTiles()");
-		rack.initTiles();
+		rack.initTiles(pool);
 		System.out.println(rack.isEmpty());//false
 		System.out.println(rack); 
 		
