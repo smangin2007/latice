@@ -16,8 +16,17 @@ public class Tile {
 		return color;
 	}
 	
+	public boolean matcheShape(Tile other) {
+		return other.getShape() == this.shape;
+	}
+	
+	public boolean matcheColor(Tile other) {
+		return other.getColor() == this.color;
+	}
+	
+	
 	public boolean matches(Tile other) {
-		return (other.getShape() == this.shape) || (other.getColor() == this.color);
+		return (matcheShape(other) || matcheColor(other));
 	}
 	
 	@Override
