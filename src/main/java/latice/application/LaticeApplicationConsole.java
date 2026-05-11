@@ -33,11 +33,17 @@ public class LaticeApplicationConsole {
 		System.out.println("rack 1 :\n");
 		Console.showRack(rack1);
 		
-		System.out.println("\nPlaying the first tile of rack 1 : \n");
+		System.out.println("\n\nPlaying the first tile of rack 1 : \n");
 		System.out.println(rack1.playTile(0));
 		
-		System.out.println("\nrack 1 :\n");
+		System.out.println("\n\nrack 1 :\n");
 		Console.showRack(rack1);
+		
+		System.out.println("\n\ndrawing a tile for rack 1 : \n");
+		rack1.draw();
+		Console.showRack(rack1);
+		System.out.println("\n\n");
+		rack1.draw();
 		
 		GameBoard gameBoard = new GameBoard();
 		gameBoard.initMoonSquares();
