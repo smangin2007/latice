@@ -1,5 +1,7 @@
 package latice.model;
 
+import latice.model.tile.Tile;
+
 public class Square {
 	private SquareType type;
 	private Tile tile;
