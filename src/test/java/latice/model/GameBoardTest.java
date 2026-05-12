@@ -112,4 +112,19 @@ class GameBoardTest {
 		assertTrue(gameBoard.isEmpty());
 	}
 	
+	@Test
+	void return_NO_when_remove_a_position_where_no_tiles() {
+
+		assertTrue(gameBoard.isEmpty());
+		assertTrue(gameBoard.put(_2_4,RED_TURTLE));
+		Tile tile1 = gameBoard.removeTileAt(_2_4);
+		assertEquals(RED_TURTLE, tile1);
+		
+		assertFalse(gameBoard.isTileAt(_2_4));
+		Tile tile2 = gameBoard.removeTileAt(_2_4);
+		assertEquals(Tile.NO, tile2);
+		assertTrue(gameBoard.isEmpty());
+	}
+	
+	
 }
