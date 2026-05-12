@@ -1,7 +1,5 @@
 package latice.model;
 
-import java.util.Set;
-
 public class Constants {
 	
 	public static final int NB_ROWS_GAMEBOARD = 9;

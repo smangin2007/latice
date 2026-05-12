@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import latice.console.Console;
 import latice.model.tile.Tile;
 
 public class GameBoard {

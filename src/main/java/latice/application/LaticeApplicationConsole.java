@@ -2,7 +2,6 @@ package latice.application;
 
 import java.util.ArrayList;
 
-import latice.console.Console;
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Pool;

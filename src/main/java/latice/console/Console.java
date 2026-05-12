@@ -1,11 +1,5 @@
 package latice.console;
 
-import latice.model.Constants;
-import latice.model.GameBoard;
-import latice.model.Position;
-import latice.model.Rack;
-import latice.model.tile.Tile;
-
 public class Console {
 
 	public static final String HORIZONTAL_LINE = "--------------------------------------------";

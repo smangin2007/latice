@@ -3,7 +3,6 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import latice.console.Console;
 import latice.model.tile.Tile;
 
 public class Rack {
