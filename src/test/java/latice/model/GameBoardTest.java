@@ -85,7 +85,9 @@ class GameBoardTest {
 		gameBoard.put(position, GREEN_TURTLE);
 		assertTrue(gameBoard.isTileAt(position));
 		
-		assertEquals(gameBoard.tileAt(position),RED_TURTLE);
+		assertEquals(RED_TURTLE,gameBoard.tileAt(position));
 	}
+
+	
 	
 }
