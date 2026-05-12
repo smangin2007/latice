@@ -23,5 +23,15 @@ class TileTest {
 	}
 	
 	
+	void getter_color_returns_correct_value() {
+		assertEquals(RED_TURTLE.getColor(), TileColor.RED);
+		
+		assertEquals(GREEN_TURTLE.getColor(), TileColor.GREEN);
+		
+		assertEquals(GREEN_BIRD.getColor(), TileColor.GREEN);
+		
+		assertFalse(RED_TURTLE.getColor().equals(TileColor.MAGENTA));
+	}
+	
 
 }
