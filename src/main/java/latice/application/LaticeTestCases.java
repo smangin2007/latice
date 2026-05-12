@@ -7,7 +7,6 @@ import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Position;
 import latice.model.Rack;
-import latice.model.Square;
 import latice.model.SquareType;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
@@ -23,7 +22,6 @@ public class LaticeTestCases {
 		testPool();
 		testRack();
 		testGameBoard();
-		testSquareSquareType();
 		testPosition();
 	}
 	
@@ -154,32 +152,25 @@ public class LaticeTestCases {
 		GameBoard gameBoard = new GameBoard();
 		Position position = new Position(1, 2);
 		
-		Console.message("initSunSquares()");
-		gameBoard.initSunSquares();
-		
-		
-		Console.message("initMoonSquares()");
-		gameBoard.initMoonSquares();
-		
 		Console.message("board()");
 		System.out.println(gameBoard.board());
 		
-		Console.message("isSquareAt(Position position)");
-		System.out.println(gameBoard.isSquareAt(new Position(1,1))); //true
-		System.out.println(gameBoard.isSquareAt(position)); //false
+		Console.message("isTileAt(Position position)");
+		System.out.println(gameBoard.isTileAt(new Position(1,1))); //false
+		System.out.println(gameBoard.isTileAt(position)); //false
 		
-		Console.message("put(Position position, Square square)");
-		gameBoard.put(position,new Square(SquareType.NORMAL));
+		Console.message("put(Position position, Tile tile)");
+		gameBoard.put(position,new Tile(TileShape.BIRD, TileColor.GREEN));
 		
-		Console.message("howManySquaresOnBoard()");
-		System.out.println(gameBoard.howManySquaresOnBoard());
+		Console.message("howManyTilesOnBoard()");
+		System.out.println(gameBoard.howManyTilesOnBoard());
 		
-		Console.message("squareAt(Position position)");
-		System.out.println(gameBoard.squareAt(position));
+		Console.message("tileAt(Position position)");
+		System.out.println(gameBoard.tileAt(position));
 		
-		Console.message("removeSquareAt(Position position)");
-		System.out.println(gameBoard.removeSquareAt(position));
-		System.out.println(gameBoard.howManySquaresOnBoard());
+		Console.message("removeTileAt(Position position)");
+		System.out.println(gameBoard.removeTileAt(position));
+		System.out.println(gameBoard.howManyTilesOnBoard());
 		
 		Console.message("isEmpty()");
 		System.out.println(gameBoard.isEmpty());//false
@@ -187,37 +178,6 @@ public class LaticeTestCases {
 		Console.message("clear()");
 		gameBoard.clear();
 		System.out.println(gameBoard.isEmpty());//true
-	}
-	
-	public static void testSquareSquareType() {
-		Console.title("Test Square");
-		
-		Console.message("Square(SquareType type, Tile tile)");
-		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
-		Square normal = new Square(SquareType.NORMAL,featherYellow);
-		
-		Console.message("Square(SquareType type)");
-		Square sun = new Square(SquareType.SUN);
-		Square moon = new Square(SquareType.MOON);
-		
-		Console.message("ascii()");
-		System.out.println(normal.ascii());
-		System.out.println(sun.ascii());
-		System.out.println(moon.ascii());
-		
-		Console.message("getType()");
-		System.out.println(normal.getType());
-		System.out.println(sun.getType());
-		System.out.println(moon.getType());
-		
-		Console.message("getTile()");
-		System.out.println(normal.getTile());
-		System.out.println(sun.getTile());
-		
-		Console.message("placeTile(Tile tile)");
-		sun.placeTile(featherYellow);
-		System.out.println(sun.getTile());
-		
 	}
 		
 	public static void testPosition() {
