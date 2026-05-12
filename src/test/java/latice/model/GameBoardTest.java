@@ -89,5 +89,14 @@ class GameBoardTest {
 	}
 
 	
+	@Test
+	void return_NO_as_value_of_tile_at_position_when_the_position_has_no_tiles() {
+		assertEquals(Tile.NO, gameBoard.tileAt(FIRST_POSITION));
+		
+		assertEquals(Tile.NO, gameBoard.tileAt(_2_4));
+		
+		assertEquals(Tile.NO, gameBoard.tileAt(LAST_POSITION));
+	}
+	
 	
 }

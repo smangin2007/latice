@@ -1,6 +1,9 @@
  package latice.model.tile;
 
 public class Tile {
+	
+	public static final Tile NO = null;
+	
 	private final TileShape shape;
 	private final TileColor color;
 	
