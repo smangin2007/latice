@@ -1,0 +1,37 @@
+package latice.model;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
+
+class GameBoardTest {
+
+	GameBoard gameBoard;
+	
+	private static final Tile RED_TURTLE = new Tile(TileColor.RED,TileShape.TURTLE);
+	private static final Tile GREEN_TURTLE = new Tile(TileColor.GREEN,TileShape.TURTLE);
+	
+	private static final Position _2_4 = new Position(2, 4);
+	private static final Position FIRST_POSITION = new Position(1, 1);
+	private static final Position LAST_POSITION = new Position(Constants.NB_ROWS_GAMEBOARD, Constants.NB_COLS_GAMEBOARD);
+	
+	@BeforeEach
+	void cleanGameBoards() {
+		gameBoard = new GameBoard();
+	}
+	
+	@Test
+	void return_false_when_position_is_without_tile() {
+		assertFalse(gameBoard.isTileAt(_2_4));
+		
+		assertFalse(gameBoard.isTileAt(FIRST_POSITION));
+		
+		assertFalse(gameBoard.isTileAt(LAST_POSITION));
+	}
+
+}

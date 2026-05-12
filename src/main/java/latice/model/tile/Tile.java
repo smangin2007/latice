@@ -8,6 +8,12 @@ public class Tile {
 		this.shape = shape;
 		this.color = color;
 	}
+	
+	public Tile(TileColor color,TileShape shape) {
+		this.shape = shape;
+		this.color = color;
+	}
+	
 	public TileShape getShape() {
 		return shape;
 	}
