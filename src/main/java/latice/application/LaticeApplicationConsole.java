@@ -1,6 +1,7 @@
 package latice.application;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import latice.model.Constants;
 import latice.model.GameBoard;
@@ -13,7 +14,7 @@ import latice.model.tile.Tile;
 
 public class LaticeApplicationConsole implements GameView{
 
-	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
+	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------\n";
 	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
 	
 	@Override
@@ -37,28 +38,28 @@ public class LaticeApplicationConsole implements GameView{
 	}
 	
 	public String newRowAscii() {
-		return "|\n" + DIVIDER_GAMEBOARD +  "\n";
+		return "|\n" + DIVIDER_GAMEBOARD ;
 	}
 	
 	@Override
 	public void showGameBoard(GameBoard gameboard) {
-		String gameBoardAscii = DIVIDER_GAMEBOARD + "\n";
+		StringBuilder gameBoardAscii = new StringBuilder(DIVIDER_GAMEBOARD);
 		for (int i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
 			for (int j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 				Position positionSearched = new Position(i,j);
-				if (gameboard.board().containsKey(positionSearched)) {
-					gameBoardAscii = gameBoardAscii + newTileAscii(gameboard.board().get(positionSearched));
+				if (gameboard.board().containsKey(positionSearched)) {	
+					gameBoardAscii.append(newTileAscii(gameboard.board().get(positionSearched)));
 				} else if (GameBoard.SUN_POSITIONS.contains(positionSearched)){
-					gameBoardAscii = gameBoardAscii + newSpecialSquare(SquareType.SUN);
+					gameBoardAscii.append(newSpecialSquare(SquareType.SUN));
 				} else if (GameBoard.MOON_POSITION.equals(positionSearched)){
-					gameBoardAscii = gameBoardAscii + newSpecialSquare(SquareType.MOON);
+					gameBoardAscii.append(newSpecialSquare(SquareType.MOON));
 				} else {
-					gameBoardAscii = gameBoardAscii + emptySquare();
+					gameBoardAscii.append(emptySquare());
 				}
 			}
-			gameBoardAscii = gameBoardAscii + newRowAscii();
+			gameBoardAscii.append(newRowAscii());
 		}
-		System.out.println(gameBoardAscii);
+		System.out.println(gameBoardAscii.toString());
 	}
 	
 	public static void main(String[] args) {
@@ -66,7 +67,7 @@ public class LaticeApplicationConsole implements GameView{
 		
 		TileBag tileBag = new TileBag();
 		
-		ArrayList<Pool> pools = tileBag.splitIntoPools(2);
+		List<Pool> pools = tileBag.splitIntoPools(2);
 		
 		Pool pool1 = pools.getFirst();
 		Pool pool2 = pools.getFirst();
