@@ -13,8 +13,8 @@ import latice.model.tile.Tile;
 
 public class LaticeApplicationConsole implements GameView{
 
-	public final String DIVIDER_GAMEBOARD = "-------------------------------------------";
-	public final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
+	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
 	
 	@Override
 	public void showRack(Rack rack) {
