@@ -16,6 +16,7 @@ public class LaticeApplicationConsole implements GameView{
 
 	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------\n";
 	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	public static final String REMOVE_COLOR = "\033[0m";
 	
 	@Override
 	public void showRack(Rack rack) {
@@ -24,17 +25,12 @@ public class LaticeApplicationConsole implements GameView{
 		}
 	}
 	
-	
-	public String newTileAscii(Tile tile) {
-		return "| " + tile.getColor().ascii() + tile.getShape().ascii() + " ";
+	public String tileToAscii(Tile tile) {
+		return tile.getColor().ascii() + tile.getShape().ascii() + REMOVE_COLOR;
 	}
 	
-	public String newSpecialSquare(SquareType type) {
-		return "| " + type.ascii() + " ";
-	}
-	
-	public String emptySquare() {
-		return "| " + EMPTY_SQUARE + " ";
+	public String newSquare(String text) {
+		return "| " + text + " ";
 	}
 	
 	public String newRowAscii() {
@@ -48,13 +44,13 @@ public class LaticeApplicationConsole implements GameView{
 			for (int j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 				Position positionSearched = new Position(i,j);
 				if (gameboard.board().containsKey(positionSearched)) {	
-					gameBoardAscii.append(newTileAscii(gameboard.board().get(positionSearched)));
+					gameBoardAscii.append(newSquare(tileToAscii(gameboard.board().get(positionSearched))));
 				} else if (GameBoard.SUN_POSITIONS.contains(positionSearched)){
-					gameBoardAscii.append(newSpecialSquare(SquareType.SUN));
+					gameBoardAscii.append(newSquare(SquareType.SUN.ascii()));
 				} else if (GameBoard.MOON_POSITION.equals(positionSearched)){
-					gameBoardAscii.append(newSpecialSquare(SquareType.MOON));
+					gameBoardAscii.append(newSquare(SquareType.MOON.ascii()));
 				} else {
-					gameBoardAscii.append(emptySquare());
+					gameBoardAscii.append(newSquare(EMPTY_SQUARE));
 				}
 			}
 			gameBoardAscii.append(newRowAscii());
