@@ -38,5 +38,17 @@ class GameBoardTest {
 	void the_gameBoard_is_empty_no_tiles_at_the_beginning_of_game() {
 		assertTrue(gameBoard.isEmpty());
 	}
+	
+	@Test
+	void return_true_when_a_disc_is_put_at_a_free_Position() {
+
+		Position position = _2_4;
+
+		assertFalse(gameBoard.isTileAt(position));
+		boolean discWellPut = gameBoard.put(position, RED_TURTLE);
+		assertTrue(discWellPut);
+		assertFalse(gameBoard.isEmpty());
+		assertTrue(gameBoard.isTileAt(position));
+	}
 
 }
