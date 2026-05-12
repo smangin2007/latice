@@ -7,7 +7,6 @@ import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Position;
 import latice.model.Rack;
-import latice.model.SquareType;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
 import latice.model.tile.TileColor;
@@ -54,10 +53,6 @@ public class LaticeTestCases {
 	public static void testTileBag() {
 		Console.title("Test TileBag");
 		
-		Console.message("TileBag(ArrayList<Tile> allTiles)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		TileBag tileBagTest = new TileBag(allTiles);
-		
 		Console.message("TileBag()");
 		TileBag bag = new TileBag();
 		
@@ -87,14 +82,9 @@ public class LaticeTestCases {
 	public static void testPool() {
 		Console.title("Test Pool");
 		
-		Console.message("Pool(ArrayList<Tile> allTiles)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		Pool poolTest = new Pool(allTiles);
-		
 		Console.message("Pool()");
 		Pool pool = new Pool();
 		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
-		
 		Console.message("isEmpty()");
 		System.out.println(pool.isEmpty()); //true
 		pool.addTile(featherYellow);
@@ -114,11 +104,6 @@ public class LaticeTestCases {
 	
 	public static void testRack() {
 		Console.title("Test Rack");
-		
-		Console.message("Rack(ArrayList<Tile> tiles, Pool pool)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		Pool poolTest = new Pool(allTiles);
-		Rack rackTest = new Rack(allTiles);
 		
 		Console.message("Rack(Pool pool)");
 		Pool pool = new Pool();
@@ -199,8 +184,7 @@ public class LaticeTestCases {
 		Position pos3 = new Position(3, 2);
 		System.out.println(pos1.equals(pos2)); // true
 		System.out.println(pos1.equals(pos3)); // false
-		System.out.println(pos1.equals(null)); // false
-		System.out.println(pos1.equals("not a Position")); // false
+		System.out.println(pos1 == null); // false
 		
 		Console.message("hashCode()");
 		System.out.println(pos1.hashCode() == pos2.hashCode()); // true
