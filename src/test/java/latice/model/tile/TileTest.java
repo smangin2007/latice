@@ -49,5 +49,19 @@ class TileTest {
 		assertFalse(GREEN_TURTLE.matcheShape(GREEN_BIRD));
 	}
 	
+	@Test
+	void matches_color_returns_true_when_same_color() {
+		assertTrue(RED_TURTLE.matcheColor(RED_BIRD));
+		assertTrue(GREEN_BIRD.matcheColor(GREEN_TURTLE));
+	}	
+	
+	@Test
+	void matches_color_returns_false_when_not_the_same_color() {
+		assertFalse(GREEN_BIRD.matcheColor(RED_BIRD));
+		assertFalse(GREEN_BIRD.matcheColor(RED_TURTLE));
+		assertFalse(GREEN_TURTLE.matcheColor(RED_BIRD));
+		assertFalse(GREEN_TURTLE.matcheColor(RED_TURTLE));
+	}
+	
 
 }
