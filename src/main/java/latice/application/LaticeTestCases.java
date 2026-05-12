@@ -1,6 +1,6 @@
 package latice.application;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import latice.console.Console;
 import latice.model.GameBoard;
@@ -68,11 +68,11 @@ public class LaticeTestCases {
 		System.out.println(bag.getAllTiles());		
 		
 		Console.message("splitIntoPools(Integer nb_Pools)");
-		ArrayList<Pool> pools = bag.splitIntoPools(2);		
+		List<Pool> pools = bag.splitIntoPools(2);		
 		for (Pool pool : pools)
 			System.out.println(pool);
 				
-		ArrayList<Pool> poolsFour= bag.splitIntoPools(4);		
+		List<Pool> poolsFour= bag.splitIntoPools(4);		
 		for (Pool pool : poolsFour) {
 			System.out.println(pool);
 		}
