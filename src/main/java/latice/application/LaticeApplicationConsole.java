@@ -14,6 +14,9 @@ import latice.model.tile.Tile;
 
 public class LaticeApplicationConsole implements GameView{
 
+	public final String DIVIDER_GAMEBOARD = "-------------------------------------------";
+	public final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	
 	@Override
 	public void showRack(Rack rack) {
 		for (Tile tile : rack.tiles()) {
@@ -31,16 +34,16 @@ public class LaticeApplicationConsole implements GameView{
 	}
 	
 	public String emptySquare() {
-		return "| " + "" + " ";
+		return "| " + EMPTY_SQUARE + " ";
 	}
 	
 	public String newRowAscii() {
-		return "|\n" + Console.DIVIDER_GAMEBOARD +  "\n";
+		return "|\n" + DIVIDER_GAMEBOARD +  "\n";
 	}
 	
 	@Override
 	public void showGameBoard(GameBoard gameboard) {
-		String gameBoardAscii = Console.DIVIDER_GAMEBOARD + "\n";
+		String gameBoardAscii = DIVIDER_GAMEBOARD + "\n";
 		for (int i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
 			for (int j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 				Position positionSearched = new Position(i,j);

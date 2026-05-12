@@ -10,9 +10,6 @@ public class Console {
 
 	public static final String HORIZONTAL_LINE = "--------------------------------------------";
 	
-	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
-	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
-	
 	public static void message(String text) {		
 		 System.out.println("\n" + "TESTING METHOD : " + text + "\n");
 	}
