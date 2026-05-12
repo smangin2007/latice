@@ -9,7 +9,7 @@ public class Constants {
 	public static final int NB_TILES_TILEBAG = 84;
 	public static final int NB_MAX_TILES_RACK = 5;
 	
-	static final Set<Position> SUN_POSITIONS = Set.of(
+	public static final Set<Position> SUN_POSITIONS = Set.of(
 		new Position(1,1),
 		new Position(1,5),
 		new Position(1,9),
@@ -28,7 +28,7 @@ public class Constants {
 		new Position(9,9)
 	);
 	
-	static final Set<Position> MOON_POSITIONS = Set.of(
+	public static final Set<Position> MOON_POSITIONS = Set.of(
 			new Position(5,5)
 	); 
 }

@@ -5,7 +5,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
-import javafx.scene.input.KeyCombination;
 
 public class LaticeApplicationJavaFX extends Application {
 
@@ -21,8 +20,7 @@ public class LaticeApplicationJavaFX extends Application {
         stage.setTitle("Latice");
         stage.setScene(scene);
 
-        //Plein écran
-        stage.setFullScreen(true);
+        stage.setMaximized(true);
 
         stage.show();
     }
