@@ -64,4 +64,28 @@ class GameBoardTest {
 		assertTrue(gameBoard.isTileAt(position));
 	}
 	
+	@Test
+	void return_the_value_of_disc_at_position_when_the_position_has_a_disc() {
+
+		gameBoard.put(_2_4, RED_TURTLE);
+		assertFalse(gameBoard.isEmpty());
+		Tile tile = gameBoard.tileAt(_2_4);
+		assertEquals(RED_TURTLE,tile);
+		assertFalse(gameBoard.isEmpty());
+	}
+	
+	
+	@Test
+	void return_the_first_tile_put_in_position() {
+
+		Position position = _2_4;
+
+		gameBoard.put(position, RED_TURTLE);
+		assertTrue(gameBoard.isTileAt(position));
+		gameBoard.put(position, GREEN_TURTLE);
+		assertTrue(gameBoard.isTileAt(position));
+		
+		assertEquals(gameBoard.tileAt(position),RED_TURTLE);
+	}
+	
 }
