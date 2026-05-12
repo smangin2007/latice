@@ -99,4 +99,17 @@ class GameBoardTest {
 	}
 	
 	
+	@Test
+	void return_the_tile_removed_when_the_position_has_a_tile() {
+
+		assertTrue(gameBoard.isEmpty());
+		gameBoard.put(_2_4, RED_TURTLE);
+		assertFalse(gameBoard.isEmpty());
+		assertEquals(1, gameBoard.howManyTilesOnBoard());
+
+		Tile tile = gameBoard.removeTileAt(_2_4);
+		assertEquals(RED_TURTLE, tile);
+		assertTrue(gameBoard.isEmpty());
+	}
+	
 }
