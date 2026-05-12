@@ -33,5 +33,10 @@ class GameBoardTest {
 		
 		assertFalse(gameBoard.isTileAt(LAST_POSITION));
 	}
+	
+	@Test
+	void the_gameBoard_is_empty_no_tiles_at_the_beginning_of_game() {
+		assertTrue(gameBoard.isEmpty());
+	}
 
 }
