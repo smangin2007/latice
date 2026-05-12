@@ -9,12 +9,12 @@ public class Rack {
 	private List<Tile> tiles;
 	
 	
-	public Rack(ArrayList<Tile> tiles) {
+	public Rack(List<Tile> tiles) {
 		this.tiles = tiles;
 	}
 
 	public Rack() {
-		this.tiles = new ArrayList<Tile>();
+		this.tiles = new ArrayList<>();
 	}
 	
 	public void addTile(Tile tile) {
