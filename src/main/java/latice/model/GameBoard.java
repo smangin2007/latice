@@ -5,11 +5,12 @@ import java.util.Map;
 import java.util.Set;
 
 import latice.console.Console;
+import latice.model.tile.Tile;
 
 public class GameBoard {
 
-	private final Map<Position, Square> board;
-	private static final Set<Position> SUN_POSITIONS = Set.of(
+	private final Map<Position, Tile> board;
+	public static final Set<Position> SUN_POSITIONS = Set.of(
 		new Position(1,1),
 		new Position(1,5),
 		new Position(1,9),
@@ -27,29 +28,17 @@ public class GameBoard {
 		new Position(9,5),
 		new Position(9,9)
 	);
-	private static final Position MOON_POSITION = new Position(5,5);
+	public static final Position MOON_POSITION = new Position(5,5);
 
 	public GameBoard() {
 		this.board = new HashMap<>();
-		initMoonSquares();
-		initSunSquares();
 	}
 
-	public Map<Position, Square> board() {
+	public Map<Position, Tile> board() {
 		return board;
 	}
 	
-	public void initSunSquares(){	
-		for (Position pos : SUN_POSITIONS) {
-			this.put(pos, new Square(SquareType.SUN));
-		}
-	}
-	
-	public void initMoonSquares(){
-		this.put(MOON_POSITION, new Square(SquareType.MOON));
-	}
-	
-	public boolean isSquareAt(Position position) {
+	public boolean isTileAt(Position position) {
 		return board.get(position) != null;
 	}
 
@@ -57,11 +46,11 @@ public class GameBoard {
 		return board.isEmpty();
 	}
 
-	public boolean put(Position position, Square square) {
-		if (this.isSquareAt(position)) {
+	public boolean put(Position position, Tile tile) {
+		if (this.isTileAt(position)) {
 			return false;
 		} else {
-			board.put(position, square);
+			board.put(position, tile);
 			return true;
 		}
 	}
@@ -70,15 +59,15 @@ public class GameBoard {
 		board.clear();
 	}
 
-	public int howManySquaresOnBoard() {
+	public int howManyTilesOnBoard() {
 		return board.size();
 	}
 
-	public Square squareAt(Position position) {
+	public Tile tileAt(Position position) {
 		return board.get(position);
 	}
 
-	public Square removeSquareAt(Position position) {
+	public Tile removeTileAt(Position position) {
 		return board.remove(position);
 	}	
 }
