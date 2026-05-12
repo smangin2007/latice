@@ -51,4 +51,17 @@ class GameBoardTest {
 		assertTrue(gameBoard.isTileAt(position));
 	}
 
+	@Test
+	void return_false_when_a_tile_can_not_put_because_the_position_is_occupied() {
+
+		Position position = _2_4;
+
+		gameBoard.put(position, RED_TURTLE);
+		assertTrue(gameBoard.isTileAt(position));
+
+		boolean discWellPut = gameBoard.put(position, GREEN_TURTLE);
+		assertFalse(discWellPut);
+		assertTrue(gameBoard.isTileAt(position));
+	}
+	
 }
