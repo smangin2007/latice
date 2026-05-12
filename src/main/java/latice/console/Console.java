@@ -2,6 +2,7 @@ package latice.console;
 
 public class Console {
 
+	private Console() {}
 	public static final String HORIZONTAL_LINE = "--------------------------------------------";
 	
 	public static void message(String text) {		

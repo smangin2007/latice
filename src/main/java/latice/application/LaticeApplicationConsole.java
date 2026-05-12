@@ -1,6 +1,6 @@
 package latice.application;
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 import latice.model.Constants;
