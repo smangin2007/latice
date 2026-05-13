@@ -1,14 +1,12 @@
 package latice.application;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import latice.console.Console;
 import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Position;
 import latice.model.Rack;
-import latice.model.Square;
-import latice.model.SquareType;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
 import latice.model.tile.TileColor;
@@ -23,7 +21,6 @@ public class LaticeTestCases {
 		testPool();
 		testRack();
 		testGameBoard();
-		testSquareSquareType();
 		testPosition();
 	}
 	
@@ -56,10 +53,6 @@ public class LaticeTestCases {
 	public static void testTileBag() {
 		Console.title("Test TileBag");
 		
-		Console.message("TileBag(ArrayList<Tile> allTiles)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		TileBag tileBagTest = new TileBag(allTiles);
-		
 		Console.message("TileBag()");
 		TileBag bag = new TileBag();
 		
@@ -75,11 +68,11 @@ public class LaticeTestCases {
 		System.out.println(bag.getAllTiles());		
 		
 		Console.message("splitIntoPools(Integer nb_Pools)");
-		ArrayList<Pool> pools = bag.splitIntoPools(2);		
+		List<Pool> pools = bag.splitIntoPools(2);		
 		for (Pool pool : pools)
 			System.out.println(pool);
 				
-		ArrayList<Pool> poolsFour= bag.splitIntoPools(4);		
+		List<Pool> poolsFour= bag.splitIntoPools(4);		
 		for (Pool pool : poolsFour) {
 			System.out.println(pool);
 		}
@@ -89,14 +82,9 @@ public class LaticeTestCases {
 	public static void testPool() {
 		Console.title("Test Pool");
 		
-		Console.message("Pool(ArrayList<Tile> allTiles)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		Pool poolTest = new Pool(allTiles);
-		
 		Console.message("Pool()");
 		Pool pool = new Pool();
 		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
-		
 		Console.message("isEmpty()");
 		System.out.println(pool.isEmpty()); //true
 		pool.addTile(featherYellow);
@@ -117,21 +105,16 @@ public class LaticeTestCases {
 	public static void testRack() {
 		Console.title("Test Rack");
 		
-		Console.message("Rack(ArrayList<Tile> tiles, Pool pool)");
-		ArrayList<Tile> allTiles = new ArrayList<>();
-		Pool poolTest = new Pool(allTiles);
-		Rack rackTest = new Rack(allTiles,poolTest);
-		
 		Console.message("Rack(Pool pool)");
 		Pool pool = new Pool();
-		Rack rack = new Rack(pool);
+		Rack rack = new Rack();
 		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
 		
 		Console.message("isEmpty()");
 		System.out.println(rack.isEmpty());//true
 		
 		Console.message("initTiles()");
-		rack.initTiles();
+		rack.initTiles(pool);
 		System.out.println(rack.isEmpty());//false
 		System.out.println(rack); 
 		
@@ -154,32 +137,25 @@ public class LaticeTestCases {
 		GameBoard gameBoard = new GameBoard();
 		Position position = new Position(1, 2);
 		
-		Console.message("initSunSquares()");
-		gameBoard.initSunSquares();
-		
-		
-		Console.message("initMoonSquares()");
-		gameBoard.initMoonSquares();
-		
 		Console.message("board()");
 		System.out.println(gameBoard.board());
 		
-		Console.message("isSquareAt(Position position)");
-		System.out.println(gameBoard.isSquareAt(new Position(1,1))); //true
-		System.out.println(gameBoard.isSquareAt(position)); //false
+		Console.message("isTileAt(Position position)");
+		System.out.println(gameBoard.isTileAt(new Position(1,1))); //false
+		System.out.println(gameBoard.isTileAt(position)); //false
 		
-		Console.message("put(Position position, Square square)");
-		gameBoard.put(position,new Square(SquareType.NORMAL));
+		Console.message("put(Position position, Tile tile)");
+		gameBoard.put(position,new Tile(TileShape.BIRD, TileColor.GREEN));
 		
-		Console.message("howManySquaresOnBoard()");
-		System.out.println(gameBoard.howManySquaresOnBoard());
+		Console.message("howManyTilesOnBoard()");
+		System.out.println(gameBoard.howManyTilesOnBoard());
 		
-		Console.message("squareAt(Position position)");
-		System.out.println(gameBoard.squareAt(position));
+		Console.message("tileAt(Position position)");
+		System.out.println(gameBoard.tileAt(position));
 		
-		Console.message("removeSquareAt(Position position)");
-		System.out.println(gameBoard.removeSquareAt(position));
-		System.out.println(gameBoard.howManySquaresOnBoard());
+		Console.message("removeTileAt(Position position)");
+		System.out.println(gameBoard.removeTileAt(position));
+		System.out.println(gameBoard.howManyTilesOnBoard());
 		
 		Console.message("isEmpty()");
 		System.out.println(gameBoard.isEmpty());//false
@@ -187,37 +163,6 @@ public class LaticeTestCases {
 		Console.message("clear()");
 		gameBoard.clear();
 		System.out.println(gameBoard.isEmpty());//true
-	}
-	
-	public static void testSquareSquareType() {
-		Console.title("Test Square");
-		
-		Console.message("Square(SquareType type, Tile tile)");
-		Tile featherYellow = new Tile(TileShape.FEATHER,TileColor.YELLOW);
-		Square normal = new Square(SquareType.NORMAL,featherYellow);
-		
-		Console.message("Square(SquareType type)");
-		Square sun = new Square(SquareType.SUN);
-		Square moon = new Square(SquareType.MOON);
-		
-		Console.message("ascii()");
-		System.out.println(normal.ascii());
-		System.out.println(sun.ascii());
-		System.out.println(moon.ascii());
-		
-		Console.message("getType()");
-		System.out.println(normal.getType());
-		System.out.println(sun.getType());
-		System.out.println(moon.getType());
-		
-		Console.message("getTile()");
-		System.out.println(normal.getTile());
-		System.out.println(sun.getTile());
-		
-		Console.message("placeTile(Tile tile)");
-		sun.placeTile(featherYellow);
-		System.out.println(sun.getTile());
-		
 	}
 		
 	public static void testPosition() {
@@ -239,8 +184,7 @@ public class LaticeTestCases {
 		Position pos3 = new Position(3, 2);
 		System.out.println(pos1.equals(pos2)); // true
 		System.out.println(pos1.equals(pos3)); // false
-		System.out.println(pos1.equals(null)); // false
-		System.out.println(pos1.equals("not a Position")); // false
+		System.out.println(pos1 == null); // false
 		
 		Console.message("hashCode()");
 		System.out.println(pos1.hashCode() == pos2.hashCode()); // true

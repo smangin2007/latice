@@ -1,18 +1,23 @@
 package latice.application;
 
-import java.util.ArrayList;
 
-import latice.console.Console;
+import java.util.List;
+
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Position;
 import latice.model.Rack;
+import latice.model.SquareType;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
 
 public class LaticeApplicationConsole implements GameView{
 
+	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------\n";
+	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+	public static final String REMOVE_COLOR = "\033[0m";
+	
 	@Override
 	public void showRack(Rack rack) {
 		for (Tile tile : rack.tiles()) {
@@ -20,55 +25,54 @@ public class LaticeApplicationConsole implements GameView{
 		}
 	}
 	
+	public String tileToAscii(Tile tile) {
+		return tile.getColor().ascii() + tile.getShape().ascii() + REMOVE_COLOR;
+	}
 	
-	public String newSquareAscii(String text) {
+	public String newSquare(String text) {
 		return "| " + text + " ";
 	}
 	
-	public static String newRowAscii() {
-		return "|\n" + Console.DIVIDER_GAMEBOARD +  "\n";
+	public String newRowAscii() {
+		return "|\n" + DIVIDER_GAMEBOARD ;
 	}
 	
 	@Override
 	public void showGameBoard(GameBoard gameboard) {
-		int i;
-		int j;
-		String squareToAscii = Console.DIVIDER_GAMEBOARD + "\n";
-		for (i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
-			for (j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
+		StringBuilder gameBoardAscii = new StringBuilder(DIVIDER_GAMEBOARD);
+		for (int i=1; i < Constants.NB_ROWS_GAMEBOARD+1;i++) {
+			for (int j=1; j < Constants.NB_COLS_GAMEBOARD+1;j++) {
 				Position positionSearched = new Position(i,j);
-				if (gameboard.board().containsKey(positionSearched)) {
-					squareToAscii = squareToAscii + newSquareAscii(gameboard.board().get(positionSearched).ascii());
+				if (gameboard.board().containsKey(positionSearched)) {	
+					gameBoardAscii.append(newSquare(tileToAscii(gameboard.board().get(positionSearched))));
+				} else if (GameBoard.SUN_POSITIONS.contains(positionSearched)){
+					gameBoardAscii.append(newSquare(SquareType.SUN.ascii()));
+				} else if (GameBoard.MOON_POSITION.equals(positionSearched)){
+					gameBoardAscii.append(newSquare(SquareType.MOON.ascii()));
 				} else {
-					squareToAscii = squareToAscii + newSquareAscii( Console.EMPTY_SQUARE);
+					gameBoardAscii.append(newSquare(EMPTY_SQUARE));
 				}
 			}
-			squareToAscii = squareToAscii + newRowAscii();
+			gameBoardAscii.append(newRowAscii());
 		}
-		System.out.println(squareToAscii);
+		System.out.println(gameBoardAscii.toString());
 	}
 	
 	public static void main(String[] args) {
-		System.out.println("-----------------------------------------------------");
-		System.out.println("-- Bienvenue dans notre magnifique jeu de latice!  --");
-		System.out.println("-- développé par Thomas                            --");
-		System.out.println("-- ,Sacha et Julian                                --");
-		System.out.println("-----------------------------------------------------");
-		
 		LaticeApplicationConsole console = new LaticeApplicationConsole();
 		
 		TileBag tileBag = new TileBag();
 		
-		ArrayList<Pool> pools = tileBag.splitIntoPools(2);
+		List<Pool> pools = tileBag.splitIntoPools(2);
 		
 		Pool pool1 = pools.getFirst();
 		Pool pool2 = pools.getFirst();
 		
-		Rack rack1 = new Rack(pool1);
-		Rack rack2 = new Rack(pool2);
+		Rack rack1 = new Rack();
+		Rack rack2 = new Rack();
 		
-		rack1.initTiles();
-		rack2.initTiles();
+		rack1.initTiles(pool1);
+		rack2.initTiles(pool2);
 		
 		System.out.println("rack 1 :\n");
 		console.showRack(rack1);
@@ -80,15 +84,12 @@ public class LaticeApplicationConsole implements GameView{
 		console.showRack(rack1);
 		
 		System.out.println("\n\ndrawing a tile for rack 1 : \n");
-		rack1.draw();
+		rack1.draw(pool1);
 		console.showRack(rack1);
 		System.out.println("\n\n");
-		rack1.draw();
+		rack1.draw(pool1);
 		
 		GameBoard gameBoard = new GameBoard();
-		gameBoard.initMoonSquares();
-		gameBoard.initSunSquares();
 		console.showGameBoard(gameBoard);
 	}
-
 }

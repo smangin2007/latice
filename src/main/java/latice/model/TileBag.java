@@ -11,17 +11,17 @@ public class TileBag {
 
 	private List<Tile> allTiles;
 
-	public TileBag(ArrayList<Tile> allTiles) {
+	public TileBag(List<Tile> allTiles) {
 		this.allTiles = allTiles;
 	}
 	
 	public TileBag() {
-		this.allTiles = new ArrayList<Tile>();
+		this.allTiles = new ArrayList<>();
 		this.initAllTiles();
 	}
 	
 	public void initAllTiles() {
-		this.allTiles = new ArrayList<Tile>();
+		this.allTiles = new ArrayList<>();
 		for (TileColor color : TileColor.values()) {
 			for (TileShape shape : TileShape.values()) {
 				allTiles.add(new Tile(shape,color));
@@ -34,16 +34,16 @@ public class TileBag {
 		Collections.shuffle(allTiles);
 	}
 	
-	public ArrayList<Pool> splitIntoPools(Integer nb_Pools) {
+	public List<Pool> splitIntoPools(Integer nbPools) {
 		this.shuffle();
-		ArrayList<Pool> pools = new ArrayList<Pool>();
+		ArrayList<Pool> pools = new ArrayList<>();
 		
-		int i;
-		for (i=0; i < nb_Pools;i++) {
+		
+		for (int i=0; i < nbPools;i++) {
 		 	pools.add(new Pool());
 		}
 		
-		for (i=0; i < allTiles.size()/nb_Pools;i++) {
+		for (int i=0; i < allTiles.size()/nbPools;i++) {
 			for (Pool pool : pools) {
 				pool.addTile(allTiles.removeFirst());
 			}

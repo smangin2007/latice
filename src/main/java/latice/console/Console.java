@@ -1,14 +1,11 @@
 package latice.console;
 
-import latice.model.Constants;
-import latice.model.GameBoard;
-import latice.model.Position;
-import latice.model.Rack;
-import latice.model.tile.Tile;
-
 public class Console {	
 	public static final String DIVIDER_GAMEBOARD = "-------------------------------------------";
 	public static final String EMPTY_SQUARE = "\033[8m\u26a0\033[28m";
+
+	private Console() {}
+
 	
 	public static void message(String text) {		
 		 System.out.println("\n" + "TESTING METHOD : " + text + "\n");

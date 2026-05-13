@@ -6,7 +6,7 @@ public class Position {
 	private Integer row;
 	private Integer col;
 	
-	public Position(int row, int col) {
+	public Position(Integer row, Integer col) {
 		this.row = row;
 		this.col = col;
 	}

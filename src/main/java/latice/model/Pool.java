@@ -7,12 +7,12 @@ import latice.model.tile.Tile;
 public class Pool {
 	private List<Tile> allTiles;
 	
-	public Pool(ArrayList<Tile> allTiles) {
+	public Pool(List<Tile> allTiles) {
 		this.allTiles = allTiles;
 	}
 
 	public Pool() {
-		this.allTiles = new ArrayList<Tile>();
+		this.allTiles = new ArrayList<>();
 	}
 
 	public boolean isEmpty() {
