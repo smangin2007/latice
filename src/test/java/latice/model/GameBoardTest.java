@@ -126,5 +126,15 @@ class GameBoardTest {
 		assertTrue(gameBoard.isEmpty());
 	}
 	
+	@Test
+	void return_true_when_the_non_empty_board_is_clear() {
+		assertTrue(gameBoard.isEmpty());
+		gameBoard.put(_2_4, GREEN_TURTLE);
+		assertFalse(gameBoard.isEmpty());
+		
+		gameBoard.clear();
+		assertTrue(gameBoard.isEmpty());
+	}
+	
 	
 }
