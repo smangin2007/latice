@@ -6,6 +6,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import latice.model.Position;
+import latice.model.Rack;
+import latice.model.tile.Tile;
 
 import static latice.model.Constants.SUN_POSITIONS;
 import static latice.model.Constants.MOON_POSITIONS;
@@ -16,6 +18,9 @@ public class GameSceneController {
     private GridPane gridPane;
 
     @FXML
+    private GridPane rackPane;
+
+    @FXML
     public void initialize() {
 
         Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
@@ -24,11 +29,8 @@ public class GameSceneController {
 
         for (int row = 1; row <= 9; row++) {
             for (int col = 1; col <= 9; col++) {
-
                 Position pos = new Position(row, col);
-
                 Image img;
-
                 if (SUN_POSITIONS.contains(pos)) {
                     img = sun;
                 } else if (MOON_POSITIONS.contains(pos)) {
@@ -36,21 +38,33 @@ public class GameSceneController {
                 } else {
                     img = normal;
                 }
-
                 ImageView imageView = new ImageView(img);
-                imageView.setFitWidth(80);
-                imageView.setFitHeight(80);
+                imageView.setFitWidth(75);
+                imageView.setFitHeight(75);
                 imageView.setPreserveRatio(false);
-
                 StackPane cell = new StackPane(imageView);
-
                 cell.setStyle(
-                        "-fx-border-color: #444;" +
-                        "-fx-border-width: 1;"
-                );
-
+                        "-fx-border-color: #444;");
                 gridPane.add(cell, col - 1, row - 1);
             }
+        }
+       
+    }
+
+    public void showRack(Rack rack) {
+        rackPane.getChildren().clear();
+        int col = 0;
+        for (Tile tile : rack.tiles()) {
+            String shapeName = tile.getShape().name().toLowerCase();
+            String colorName = tile.getColor().name().toLowerCase();
+            String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+            Image image = new Image(getClass().getResourceAsStream(imagePath));
+            ImageView imageView = new ImageView(image);
+            imageView.setFitWidth(75);
+            imageView.setFitHeight(75);
+            StackPane cell = new StackPane(imageView);
+            cell.setStyle("-fx-border-color: #444;");
+            rackPane.add(cell, col++, 0);
         }
     }
 }
