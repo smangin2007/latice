@@ -3,6 +3,8 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+
 import latice.model.tile.Tile;
 import latice.model.tile.TileColor;
 import latice.model.tile.TileShape;
@@ -33,17 +35,18 @@ public class TileBag {
 	public void shuffle() {
 		Collections.shuffle(allTiles);
 	}
-	
+
 	public List<Pool> splitIntoPools(Integer nbPools) {
 		this.shuffle();
 		ArrayList<Pool> pools = new ArrayList<>();
-		
 		
 		for (int i=0; i < nbPools;i++) {
 		 	pools.add(new Pool());
 		}
 		
-		for (int i=0; i < allTiles.size()/nbPools;i++) {
+		int nbTilesPool = allTiles.size()/nbPools;
+		
+		for (int i=0; i < nbTilesPool;i++) {
 			for (Pool pool : pools) {
 				pool.addTile(allTiles.removeFirst());
 			}
@@ -53,6 +56,23 @@ public class TileBag {
 
 	public List<Tile> getAllTiles() {
 		return allTiles;
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(allTiles);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		TileBag other = (TileBag) obj;
+		return Objects.equals(allTiles, other.allTiles);
 	}
 
 	

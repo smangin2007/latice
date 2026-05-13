@@ -10,7 +10,9 @@ public class Console {
 	public static void message(String text) {		
 		 System.out.println("\n" + "TESTING METHOD : " + text + "\n");
 	}
-
+	
+	
+	
 	public static void title(String text) {
 		System.out.println("");
 		System.out.println(DIVIDER_GAMEBOARD);
