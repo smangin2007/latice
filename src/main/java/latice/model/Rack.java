@@ -14,7 +14,7 @@ public class Rack {
 	}
 
 	public Rack() {
-		this.tiles = new ArrayList<>();
+		this(new ArrayList<>());
 	}
 	
 	public void addTile(Tile tile) {

@@ -12,7 +12,7 @@ public class Pool {
 	}
 
 	public Pool() {
-		this.allTiles = new ArrayList<>();
+		this(new ArrayList<>());
 	}
 
 	public boolean isEmpty() {

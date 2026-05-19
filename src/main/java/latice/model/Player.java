@@ -16,10 +16,7 @@ public class Player {
 	
 
 	public Player(String name, Pool pool, Rack rack) {
-		this.name = name;
-		this.pool = pool;
-		this.rack = rack;
-		this.nbPoints = 0;
+		this(name,pool,rack,0);
 	}
 
 

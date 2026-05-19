@@ -28,9 +28,13 @@ public class GameBoard {
 		new Position(9,9)
 	);
 	public static final Position MOON_POSITION = new Position(5,5);
+	
+	public GameBoard(Map<Position, Tile> board) {
+		this.board = board;
+	}
 
 	public GameBoard() {
-		this.board = new HashMap<>();
+		this(new HashMap<>());
 	}
 
 	public Map<Position, Tile> board() {

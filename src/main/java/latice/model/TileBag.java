@@ -18,7 +18,7 @@ public class TileBag {
 	}
 	
 	public TileBag() {
-		this.allTiles = new ArrayList<>();
+		this(new ArrayList<>());
 		this.initAllTiles();
 	}
 	
