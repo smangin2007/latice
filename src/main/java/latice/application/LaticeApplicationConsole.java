@@ -8,7 +8,7 @@ import latice.model.GameBoard;
 import latice.model.Pool;
 import latice.model.Position;
 import latice.model.Rack;
-import latice.model.SquareType;
+import latice.model.SpecialSquare;
 import latice.model.TileBag;
 import latice.model.tile.Tile;
 
@@ -46,9 +46,9 @@ public class LaticeApplicationConsole implements GameView{
 				if (gameboard.board().containsKey(positionSearched)) {	
 					gameBoardAscii.append(newSquare(tileToAscii(gameboard.board().get(positionSearched))));
 				} else if (GameBoard.SUN_POSITIONS.contains(positionSearched)){
-					gameBoardAscii.append(newSquare(SquareType.SUN.ascii()));
+					gameBoardAscii.append(newSquare(SpecialSquare.SUN.ascii()));
 				} else if (GameBoard.MOON_POSITION.equals(positionSearched)){
-					gameBoardAscii.append(newSquare(SquareType.MOON.ascii()));
+					gameBoardAscii.append(newSquare(SpecialSquare.MOON.ascii()));
 				} else {
 					gameBoardAscii.append(newSquare(EMPTY_SQUARE));
 				}
