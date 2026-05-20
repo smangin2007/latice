@@ -91,5 +91,6 @@ public class LaticeApplicationConsole implements GameView{
 		
 		GameBoard gameBoard = new GameBoard();
 		console.showGameBoard(gameBoard);
+	
 	}
 }

@@ -18,6 +18,10 @@ public class Player {
 	public Player(String name, Pool pool, Rack rack) {
 		this(name,pool,rack,0);
 	}
+	
+	public Player(String name, Pool pool) {
+		this(name,pool,new Rack(),0);
+	}
 
 
 	public Integer getNbPoints() {
