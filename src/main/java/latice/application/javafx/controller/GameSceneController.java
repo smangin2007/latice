@@ -5,13 +5,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import latice.application.GameView;
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Position;
 import latice.model.Rack;
 import latice.model.tile.Tile;
 
-public class GameSceneController {
+public class GameSceneController implements GameView{
 
     @FXML
     private GridPane gridPane;
@@ -21,33 +22,7 @@ public class GameSceneController {
 
     @FXML
     public void initialize() {
-
-        Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
-        Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
-        Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
-
-        for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
-            for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
-                Position pos = new Position(row, col);
-                Image img;
-                if (GameBoard.SUN_POSITIONS.contains(pos)) {
-                    img = sun;
-                } else if (GameBoard.MOON_POSITION.equals(pos)) {
-                    img = moon;
-                } else {
-                    img = normal;
-                }
-                ImageView imageView = new ImageView(img);
-                imageView.setFitWidth(75);
-                imageView.setFitHeight(75);
-                imageView.setPreserveRatio(false);
-                StackPane cell = new StackPane(imageView);
-                cell.setStyle(
-                        "-fx-border-color: #444;");
-                gridPane.add(cell, col - 1, row - 1);
-            }
-        }
-       
+       showGameBoard();
     }
 
     public void showRack(Rack rack) {
@@ -66,4 +41,32 @@ public class GameSceneController {
             rackPane.add(cell, col++, 0);
         }
     }
+
+	@Override
+	public void showGameBoard() {
+		 Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
+	     Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
+	     Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
+
+	     for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
+	    	 for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
+	    		 Position pos = new Position(row, col);
+	             Image img;
+	             if (GameBoard.SUN_POSITIONS.contains(pos)) {
+	                img = sun;
+	             } else if (GameBoard.MOON_POSITION.equals(pos)) {
+	                img = moon;
+	             } else {
+	                img = normal;
+	             }
+	             ImageView imageView = new ImageView(img);
+	             imageView.setFitWidth(75);
+	             imageView.setFitHeight(75);
+	             imageView.setPreserveRatio(false);
+	             StackPane cell = new StackPane(imageView);
+	             cell.setStyle("-fx-border-color: #444;");
+	             gridPane.add(cell, col - 1, row - 1);
+	        }
+	    }
+	}
 }
