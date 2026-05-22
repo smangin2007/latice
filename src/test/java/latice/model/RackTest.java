@@ -30,4 +30,15 @@ class RackTest {
 		rack.clear();
 		assertTrue(rack.isEmpty());
 	}
+	
+	@Test
+	void rack_should_be_empty_after_removeTile_with_one_tile() {
+		assertTrue(rack.isEmpty());
+		
+		rack.addTile(RED_TURTLE);
+		assertFalse(rack.isEmpty());
+		
+		rack.removeTile(RED_TURTLE);
+		assertTrue(rack.isEmpty());
+	}
 }
