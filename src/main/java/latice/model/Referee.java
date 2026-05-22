@@ -51,9 +51,10 @@ public class Referee {
 		
 		Boolean tileIsPlayable = false;
 		
-		if (gameBoard.isEmpty() && !position.equals(GameBoard.MOON_POSITION)) {
-			return tileIsPlayable;
+		if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
+				tileIsPlayable = true; 
 		}
+			
 		
 		List<Tile> adjacentTiles = new ArrayList<>();
 		List<Position> adjacentPositions = Arrays.asList(new Position(position.column()-1,position.row()-1),
