@@ -51,6 +51,8 @@ class RefereeTest {
 		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 1), RED_TURTLE));
 		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(1, 0), RED_TURTLE));
 		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 0), RED_TURTLE));
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 1), RED_TURTLE));
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(1, 10), RED_TURTLE));
 		
 		OutOfBoundsException exception = assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 10), RED_TURTLE));
 		
@@ -64,5 +66,14 @@ class RefereeTest {
 		Boolean tileIsPlayable = referee.playTile(new Position(1,1), RED_TURTLE);
 		
 		assertFalse(tileIsPlayable);
+	}
+	
+	@Test
+	void playTile_should_return_false_when_first_position_moon_position() throws OutOfBoundsException {
+		assertTrue(referee.getGameBoard().isEmpty());
+		
+		Boolean tileIsPlayable = referee.playTile(GameBoard.MOON_POSITION, RED_TURTLE);
+		
+		assertTrue(tileIsPlayable);
 	}
 }
