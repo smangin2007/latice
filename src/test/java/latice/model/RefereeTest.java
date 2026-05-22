@@ -1,6 +1,8 @@
 package latice.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -9,8 +11,15 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
+import latice.util.OutOfBoundsException;
+
 class RefereeTest {
 	Referee referee;
+	private static final Tile RED_TURTLE = new Tile(TileColor.RED,TileShape.TURTLE);
+
 	
 	@BeforeEach
 	void cleanReferee() {
@@ -37,4 +46,10 @@ class RefereeTest {
 		assertTrue(player == "player1" || player == "player2");
 	}
 
+	@Test
+	void should_throw_OutOfBoundsException_when_position_not_valid_in_playTile() {
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 0), RED_TURTLE));
+		OutOfBoundsException exception = assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 10), RED_TURTLE));
+		assertEquals("Position is not possible", exception.getMessage());
+	}
 }
