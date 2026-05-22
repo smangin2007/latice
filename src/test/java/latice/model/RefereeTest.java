@@ -48,8 +48,10 @@ class RefereeTest {
 
 	@Test
 	void should_throw_OutOfBoundsException_when_position_not_valid_in_playTile() {
-		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 0), RED_TURTLE));
-		OutOfBoundsException exception = assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 10), RED_TURTLE));
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 1), RED_TURTLE));
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(1, 0), RED_TURTLE));
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 0), RED_TURTLE));
+		OutOfBoundsException exception = assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 10), RED_TURTLE));
 		assertEquals("Position is not possible", exception.getMessage());
 	}
 }
