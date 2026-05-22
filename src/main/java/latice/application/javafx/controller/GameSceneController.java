@@ -3,16 +3,18 @@ package latice.application.javafx.controller;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import latice.application.GameView;
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Position;
 import latice.model.Rack;
 import latice.model.tile.Tile;
 
-public class GameSceneController implements GameView{
+public class GameSceneController {
 
     @FXML
     private GridPane gridPane;
@@ -20,9 +22,65 @@ public class GameSceneController implements GameView{
     @FXML
     private GridPane rackPane;
 
+    private Tile draggedTile;
+    private StackPane draggedCell;
+
     @FXML
     public void initialize() {
-       showGameBoard();
+
+        Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
+        Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
+        Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
+
+        for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
+            for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
+
+                Position pos = new Position(row, col);
+                Image img;
+                if (GameBoard.SUN_POSITIONS.contains(pos)) {
+                    img = sun;
+                } else if (GameBoard.MOON_POSITION.equals(pos)) {
+                    img = moon;
+                } else {
+                    img = normal;
+                }
+                
+                ImageView imageView = new ImageView(img);
+                imageView.setFitWidth(75);
+                imageView.setFitHeight(75);
+                StackPane cell = new StackPane(imageView);
+                cell.setOnDragOver(event -> {
+                    if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
+                        event.acceptTransferModes(TransferMode.MOVE);
+                    }
+                    event.consume();
+                });
+                	
+                // Handle tile drop
+                cell.setOnDragDropped(event -> {
+                    Dragboard db = event.getDragboard();
+                    boolean success = false;
+
+                    if (db.hasString() && draggedTile != null) {
+                        String shapeName = draggedTile.getShape().name().toLowerCase();
+                        String colorName = draggedTile.getColor().name().toLowerCase();
+                        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+                        Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
+                        ImageView tileView = new ImageView(tileImage);
+                        tileView.setFitWidth(65);
+                        tileView.setFitHeight(65);
+                        cell.getChildren().add(tileView);
+                        // Remove tile from rack
+                        rackPane.getChildren().remove(draggedCell);
+                        success = true;
+                    }
+                    // Event drag completion
+                    event.setDropCompleted(success);
+                    event.consume();
+                });
+                gridPane.add(cell, col - 1, row - 1);
+            }
+        }
     }
 
     public void showRack(Rack rack) {
@@ -37,36 +95,21 @@ public class GameSceneController implements GameView{
             imageView.setFitWidth(75);
             imageView.setFitHeight(75);
             StackPane cell = new StackPane(imageView);
-            cell.setStyle("-fx-border-color: #444;");
+            
+            // Start drag when tile is clicked
+            cell.setOnDragDetected(event -> {
+
+                draggedTile = tile;
+                draggedCell = cell;
+                Dragboard db = cell.startDragAndDrop(TransferMode.MOVE);
+                ClipboardContent content = new ClipboardContent();
+                content.putString("tile");
+                db.setContent(content);
+                db.setDragView(image, 37, 37);	// Center drag image on cursor
+                event.consume();
+            });
+
             rackPane.add(cell, col++, 0);
         }
     }
-
-	@Override
-	public void showGameBoard() {
-		 Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
-	     Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
-	     Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
-
-	     for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
-	    	 for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
-	    		 Position pos = new Position(row, col);
-	             Image img;
-	             if (GameBoard.SUN_POSITIONS.contains(pos)) {
-	                img = sun;
-	             } else if (GameBoard.MOON_POSITION.equals(pos)) {
-	                img = moon;
-	             } else {
-	                img = normal;
-	             }
-	             ImageView imageView = new ImageView(img);
-	             imageView.setFitWidth(75);
-	             imageView.setFitHeight(75);
-	             imageView.setPreserveRatio(false);
-	             StackPane cell = new StackPane(imageView);
-	             cell.setStyle("-fx-border-color: #444;");
-	             gridPane.add(cell, col - 1, row - 1);
-	        }
-	    }
-	}
 }
