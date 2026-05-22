@@ -8,13 +8,14 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import latice.application.GameView;
 import latice.model.Constants;
 import latice.model.GameBoard;
 import latice.model.Position;
 import latice.model.Rack;
 import latice.model.tile.Tile;
 
-public class GameSceneController {
+public class GameSceneController implements GameView{
 
     @FXML
     private GridPane gridPane;
@@ -28,31 +29,7 @@ public class GameSceneController {
     @FXML
     public void initialize() {
 
-        Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
-        Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
-        Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
-
-        for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
-            for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
-
-                Position pos = new Position(row, col);
-                Image img;
-                if (GameBoard.SUN_POSITIONS.contains(pos)) {
-                    img = sun;
-                } else if (GameBoard.MOON_POSITION.equals(pos)) {
-                    img = moon;
-                } else {
-                    img = normal;
-                }
-                
-                ImageView imageView = new ImageView(img);
-                imageView.setFitWidth(75);
-                imageView.setFitHeight(75);
-                StackPane cell = new StackPane(imageView);
-                manageTargetDnD(cell);
-                gridPane.add(cell, col - 1, row - 1);
-            }
-        }
+        showGameBoard();
     }
 
     public void showRack(Rack rack) {
@@ -67,8 +44,7 @@ public class GameSceneController {
             imageView.setFitWidth(75);
             imageView.setFitHeight(75);
             StackPane cell = new StackPane(imageView);
-            
-            // Start drag when tile is clicked
+           
             manageSourceDnD(tile, image, cell);
 
             rackPane.add(cell, col++, 0);
@@ -119,5 +95,37 @@ public class GameSceneController {
 		    event.setDropCompleted(success);
 		    event.consume();
 		});
+	}
+
+	@Override
+	public void showGameBoard() {
+		Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
+        Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
+        Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
+
+        for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
+            for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
+
+                Position pos = new Position(row, col);
+                Image img;
+                if (GameBoard.SUN_POSITIONS.contains(pos)) {
+                    img = sun;
+                } else if (GameBoard.MOON_POSITION.equals(pos)) {
+                    img = moon;
+                } else {
+                    img = normal;
+                }
+                
+                ImageView imageView = new ImageView(img);
+                imageView.setFitWidth(75);
+                imageView.setFitHeight(75);
+                StackPane cell = new StackPane(imageView);
+                
+                manageTargetDnD(cell);
+                
+                gridPane.add(cell, col - 1, row - 1);
+            }
+        }
+		
 	}
 }
