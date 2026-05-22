@@ -2,7 +2,9 @@ package latice.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+
+import latice.model.tile.Tile;
+import latice.util.OutOfBoundsException;
 
 public class Referee {
 
@@ -22,8 +24,7 @@ public class Referee {
 	}
 
 	public Player chooseRandomPlayer() {
-		Random random = new Random();
-		return players.get(random.nextInt(players.size()));
+		return players.get((int)(Math.random()*players.size()));
 	}
 	
 	public void createPlayers(List<String> playerNames,List<Pool> pools) {
@@ -39,13 +40,14 @@ public class Referee {
 		
 		for(Player player : players) {
 			player.initRack();
-		}
-		
-		Player currentPlayer = chooseRandomPlayer();
-		
-		
+		}		
 	}
 	
-	
-	
+	public void playTile(Position position,Tile tile) throws OutOfBoundsException {
+		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
+			throw new OutOfBoundsException("Position is not possible");
+		}
+		gameBoard.put(position, tile);
+	}
+
 }
