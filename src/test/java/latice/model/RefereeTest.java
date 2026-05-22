@@ -27,5 +27,14 @@ class RefereeTest {
 		
 		assertFalse(referee.getPlayers().isEmpty());
 	}
+	
+	@Test
+	void should_return_a_random_player() {
+		referee.startGame(Arrays.asList("player1","player2"));
+		
+		String player = referee.chooseRandomPlayer().getName();
+		
+		assertTrue(player == "player1" || player == "player2");
+	}
 
 }
