@@ -58,8 +58,10 @@ class RefereeTest {
 	}
 	
 	@Test
-	void playTile_should_return_false_when_moon_position() throws OutOfBoundsException {
-		Boolean tileIsPlayable = referee.playTile(GameBoard.MOON_POSITION, RED_TURTLE);
+	void playTile_should_return_false_when_first_position_not_moon_position() throws OutOfBoundsException {
+		assertTrue(referee.getGameBoard().isEmpty());
+		
+		Boolean tileIsPlayable = referee.playTile(new Position(1,1), RED_TURTLE);
 		
 		assertFalse(tileIsPlayable);
 	}
