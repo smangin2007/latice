@@ -1,14 +1,55 @@
 package latice.model;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class RefereeTest {
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
+import latice.util.OutOfBoundsException;
 
+class RefereeTest {
+	Referee referee;
+	private static final Tile RED_TURTLE = new Tile(TileColor.RED,TileShape.TURTLE);
+
+	
+	@BeforeEach
+	void cleanReferee() {
+		referee = new Referee();
+	}
+	
 	@Test
-	void test() {
-		fail("Not yet implemented");
+	void createPlayers_should_add_players() {
+		assertTrue(referee.getPlayers().isEmpty());
+		
+		TileBag tileBag = new TileBag();
+		List<Pool> pools = tileBag.splitIntoPools(2);
+		referee.createPlayers(Arrays.asList("player1","player2"),pools);
+		
+		assertFalse(referee.getPlayers().isEmpty());
+	}
+	
+	@Test
+	void should_return_a_random_player() {
+		referee.startGame(Arrays.asList("player1","player2"));
+		
+		String player = referee.chooseRandomPlayer().getName();
+		
+		assertTrue(player == "player1" || player == "player2");
 	}
 
+	@Test
+	void should_throw_OutOfBoundsException_when_position_not_valid_in_playTile() {
+		assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(0, 0), RED_TURTLE));
+		OutOfBoundsException exception = assertThrows(OutOfBoundsException.class, () -> referee.playTile(new Position(10, 10), RED_TURTLE));
+		assertEquals("Position is not possible", exception.getMessage());
+	}
 }
