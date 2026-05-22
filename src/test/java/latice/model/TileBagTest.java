@@ -18,7 +18,7 @@ class TileBagTest {
 	TileBag bag;
 	
 	@BeforeEach
-	void cleanGameBoards() {
+	void cleanTileBag() {
 		bag = new TileBag();
 	}
 	
