@@ -4,55 +4,64 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="root" alignment="TOP_CENTER" spacing="40.0" style="-fx-background-color: lightgray;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
+<VBox fx:id="root" alignment="CENTER" spacing="20.0" style="-fx-background-color: lightgray;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
+
    <padding>
       <Insets top="40.0" />
    </padding>
 
    <children>
 
-      <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
-         <columnConstraints>
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-         </columnConstraints>
+      <StackPane alignment="CENTER" prefWidth="675">
 
-         <rowConstraints>
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-         </rowConstraints>
-      </GridPane>
+         <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
+            <columnConstraints>
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+            </columnConstraints>
 
-      <GridPane fx:id="rackPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
-         <columnConstraints>
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-         </columnConstraints>
+            <rowConstraints>
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+            </rowConstraints>
+         </GridPane>
 
-         <rowConstraints>
-            <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-         </rowConstraints>
-      </GridPane>
+      </StackPane>
+
+      <StackPane alignment="CENTER" prefWidth="675">
+
+         <GridPane fx:id="rackPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
+            <columnConstraints>
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+            </columnConstraints>
+
+            <rowConstraints>
+               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+            </rowConstraints>
+         </GridPane>
+
+      </StackPane>
 
    </children>
 </VBox>
