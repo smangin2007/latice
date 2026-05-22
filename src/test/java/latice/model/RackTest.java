@@ -1,14 +1,30 @@
 package latice.model;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class RackTest {
-
+	
+	Rack rack;
+	
+	@BeforeEach
+	void cleanRack() {
+		rack = new Rack();
+	}
+	
 	@Test
-	void test() {
-		fail("Not yet implemented");
+	void rack_should_be_empty_at_start_and_clear_method() {
+		assertTrue(rack.isEmpty());
+		
+		rack.initTiles(new Pool());
+		assertFalse(rack.isEmpty());
+		
+		rack.clear();
+		assertTrue(rack.isEmpty());
 	}
 
 }
