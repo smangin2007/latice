@@ -90,6 +90,7 @@ public class GameSceneController implements GameView{
 		        // Remove tile from rack
 		        rackPane.getChildren().remove(draggedCell);
 		        success = true;
+		 
 		    }
 		    // Event drag completion
 		    event.setDropCompleted(success);
