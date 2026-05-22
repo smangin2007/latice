@@ -2,13 +2,17 @@ package latice.model;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import latice.model.tile.Tile;
+import latice.model.tile.TileColor;
+import latice.model.tile.TileShape;
+
 class RackTest {
 	
+	private static final Tile RED_TURTLE = new Tile(TileColor.RED,TileShape.TURTLE);
 	Rack rack;
 	
 	@BeforeEach
@@ -26,5 +30,15 @@ class RackTest {
 		rack.clear();
 		assertTrue(rack.isEmpty());
 	}
-
+	
+	@Test
+	void rack_should_be_empty_after_removeTile_with_one_tile() {
+		assertTrue(rack.isEmpty());
+		
+		rack.addTile(RED_TURTLE);
+		assertFalse(rack.isEmpty());
+		
+		rack.removeTile(RED_TURTLE);
+		assertTrue(rack.isEmpty());
+	}
 }
