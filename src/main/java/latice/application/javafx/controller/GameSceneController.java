@@ -49,35 +49,7 @@ public class GameSceneController {
                 imageView.setFitWidth(75);
                 imageView.setFitHeight(75);
                 StackPane cell = new StackPane(imageView);
-                cell.setOnDragOver(event -> {
-                    if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
-                        event.acceptTransferModes(TransferMode.MOVE);
-                    }
-                    event.consume();
-                });
-                	
-                // Handle tile drop
-                cell.setOnDragDropped(event -> {
-                    Dragboard db = event.getDragboard();
-                    boolean success = false;
-
-                    if (db.hasString() && draggedTile != null) {
-                        String shapeName = draggedTile.getShape().name().toLowerCase();
-                        String colorName = draggedTile.getColor().name().toLowerCase();
-                        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
-                        Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
-                        ImageView tileView = new ImageView(tileImage);
-                        tileView.setFitWidth(65);
-                        tileView.setFitHeight(65);
-                        cell.getChildren().add(tileView);
-                        // Remove tile from rack
-                        rackPane.getChildren().remove(draggedCell);
-                        success = true;
-                    }
-                    // Event drag completion
-                    event.setDropCompleted(success);
-                    event.consume();
-                });
+                manageTargetDnD(cell);
                 gridPane.add(cell, col - 1, row - 1);
             }
         }
@@ -97,19 +69,55 @@ public class GameSceneController {
             StackPane cell = new StackPane(imageView);
             
             // Start drag when tile is clicked
-            cell.setOnDragDetected(event -> {
-
-                draggedTile = tile;
-                draggedCell = cell;
-                Dragboard db = cell.startDragAndDrop(TransferMode.MOVE);
-                ClipboardContent content = new ClipboardContent();
-                content.putString("tile");
-                db.setContent(content);
-                db.setDragView(image, 37, 37);	// Center drag image on cursor
-                event.consume();
-            });
+            manageSourceDnD(tile, image, cell);
 
             rackPane.add(cell, col++, 0);
         }
     }
+
+	private void manageSourceDnD(Tile tile, Image image, StackPane cell) {
+		cell.setOnDragDetected(event -> {
+
+		    draggedTile = tile;
+		    draggedCell = cell;
+		    Dragboard db = cell.startDragAndDrop(TransferMode.MOVE);
+		    ClipboardContent content = new ClipboardContent();
+		    content.putString("tile");
+		    db.setContent(content);
+		    db.setDragView(image, 37, 37);	// Center drag image on cursor
+		    event.consume();
+		});
+	}
+    
+    private void manageTargetDnD(StackPane cell) {
+		cell.setOnDragOver(event -> {
+		    if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
+		        event.acceptTransferModes(TransferMode.MOVE);
+		    }
+		    event.consume();
+		});
+			
+		// Handle tile drop
+		cell.setOnDragDropped(event -> {
+		    Dragboard db = event.getDragboard();
+		    boolean success = false;
+
+		    if (db.hasString() && draggedTile != null) {
+		        String shapeName = draggedTile.getShape().name().toLowerCase();
+		        String colorName = draggedTile.getColor().name().toLowerCase();
+		        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+		        Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
+		        ImageView tileView = new ImageView(tileImage);
+		        tileView.setFitWidth(65);
+		        tileView.setFitHeight(65);
+		        cell.getChildren().add(tileView);
+		        // Remove tile from rack
+		        rackPane.getChildren().remove(draggedCell);
+		        success = true;
+		    }
+		    // Event drag completion
+		    event.setDropCompleted(success);
+		    event.consume();
+		});
+	}
 }
