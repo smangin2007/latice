@@ -21,8 +21,8 @@ public class LaticeApplicationJavaFX extends Application {
 
         Referee referee = new Referee();
         referee.startGame(Arrays.asList("player1","player2"));
-        Player player = referee.chooseRandomPlayer();
-        controller.showRack(player.getRack());
+        Player currentPlayer = referee.chooseRandomPlayer();
+        controller.showRack(currentPlayer.getRack());
 
         Scene scene = new Scene(root);
         stage.setTitle("Latice");
