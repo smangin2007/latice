@@ -21,7 +21,8 @@ class RefereeTest {
 	private static final Tile RED_TURTLE = new Tile(TileColor.RED,TileShape.TURTLE);
 	private static final Tile GREEN_TURTLE = new Tile(TileColor.GREEN,TileShape.TURTLE);
 	private static final Tile RED_BIRD = new Tile(TileShape.BIRD,TileColor.RED);
-	
+	private static final Tile GREEN_BIRD = new Tile(TileShape.BIRD,TileColor.GREEN);
+
 	@BeforeEach
 	void cleanReferee() {
 		referee = new Referee();
@@ -103,5 +104,13 @@ class RefereeTest {
 		assertFalse(referee.getGameBoard().isEmpty());
 		
 		assertTrue(referee.playTile(new Position(4, 4), RED_BIRD));
+	}
+	
+	@Test
+	void playTile_should_return_false_when_position_next_to_a_different_tile() throws OutOfBoundsException {
+		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
+		assertFalse(referee.getGameBoard().isEmpty());
+		
+		assertFalse(referee.playTile(new Position(4, 4), GREEN_BIRD));
 	}
 }
