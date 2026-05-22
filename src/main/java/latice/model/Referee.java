@@ -37,6 +37,10 @@ public class Referee {
 		List<Pool> pools = tileBag.splitIntoPools(playerNames.size());
 		createPlayers(playerNames,pools);
 		
+		for(Player player : players) {
+			player.initRack();
+		}
+		
 		Player currentPlayer = chooseRandomPlayer();
 		
 		

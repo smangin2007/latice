@@ -1,14 +1,15 @@
 package latice.application.javafx;
 
+import java.util.Arrays;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 import latice.application.javafx.controller.GameSceneController;
-import latice.model.Pool;
-import latice.model.Rack;
-import latice.model.TileBag;
+import latice.model.Player;
+import latice.model.Referee;
 
 public class LaticeApplicationJavaFX extends Application {
 
@@ -18,11 +19,10 @@ public class LaticeApplicationJavaFX extends Application {
         Parent root = loader.load();
         GameSceneController controller = loader.getController();
 
-        TileBag tileBag = new TileBag();
-        Pool pool = tileBag.splitIntoPools(1).getFirst();
-        Rack rack = new Rack();
-        rack.initTiles(pool);
-        controller.showRack(rack);
+        Referee referee = new Referee();
+        referee.startGame(Arrays.asList("player1","player2"));
+        Player player = referee.chooseRandomPlayer();
+        controller.showRack(player.getRack());
 
         Scene scene = new Scene(root);
         stage.setTitle("Latice");

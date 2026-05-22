@@ -23,6 +23,9 @@ public class Player {
 		this(name,pool,new Rack(),0);
 	}
 
+	public void initRack() {
+		rack.initTiles(pool);
+	}
 
 	public Integer getNbPoints() {
 		return nbPoints;
