@@ -57,6 +57,10 @@ public class GameBoard {
 			return true;
 		}
 	}
+	
+	public void play(Position position, Tile tile) {
+		board.put(position, tile);
+	}
 
 	public void clear() {
 		board.clear();

@@ -1,6 +1,7 @@
 package latice.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import latice.model.tile.Tile;
@@ -48,11 +49,34 @@ public class Referee {
 			throw new OutOfBoundsException("Position is not possible");
 		}
 		
-		if (gameBoard.isEmpty() && !position.equals(gameBoard.MOON_POSITION)) {
-			return false;
+		Boolean tileIsPlayable = false;
+		
+		if (gameBoard.isEmpty() && !position.equals(GameBoard.MOON_POSITION)) {
+			return tileIsPlayable;
 		}
 		
-		return gameBoard.put(position, tile);
+		List<Tile> adjacentTiles = new ArrayList<>();
+		List<Position> adjacentPositions = Arrays.asList(new Position(position.column()-1,position.row()-1),
+														new Position(position.column()+1,position.row()-1),
+														new Position(position.column()+1,position.row()+1),
+														new Position(position.column()-1,position.row()+1));
+	
+		
+		for(Position adjacentPosition : adjacentPositions) {
+			if (gameBoard.isTileAt(adjacentPosition)) {
+				adjacentTiles.add(gameBoard.tileAt(adjacentPosition));
+			}
+		}
+		
+		for(Tile adjacentTile : adjacentTiles) {
+			tileIsPlayable = tileIsPlayable || tile.matches(adjacentTile);
+		}
+		
+		if (tileIsPlayable) {
+			gameBoard.play(position, tile);
+		}
+		
+		return tileIsPlayable;
 	}
 	
 	public GameBoard getGameBoard() {
