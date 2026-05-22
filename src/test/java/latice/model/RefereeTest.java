@@ -76,4 +76,15 @@ class RefereeTest {
 		
 		assertTrue(tileIsPlayable);
 	}
+	
+	@Test
+	void playTile_should_return_true_when_position_next_to_an_identical_tile() throws OutOfBoundsException {
+		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
+		assertFalse(referee.getGameBoard().isEmpty());
+		
+		assertTrue(referee.playTile(new Position(4, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(6, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(6, 6), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 6), RED_TURTLE));
+	}
 }
