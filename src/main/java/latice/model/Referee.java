@@ -54,4 +54,12 @@ public class Referee {
 		
 		return gameBoard.put(position, tile);
 	}
+	
+	public GameBoard getGameBoard() {
+		return gameBoard;
+	}
+
+	public List<Player> getPlayers() {
+		return players;
+	}
 }
