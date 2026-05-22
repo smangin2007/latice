@@ -43,11 +43,15 @@ public class Referee {
 		}		
 	}
 	
-	public void playTile(Position position,Tile tile) throws OutOfBoundsException {
+	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
 		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
 			throw new OutOfBoundsException("Position is not possible");
 		}
-		gameBoard.put(position, tile);
+		
+		if (gameBoard.isEmpty() && !position.equals(gameBoard.MOON_POSITION)) {
+			return false;
+		}
+		
+		return gameBoard.put(position, tile);
 	}
-
 }
