@@ -12,20 +12,14 @@ import latice.model.Player;
 import latice.model.Referee;
 
 public class LaticeApplicationJavaFX extends Application {
-
-	Referee referee;
-	Player currentPlayer;
 	
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GameScene.fxml"));
         Parent root = loader.load();
         GameSceneController controller = loader.getController();
-
-        referee = new Referee();
-        referee.startGame(Arrays.asList("player1","player2"));
-        currentPlayer = referee.chooseRandomPlayer();
-        controller.showRack(currentPlayer.getRack());
+        
+        controller.showRack();
 
         Scene scene = new Scene(root);
         stage.setTitle("Latice");

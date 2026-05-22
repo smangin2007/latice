@@ -19,10 +19,10 @@ public class LaticeApplicationConsole implements GameView{
 	public static final String REMOVE_COLOR = "\033[0m";
 	
 	public static GameBoard gameBoard;
-	
+	public static Rack currentPlayerRack;
 	@Override
-	public void showRack(Rack rack) {
-		for (Tile tile : rack.tiles()) {
+	public void showRack() {
+		for (Tile tile : this.currentPlayerRack.tiles()) {
 			System.out.println(tile);
 		}
 	}
@@ -76,18 +76,20 @@ public class LaticeApplicationConsole implements GameView{
 		rack1.initTiles(pool1);
 		rack2.initTiles(pool2);
 		
+		currentPlayerRack = rack1;
+		
 		System.out.println("rack 1 :\n");
-		console.showRack(rack1);
+		console.showRack();
 		
 		System.out.println("\n\nPlaying the first tile of rack 1 : \n");
 		System.out.println(rack1.playTile(0));
 		
 		System.out.println("\n\nrack 1 :\n");
-		console.showRack(rack1);
+		console.showRack();
 		
 		System.out.println("\n\ndrawing a tile for rack 1 : \n");
 		rack1.draw(pool1);
-		console.showRack(rack1);
+		console.showRack();
 		System.out.println("\n\n");
 		rack1.draw(pool1);
 		

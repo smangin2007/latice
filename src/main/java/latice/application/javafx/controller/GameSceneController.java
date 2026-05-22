@@ -1,5 +1,7 @@
 package latice.application.javafx.controller;
 
+import java.util.Arrays;
+
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -9,11 +11,15 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import latice.application.GameView;
+import latice.application.javafx.LaticeApplicationJavaFX;
 import latice.model.Constants;
 import latice.model.GameBoard;
+import latice.model.Player;
 import latice.model.Position;
 import latice.model.Rack;
+import latice.model.Referee;
 import latice.model.tile.Tile;
+import latice.util.OutOfBoundsException;
 
 public class GameSceneController implements GameView{
 
@@ -25,17 +31,23 @@ public class GameSceneController implements GameView{
 
     private Tile draggedTile;
     private StackPane draggedCell;
+    private Referee referee;
+    private Player currentPlayer;
 
     @FXML
     public void initialize() {
 
         showGameBoard();
+        
+        referee = new Referee();
+        referee.startGame(Arrays.asList("player1","player2"));
+        currentPlayer = referee.chooseRandomPlayer();
     }
 
-    public void showRack(Rack rack) {
+    public void showRack() {
         rackPane.getChildren().clear();
         int col = 0;
-        for (Tile tile : rack.tiles()) {
+        for (Tile tile : currentPlayer.getRack().tiles()) {
             String shapeName = tile.getShape().name().toLowerCase();
             String colorName = tile.getColor().name().toLowerCase();
             String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
@@ -90,7 +102,7 @@ public class GameSceneController implements GameView{
 		        // Remove tile from rack
 		        rackPane.getChildren().remove(draggedCell);
 		        success = true;
-		 
+		        
 		    }
 		    // Event drag completion
 		    event.setDropCompleted(success);
