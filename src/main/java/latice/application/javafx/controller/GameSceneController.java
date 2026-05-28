@@ -31,7 +31,6 @@ public class GameSceneController implements GameView{
     private Tile draggedTile;
     private StackPane draggedCell;
     private Referee referee;
-    private Player currentPlayer;
 
     @FXML
     public void initialize() {
@@ -40,13 +39,12 @@ public class GameSceneController implements GameView{
         
         referee = new Referee();
         referee.startGame(Arrays.asList("player1","player2"));
-        currentPlayer = referee.chooseRandomPlayer();
     }
 
     public void showRack() {
         rackPane.getChildren().clear();
         int col = 0;
-        for (Tile tile : currentPlayer.getRack().tiles()) {
+        for (Tile tile : referee.getCurrentPlayer().getRack().tiles()) {
             String shapeName = tile.getShape().name().toLowerCase();
             String colorName = tile.getColor().name().toLowerCase();
             String imagePath = "/images/" + shapeName + "_" + colorName + ".png";

@@ -11,9 +11,7 @@ public class Referee {
 
 	private GameBoard gameBoard;
 	private List<Player> players;
-	
-	
-	
+	private Player currentPlayer;
 	
 	public Referee(GameBoard gameBoard, List<Player> players) {
 		this.gameBoard = gameBoard;
@@ -41,43 +39,66 @@ public class Referee {
 		
 		for(Player player : players) {
 			player.initRack();
-		}		
+		}
+		
+		currentPlayer = chooseRandomPlayer();
 	}
 	
 	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
-		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
-			throw new OutOfBoundsException("Position is not possible");
-		}
-		
 		boolean tileIsPlayable = false;
 		
-		if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
+		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
+			throw new OutOfBoundsException("Position is not possible");
+		} else if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
 				tileIsPlayable = true; 
-				System.out.println("a");
-		}
+		} else {
+			List<Tile> adjacentTiles = new ArrayList<>();
+			List<Position> adjacentPositions = Arrays.asList(new Position(position.row(),position.column()-1),
+															new Position(position.row(),position.column()+1),
+															new Position(position.row()+1,position.column()),
+															new Position(position.row()-1,position.column()));
+			int nbAdjacentTilesMatching = 0;
 			
-		
-		List<Tile> adjacentTiles = new ArrayList<>();
-		List<Position> adjacentPositions = Arrays.asList(new Position(position.row(),position.column()-1),
-														new Position(position.row(),position.column()+1),
-														new Position(position.row()+1,position.column()),
-														new Position(position.row()-1,position.column()));
-		
-		for(Position adjacentPosition : adjacentPositions) {
-			if (gameBoard.isTileAt(adjacentPosition)) {
-				adjacentTiles.add(gameBoard.tileAt(adjacentPosition));
+			for(Position adjacentPosition : adjacentPositions) {
+				if (gameBoard.isTileAt(adjacentPosition)) {
+					adjacentTiles.add(gameBoard.tileAt(adjacentPosition));
+				}
+			}
+			
+			for(Tile adjacentTile : adjacentTiles) {
+				if( tile.matches(adjacentTile)) {
+					nbAdjacentTilesMatching++;
+				}
+			}
+			
+			if (nbAdjacentTilesMatching!=0 && nbAdjacentTilesMatching == adjacentTiles.size()) {
+				tileIsPlayable = true;
+				givePointsToCurrentPlayers(numberOfPoints(nbAdjacentTilesMatching));
 			}
 		}
 		
-		for(Tile adjacentTile : adjacentTiles) {
-			tileIsPlayable = tileIsPlayable || tile.matches(adjacentTile);
-		}
-		
 		if (tileIsPlayable) {
-			gameBoard.play(position, tile);
+			return gameBoard.play(position, tile);
 		}
 		
 		return tileIsPlayable;
+	}
+	
+	
+
+	public Integer numberOfPoints(Integer nbAdjacentTiles) {
+		if (nbAdjacentTiles == 2) {
+			return 1;
+		} else if  (nbAdjacentTiles == 3) {
+			return 2;
+		} else if  (nbAdjacentTiles == 4) {
+			return 4;
+		}
+		return 0;
+	}
+	
+	public void givePointsToCurrentPlayers(Integer nbPoints) {
+		currentPlayer.setNbPoints(currentPlayer.getNbPoints() + nbPoints);
 	}
 	
 	public GameBoard getGameBoard() {
@@ -86,5 +107,13 @@ public class Referee {
 
 	public List<Player> getPlayers() {
 		return players;
+	}
+	
+	public Player getCurrentPlayer() {
+		return currentPlayer;
+	}
+
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
 	}
 }

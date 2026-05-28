@@ -58,8 +58,8 @@ public class GameBoard {
 		}
 	}
 	
-	public void play(Position position, Tile tile) {
-		board.put(position, tile);
+	public boolean play(Position position, Tile tile) {
+		return put(position, tile);
 	}
 
 	public void clear() {
