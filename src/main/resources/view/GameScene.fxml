@@ -9,8 +9,9 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
 
-<VBox fx:id="root" alignment="CENTER" prefHeight="874.0" prefWidth="1114.0" spacing="20.0" style="-fx-background-color: lightgray;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
+<VBox stylesheets="@/style/style.css" fx:id="root" alignment="CENTER" prefHeight="874.0" prefWidth="1114.0" spacing="20.0" style="-fx-background-color: lightgray;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
 
    <padding>
       <Insets top="40.0" />
@@ -54,7 +55,11 @@
 
          </StackPane>
 
-         <VBox prefWidth="200" spacing="15" />
+         <VBox prefWidth="200" spacing="15" alignment="TOP_CENTER">
+
+    		<Button onAction="#endTurn" text="Fin du tour" styleClass="button-end-turn"/>
+
+		</VBox>
 
       </HBox>
 
