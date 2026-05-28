@@ -11,15 +11,17 @@ public class Referee {
 	private GameBoard gameBoard;
 	private List<Player> players;
 	private Player currentPlayer;
+	private Player startingPlayer;
+	private Integer cyclesLeft;
 	
-	public Referee(GameBoard gameBoard, List<Player> players,Player currentPlayer) {
+	public Referee(GameBoard gameBoard, List<Player> players,Player currentPlayer,Integer cyclesLeft) {
 		this.gameBoard = gameBoard;
 		this.players = players;
 		this.currentPlayer = currentPlayer;
 	}
 	
 	public Referee() {
-		this(new GameBoard(),new ArrayList<>(),null);
+		this(new GameBoard(),new ArrayList<>(),null,-1);
 	}
 
 	public Player chooseRandomPlayer() {
@@ -33,6 +35,7 @@ public class Referee {
 	}
 	
 	public void startGame(List<String> playerNames) {
+		//TODO add execption for nbOfPlayers to be between 2 and 4
 		TileBag tileBag = new TileBag();
 		List<Pool> pools = tileBag.splitIntoPools(playerNames.size());
 		this.players.clear();
@@ -42,7 +45,27 @@ public class Referee {
 			player.initRack();
 		}
 		
-		currentPlayer = chooseRandomPlayer();
+		startingPlayer = chooseRandomPlayer();
+		currentPlayer = startingPlayer;
+		
+		if (players.size() == 2) {
+			this.cyclesLeft = Constants.NB_CYCLE_2_PLAYERS;
+		} else if (players.size() == 3) {
+			this.cyclesLeft = Constants.NB_CYCLE_3_PLAYERS;
+		} else {
+			this.cyclesLeft = Constants.NB_CYCLE_4_PLAYERS;
+		}
+	}
+	
+	public void nextPlayer() {
+		try {
+			currentPlayer = players.get(players.indexOf(currentPlayer)+1);
+		} catch (Exception e) {
+			currentPlayer = players.get(0);
+		}
+		if (currentPlayer == startingPlayer) {
+			cyclesLeft--;
+		}
 	}
 	
 	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
