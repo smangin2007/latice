@@ -20,6 +20,7 @@ import latice.model.Rack;
 import latice.model.Referee;
 import latice.model.tile.Tile;
 import latice.util.OutOfBoundsException;
+import latice.view.SquareView;
 
 public class GameSceneController implements GameView{
 
@@ -77,7 +78,7 @@ public class GameSceneController implements GameView{
 		});
 	}
     
-    private void manageTargetDnD(StackPane cell) {
+    private void manageTargetDnD(SquareView cell) {
 		cell.setOnDragOver(event -> {
 		    if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
 		        event.acceptTransferModes(TransferMode.MOVE);
@@ -91,7 +92,14 @@ public class GameSceneController implements GameView{
 		    boolean success = false;
 
 		    if (db.hasString() && draggedTile != null) {
-		  
+		    	try {
+		    		success = referee.playTile(cell.getPosition(), draggedTile);
+		    	} catch (OutOfBoundsException e) {
+		    		//TODO add label error maybe ?
+		    		System.out.println(e.getMessage());
+		    	}
+		    	
+		    	if (success) {
 		        String shapeName = draggedTile.getShape().name().toLowerCase();
 		        String colorName = draggedTile.getColor().name().toLowerCase();
 		        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
@@ -102,8 +110,7 @@ public class GameSceneController implements GameView{
 		        cell.getChildren().add(tileView);
 		        // Remove tile from rack
 		        rackPane.getChildren().remove(draggedCell);
-		        success = true;
-		        
+		    	}	        
 		    }
 		    // Event drag completion
 		    event.setDropCompleted(success);
@@ -133,7 +140,7 @@ public class GameSceneController implements GameView{
                 ImageView imageView = new ImageView(img);
                 imageView.setFitWidth(75);
                 imageView.setFitHeight(75);
-                StackPane cell = new StackPane(imageView);
+                SquareView cell = new SquareView(new Position(row,col), imageView);
                 
                 manageTargetDnD(cell);
                 
