@@ -1,7 +1,6 @@
 package latice.model;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import latice.model.tile.Tile;
@@ -56,7 +55,7 @@ public class Referee {
 		} else {
 			
 			
-			List<Tile> adjacentTiles = adjacentTiles(position,tile);
+			List<Tile> adjacentTiles = adjacentTiles(position);
 			
 			int nbAdjacentMatchingTiles = numberOfadjacentMatchingTiles(tile, adjacentTiles);
 			
@@ -73,7 +72,7 @@ public class Referee {
 		return tileIsPlayable;
 	}
 	
-	public List<Tile> adjacentTiles(Position position,Tile tile){
+	public List<Tile> adjacentTiles(Position position){
 		List<Tile> adjacentTiles = new ArrayList<>();
 		List<Position> adjacentPositions = new ArrayList<>();
 		

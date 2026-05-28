@@ -13,7 +13,6 @@ import javafx.scene.layout.StackPane;
 import latice.application.GameView;
 import latice.model.Constants;
 import latice.model.GameBoard;
-import latice.model.Player;
 import latice.model.Position;
 import latice.model.Referee;
 import latice.model.tile.Tile;
