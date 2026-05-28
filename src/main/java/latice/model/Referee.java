@@ -13,13 +13,14 @@ public class Referee {
 	private List<Player> players;
 	private Player currentPlayer;
 	
-	public Referee(GameBoard gameBoard, List<Player> players) {
+	public Referee(GameBoard gameBoard, List<Player> players,Player currentPlayer) {
 		this.gameBoard = gameBoard;
 		this.players = players;
+		this.currentPlayer = currentPlayer;
 	}
 	
 	public Referee() {
-		this(new GameBoard(),new ArrayList<>());
+		this(new GameBoard(),new ArrayList<>(),null);
 	}
 
 	public Player chooseRandomPlayer() {
@@ -35,6 +36,7 @@ public class Referee {
 	public void startGame(List<String> playerNames) {
 		TileBag tileBag = new TileBag();
 		List<Pool> pools = tileBag.splitIntoPools(playerNames.size());
+		this.players.clear();
 		createPlayers(playerNames,pools);
 		
 		for(Player player : players) {

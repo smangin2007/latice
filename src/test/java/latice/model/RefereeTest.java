@@ -26,26 +26,23 @@ class RefereeTest {
 	@BeforeEach
 	void cleanReferee() {
 		referee = new Referee();
+		referee.startGame(Arrays.asList("PlayerA","PlayerB"));
 	}
 	
 	@Test
 	void createPlayers_should_add_players() {
-		assertTrue(referee.getPlayers().isEmpty());
 		
-		TileBag tileBag = new TileBag();
-		List<Pool> pools = tileBag.splitIntoPools(2);
-		referee.createPlayers(Arrays.asList("player1","player2"),pools);
+		referee.startGame(Arrays.asList("PlayerA","PlayerB"));
 		
 		assertFalse(referee.getPlayers().isEmpty());
 	}
 	
 	@Test
 	void should_return_a_random_player() {
-		referee.startGame(Arrays.asList("player1","player2"));
 		
 		String player = referee.chooseRandomPlayer().getName();
 		
-		assertTrue(player == "player1" || player == "player2");
+		assertTrue(player == "PlayerA" || player == "PlayerB");
 	}
 
 	@Test
@@ -81,7 +78,7 @@ class RefereeTest {
 	
 	@Test
 	void playTile_should_return_true_when_position_next_to_an_identical_tile() throws OutOfBoundsException {
-		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
+		referee.playTile(GameBoard.MOON_POSITION, RED_TURTLE);
 		assertFalse(referee.getGameBoard().isEmpty());
 		
 		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
