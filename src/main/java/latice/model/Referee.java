@@ -68,6 +68,10 @@ public class Referee {
 		}
 	}
 	
+	public Boolean isGameEnd() {
+		return (cyclesLeft == 0);
+	}
+	
 	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
 		boolean tileIsPlayable = false;
 		
