@@ -84,10 +84,10 @@ class RefereeTest {
 		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
 		assertFalse(referee.getGameBoard().isEmpty());
 		
-		assertTrue(referee.playTile(new Position(4, 4), RED_TURTLE));
-		assertTrue(referee.playTile(new Position(6, 4), RED_TURTLE));
-		assertTrue(referee.playTile(new Position(6, 6), RED_TURTLE));
-		assertTrue(referee.playTile(new Position(4, 6), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(5, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(5, 6), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(6, 5), RED_TURTLE));
 	}
 	
 	@Test
@@ -95,7 +95,7 @@ class RefereeTest {
 		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
 		assertFalse(referee.getGameBoard().isEmpty());
 		
-		assertTrue(referee.playTile(new Position(4, 4), GREEN_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 5), GREEN_TURTLE));
 	}
 	
 	@Test
@@ -103,7 +103,7 @@ class RefereeTest {
 		referee.getGameBoard().play(GameBoard.MOON_POSITION, RED_TURTLE);
 		assertFalse(referee.getGameBoard().isEmpty());
 		
-		assertTrue(referee.playTile(new Position(4, 4), RED_BIRD));
+		assertTrue(referee.playTile(new Position(5, 4), RED_BIRD));
 	}
 	
 	@Test
