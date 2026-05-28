@@ -1,15 +1,12 @@
 package latice.application.javafx;
 
-import java.util.Arrays;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import latice.application.javafx.controller.GameSceneController;
-import latice.model.Player;
-import latice.model.Referee;
+
 
 public class LaticeApplicationJavaFX extends Application {
 	
