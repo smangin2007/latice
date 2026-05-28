@@ -5,18 +5,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import latice.application.javafx.controller.GameSceneController;
-
 
 public class LaticeApplicationJavaFX extends Application {
-	
+
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GameScene.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
         Parent root = loader.load();
-        GameSceneController controller = loader.getController();
-        
-        controller.showRack();
 
         Scene scene = new Scene(root);
         stage.setTitle("Latice");

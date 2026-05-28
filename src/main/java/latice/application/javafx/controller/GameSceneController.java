@@ -44,6 +44,7 @@ public class GameSceneController implements GameView{
         referee = new Referee();
         referee.startGame(Arrays.asList("player1","player2"));
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+        showRack();
     }
     
     @FXML
