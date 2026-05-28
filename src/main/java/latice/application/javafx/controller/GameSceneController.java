@@ -35,6 +35,9 @@ public class GameSceneController implements GameView{
     
     @FXML
     private Label currentPlayerLabel;
+    
+    @FXML
+    private Label scoreLabel;
 
     @FXML
     public void initialize() {
@@ -44,7 +47,14 @@ public class GameSceneController implements GameView{
         referee = new Referee();
         referee.startGame(Arrays.asList("player1","player2"));
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+        updateScoreLabel();
         showRack();
+    }
+    
+    private void updateScoreLabel() {
+        scoreLabel.setText(
+            "Score : " + referee.getCurrentPlayer().getNbPoints()
+        );
     }
     
     @FXML
@@ -55,6 +65,7 @@ public class GameSceneController implements GameView{
     	    );
     	}
         referee.nextPlayer();
+        updateScoreLabel();
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
         showRack();
     }
@@ -131,6 +142,7 @@ public class GameSceneController implements GameView{
 		    	    cell.getChildren().add(tileView);
 
 		    	    rackPane.getChildren().remove(draggedCell);
+		    	    updateScoreLabel();
 		    	}	        
 		    }
 		    // Event drag completion

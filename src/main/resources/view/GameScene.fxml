@@ -58,6 +58,8 @@
          <VBox prefWidth="200" spacing="15" alignment="TOP_CENTER">
 
     		<Button onAction="#endTurn" text="Fin du tour" styleClass="button-end-turn"/>
+    		
+    		<Label fx:id="scoreLabel" text="Score : 0" styleClass="score-label"/>
 
 		</VBox>
 
