@@ -72,7 +72,7 @@ public class GameSceneController implements GameView{
 		    ClipboardContent content = new ClipboardContent();
 		    content.putString("tile");
 		    db.setContent(content);
-		    db.setDragView(image, 37, 37);	// Center drag image on cursor
+		    db.setDragView(image, 37, 37);
 		    event.consume();
 		});
 	}
@@ -91,6 +91,7 @@ public class GameSceneController implements GameView{
 		    boolean success = false;
 
 		    if (db.hasString() && draggedTile != null) {
+		  
 		        String shapeName = draggedTile.getShape().name().toLowerCase();
 		        String colorName = draggedTile.getColor().name().toLowerCase();
 		        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
