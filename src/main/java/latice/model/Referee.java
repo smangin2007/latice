@@ -54,28 +54,15 @@ public class Referee {
 		} else if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
 				tileIsPlayable = true; 
 		} else {
-			List<Tile> adjacentTiles = new ArrayList<>();
-			List<Position> adjacentPositions = Arrays.asList(new Position(position.row(),position.column()-1),
-															new Position(position.row(),position.column()+1),
-															new Position(position.row()+1,position.column()),
-															new Position(position.row()-1,position.column()));
-			int nbAdjacentTilesMatching = 0;
 			
-			for(Position adjacentPosition : adjacentPositions) {
-				if (gameBoard.isTileAt(adjacentPosition)) {
-					adjacentTiles.add(gameBoard.tileAt(adjacentPosition));
-				}
-			}
 			
-			for(Tile adjacentTile : adjacentTiles) {
-				if( tile.matches(adjacentTile)) {
-					nbAdjacentTilesMatching++;
-				}
-			}
+			List<Tile> adjacentTiles = adjacentTiles(position,tile);
 			
-			if (nbAdjacentTilesMatching!=0 && nbAdjacentTilesMatching == adjacentTiles.size()) {
+			int nbAdjacentMatchingTiles = numberOfadjacentMatchingTiles(tile, adjacentTiles);
+			
+			if (nbAdjacentMatchingTiles!=0 && nbAdjacentMatchingTiles == adjacentTiles.size()) {
 				tileIsPlayable = true;
-				givePointsToCurrentPlayers(numberOfPoints(nbAdjacentTilesMatching));
+				givePointsToCurrentPlayers(numberOfPoints(nbAdjacentMatchingTiles));
 			}
 		}
 		
@@ -86,7 +73,35 @@ public class Referee {
 		return tileIsPlayable;
 	}
 	
+	public List<Tile> adjacentTiles(Position position,Tile tile){
+		List<Tile> adjacentTiles = new ArrayList<>();
+		List<Position> adjacentPositions = new ArrayList<>();
+		
+		adjacentPositions.add(new Position(position.row(),position.column()-1));
+		adjacentPositions.add(new Position(position.row(),position.column()+1));
+		adjacentPositions.add(new Position(position.row()+1,position.column()));
+		adjacentPositions.add(new Position(position.row()-1,position.column()));
+		
+		for(Position adjacentPosition : adjacentPositions) {
+			if (gameBoard.isTileAt(adjacentPosition)) {
+				adjacentTiles.add(gameBoard.tileAt(adjacentPosition));
+			}
+		}
+		
+		return adjacentTiles;
+	}
 	
+	public Integer numberOfadjacentMatchingTiles(Tile tile, List<Tile> adjacentTiles) {
+		int nbAdjacentMatchingTiles = 0;
+		
+		for(Tile adjacentTile : adjacentTiles) {
+			if(tile.matches(adjacentTile)) {
+				nbAdjacentMatchingTiles++;
+			}
+		}
+		
+		return nbAdjacentMatchingTiles;
+	}
 
 	public Integer numberOfPoints(Integer nbAdjacentTiles) {
 		if (nbAdjacentTiles == 2) {
