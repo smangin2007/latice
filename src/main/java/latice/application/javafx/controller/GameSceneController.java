@@ -18,6 +18,7 @@ import latice.model.Referee;
 import latice.model.tile.Tile;
 import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
+import javafx.scene.control.Label;
 
 public class GameSceneController implements GameView{
 
@@ -30,6 +31,9 @@ public class GameSceneController implements GameView{
     private Tile draggedTile;
     private StackPane draggedCell;
     private Referee referee;
+    
+    @FXML
+    private Label currentPlayerLabel;
 
     @FXML
     public void initialize() {
@@ -38,6 +42,7 @@ public class GameSceneController implements GameView{
         
         referee = new Referee();
         referee.startGame(Arrays.asList("player1","player2"));
+        currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
     }
 
     public void showRack() {
