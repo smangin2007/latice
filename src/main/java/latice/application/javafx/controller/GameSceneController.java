@@ -108,16 +108,23 @@ public class GameSceneController implements GameView{
 		    	}
 		    	
 		    	if (success) {
-		        String shapeName = draggedTile.getShape().name().toLowerCase();
-		        String colorName = draggedTile.getColor().name().toLowerCase();
-		        String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
-		        Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
-		        ImageView tileView = new ImageView(tileImage);
-		        tileView.setFitWidth(65);
-		        tileView.setFitHeight(65);
-		        cell.getChildren().add(tileView);
-		        // Remove tile from rack
-		        rackPane.getChildren().remove(draggedCell);
+
+		    	    referee.getCurrentPlayer().getRack().removeTile(draggedTile);
+
+		    	    String shapeName = draggedTile.getShape().name().toLowerCase();
+		    	    String colorName = draggedTile.getColor().name().toLowerCase();
+		    	    String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+
+		    	    Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
+
+		    	    ImageView tileView = new ImageView(tileImage);
+
+		    	    tileView.setFitWidth(65);
+		    	    tileView.setFitHeight(65);
+
+		    	    cell.getChildren().add(tileView);
+
+		    	    rackPane.getChildren().remove(draggedCell);
 		    	}	        
 		    }
 		    // Event drag completion
