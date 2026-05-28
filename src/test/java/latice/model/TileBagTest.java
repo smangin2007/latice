@@ -34,7 +34,6 @@ class TileBagTest {
 	
 	@Test
 	void splitIntoPools_creates_correct_number_of_pools_and_tiles_and_empties_bag() {
-	    TileBag bag = new TileBag();
 	    int nbPools = 4;
 	    int expectedTilesPerPool = bag.getAllTiles().size() / nbPools;
 	    

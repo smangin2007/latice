@@ -49,7 +49,7 @@ public class Referee {
 			throw new OutOfBoundsException("Position is not possible");
 		}
 		
-		Boolean tileIsPlayable = false;
+		boolean tileIsPlayable = false;
 		
 		if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
 				tileIsPlayable = true; 
