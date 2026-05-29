@@ -72,6 +72,17 @@ public class Referee {
 		return (cyclesLeft == 0);
 	}
 	
+	public Player winner() {
+		Player winningPlayer = currentPlayer;
+		
+		for(Player player : players) {
+			if(player.getNbPlayedTiles() > winningPlayer.getNbPlayedTiles()) {
+				winningPlayer = player;
+			}
+		}
+		return winningPlayer;
+	}
+	
 	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
 		boolean tileIsPlayable = false;
 		
