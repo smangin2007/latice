@@ -28,6 +28,10 @@ public class Player {
 	public void initRack() {
 		rack.initTiles(pool);
 	}
+	
+	public void drawUntillRackIsFull() {
+		rack.drawUntillFull(pool);
+	}
 
 	public Integer getNbPoints() {
 		return nbPoints;

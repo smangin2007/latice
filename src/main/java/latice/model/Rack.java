@@ -57,8 +57,14 @@ public class Rack {
 	}
 	
 	public void initTiles(Pool pool) {
-		for (int i=0 ; i< Constants.NB_MAX_TILES_RACK ; i++) {
-			this.addTile(pool.drawTile());
+		drawUntillFull(pool);
+	}
+	
+	public void drawUntillFull(Pool pool) {
+		int i = tiles.size();
+		while (i < Constants.NB_MAX_TILES_RACK) {
+			draw(pool);
+			i++;
 		}
 	}
 	
