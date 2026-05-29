@@ -88,7 +88,11 @@ public class Referee {
 			
 			if (nbAdjacentMatchingTiles!=0 && nbAdjacentMatchingTiles == adjacentTiles.size()) {
 				tileIsPlayable = true;
-				givePointsToCurrentPlayers(numberOfPoints(nbAdjacentMatchingTiles));
+				int nbPoints = numberOfPoints(nbAdjacentMatchingTiles);
+				if(GameBoard.SUN_POSITIONS.contains(position)) {
+					nbPoints++;
+				}
+				givePointsToCurrentPlayers(nbPoints);
 			}
 		}
 		
