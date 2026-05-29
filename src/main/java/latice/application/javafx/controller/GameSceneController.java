@@ -21,6 +21,7 @@ import latice.view.SquareView;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.application.Platform;
+import javafx.scene.media.AudioClip;
 
 public class GameSceneController implements GameView{
 
@@ -45,11 +46,18 @@ public class GameSceneController implements GameView{
     
     @FXML
     public void quitGame() {
+    	playButtonSound();
         Platform.exit();
     }
-
+    
+    private AudioClip buttonSound;
+    
     @FXML
     public void initialize() {
+    	
+    	buttonSound = new AudioClip(
+    		    getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
+    		);
 
         showGameBoard();
         
@@ -75,6 +83,9 @@ public class GameSceneController implements GameView{
     
     @FXML
     public void endTurn(ActionEvent event) {
+    	
+    	playButtonSound();
+    	
         while (referee.getCurrentPlayer().getRack().tiles().size() < Constants.NB_MAX_TILES_RACK) {
             referee.getCurrentPlayer().getRack().draw(
                 referee.getCurrentPlayer().getPool()
@@ -171,6 +182,22 @@ public class GameSceneController implements GameView{
 		    event.consume();
 		});
 	}
+    
+    private void playButtonSound() {
+        try {
+            System.out.println(getClass().getResource("/sounds/ButtonSound.wav"));
+
+            AudioClip sound = new AudioClip(
+                getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
+            );
+
+            sound.setVolume(1.0);
+            sound.play();
+
+        } catch (Exception e) {
+            System.out.println("Sound error: " + e.getMessage());
+        }
+    }
 
 	@Override
 	public void showGameBoard() {

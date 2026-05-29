@@ -6,24 +6,43 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 
 public class MenuSceneController {
 
-	@FXML
-	public void startGame(ActionEvent event) throws Exception {
-	    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GameScene.fxml"));
-	    Parent root = loader.load();
+    private AudioClip buttonSound;
 
-	    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    @FXML
+    public void initialize() {
+        buttonSound = new AudioClip(
+            getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
+        );
+    }
 
-	    double width = stage.getScene().getWidth();
-	    double height = stage.getScene().getHeight();
+    private void playButtonSound() {
+        if (buttonSound != null) {
+            buttonSound.play();
+        }
+    }
 
-	    Scene scene = new Scene(root, width, height);
+    @FXML
+    public void startGame(ActionEvent event) throws Exception {
 
-	    stage.setScene(scene);
-	    stage.setMaximized(true);
-	    stage.show();
-	}
+        playButtonSound();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GameScene.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        double width = stage.getScene().getWidth();
+        double height = stage.getScene().getHeight();
+
+        Scene scene = new Scene(root, width, height);
+
+        stage.setScene(scene);
+        stage.setMaximized(true);
+        stage.show();
+    }
 }
