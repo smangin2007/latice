@@ -88,11 +88,15 @@ public class Referee {
 			
 			if (nbAdjacentMatchingTiles!=0 && nbAdjacentMatchingTiles == adjacentTiles.size()) {
 				tileIsPlayable = true;
+				
 				int nbPoints = numberOfPoints(nbAdjacentMatchingTiles);
+				
 				if(GameBoard.SUN_POSITIONS.contains(position)) {
 					nbPoints++;
 				}
-				givePointsToCurrentPlayers(nbPoints);
+				
+				givePointsToCurrentPlayer(nbPoints);
+				addPlayedTileToCurrentPlayer();
 			}
 		}
 		
@@ -144,8 +148,12 @@ public class Referee {
 		return 0;
 	}
 	
-	public void givePointsToCurrentPlayers(Integer nbPoints) {
+	public void givePointsToCurrentPlayer(Integer nbPoints) {
 		currentPlayer.setNbPoints(currentPlayer.getNbPoints() + nbPoints);
+	}
+	
+	public void addPlayedTileToCurrentPlayer() {
+		currentPlayer.setNbPlayedTiles(currentPlayer.getNbPlayedTiles() + 1);
 	}
 	
 	public GameBoard getGameBoard() {

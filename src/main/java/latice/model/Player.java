@@ -6,21 +6,23 @@ public class Player {
 	private final Pool pool;
 	private final Rack rack;
 	private Integer nbPoints;
+	private Integer nbPlayedTiles;
 	
-	public Player(String name, Pool pool, Rack rack, Integer nbPoints) {
+	public Player(String name, Pool pool, Rack rack, Integer nbPoints,Integer nbPlayedTiles) {
 		this.name = name;
 		this.pool = pool;
 		this.rack = rack;
 		this.nbPoints = nbPoints;
+		this.nbPlayedTiles = nbPlayedTiles;
 	}
 	
 
 	public Player(String name, Pool pool, Rack rack) {
-		this(name,pool,rack,0);
+		this(name,pool,rack,0,0);
 	}
 	
 	public Player(String name, Pool pool) {
-		this(name,pool,new Rack(),0);
+		this(name,pool,new Rack(),0,0);
 	}
 
 	public void initRack() {
@@ -45,6 +47,15 @@ public class Player {
 		return rack;
 	}
 	
+	public Integer getNbPlayedTiles() {
+		return nbPlayedTiles;
+	}
+
+	public void setNbPlayedTiles(Integer nbPlayedTiles) {
+		this.nbPlayedTiles = nbPlayedTiles;
+	}
+
+
 	public void setNbPoints(Integer nbPoints) {
 		this.nbPoints = nbPoints;
 	}
