@@ -81,6 +81,8 @@ class RefereeTest {
 		referee.playTile(GameBoard.MOON_POSITION, RED_TURTLE);
 		assertFalse(referee.getGameBoard().isEmpty());
 		
+		referee.setNbActionsLeft(100);
+		
 		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
 		assertTrue(referee.playTile(new Position(5, 4), RED_TURTLE));
 		assertTrue(referee.playTile(new Position(5, 6), RED_TURTLE));

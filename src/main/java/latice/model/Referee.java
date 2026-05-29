@@ -13,15 +13,18 @@ public class Referee {
 	private Player currentPlayer;
 	private Player startingPlayer;
 	private Integer cyclesLeft;
+	private Integer nbActionsLeft;
 	
-	public Referee(GameBoard gameBoard, List<Player> players,Player currentPlayer,Integer cyclesLeft) {
+	public Referee(GameBoard gameBoard, List<Player> players,Player currentPlayer,Integer cyclesLeft,Integer nbActionsLeft) {
 		this.gameBoard = gameBoard;
 		this.players = players;
 		this.currentPlayer = currentPlayer;
+		this.cyclesLeft = cyclesLeft;
+		this.nbActionsLeft = nbActionsLeft;
 	}
 	
 	public Referee() {
-		this(new GameBoard(),new ArrayList<>(),null,-1);
+		this(new GameBoard(),new ArrayList<>(),null,-1,1);
 	}
 
 	public Player chooseRandomPlayer() {
@@ -64,9 +67,12 @@ public class Referee {
 		} catch (Exception e) {
 			currentPlayer = players.get(0);
 		}
+		
 		if (currentPlayer == startingPlayer) {
 			cyclesLeft--;
 		}
+		
+		nbActionsLeft = 1;
 	}
 	
 	public Boolean isGameEnd() {
@@ -90,7 +96,9 @@ public class Referee {
 		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
 			throw new OutOfBoundsException("Position is not possible");
 		} else if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
-				tileIsPlayable = true; 
+			tileIsPlayable = true; 
+		} else if (nbActionsLeft <= 0){
+			return tileIsPlayable;
 		} else {
 			
 			
@@ -113,6 +121,7 @@ public class Referee {
 		}
 		
 		if (tileIsPlayable) {
+			nbActionsLeft--;
 			return gameBoard.play(position, tile);
 		}
 		
@@ -179,12 +188,16 @@ public class Referee {
 	public Player getCurrentPlayer() {
 		return currentPlayer;
 	}
-
-	public void setCurrentPlayer(Player currentPlayer) {
-		this.currentPlayer = currentPlayer;
-	}
 	
 	public Integer getCyclesLeft() {
 	    return cyclesLeft;
 	}
+
+	public Integer getNbActionsLeft() {
+		return nbActionsLeft;
+	}
+
+	public void setNbActionsLeft(Integer nbActionsLeft) {
+		this.nbActionsLeft = nbActionsLeft;
+	}	
 }
