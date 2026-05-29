@@ -181,9 +181,7 @@ public class GameSceneController implements GameView{
     
     private void playButtonSound() {
         try {
-            System.out.println(getClass().getResource("/sounds/ButtonSound.wav"));
-
-            AudioClip sound = new AudioClip(
+        		AudioClip sound = new AudioClip(
                 getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
             );
 
