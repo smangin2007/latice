@@ -37,6 +37,7 @@ public class Referee {
 	public void startGame(List<String> playerNames) {
 		//TODO add execption for nbOfPlayers to be between 2 and 4
 		TileBag tileBag = new TileBag();
+		tileBag.initAllTiles();
 		List<Pool> pools = tileBag.splitIntoPools(playerNames.size());
 		this.players.clear();
 		createPlayers(playerNames,pools);
