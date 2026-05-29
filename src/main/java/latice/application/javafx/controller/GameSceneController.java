@@ -22,6 +22,9 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.application.Platform;
 import javafx.scene.media.AudioClip;
+import javafx.fxml.FXML;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class GameSceneController implements GameView{
 
@@ -50,10 +53,22 @@ public class GameSceneController implements GameView{
         Platform.exit();
     }
     
+    @FXML
+    private ImageView seaBackground;
+    
     private AudioClip buttonSound;
     
     @FXML
     public void initialize() {
+    	
+    	Image seaGif = new Image(
+    	        getClass().getResource("/images/sea.gif").toExternalForm()
+    	);
+
+    	seaBackground.setImage(seaGif);
+    	
+    	seaBackground.fitWidthProperty().bind(gridPane.widthProperty());
+    	seaBackground.fitHeightProperty().bind(gridPane.heightProperty());
     	
     	buttonSound = new AudioClip(
     		    getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
@@ -200,33 +215,37 @@ public class GameSceneController implements GameView{
 
 	@Override
 	public void showGameBoard() {
-		Image normal = new Image(getClass().getResourceAsStream("/images/square.jpg"));
-        Image sun = new Image(getClass().getResourceAsStream("/images/sun.jpg"));
-        Image moon = new Image(getClass().getResourceAsStream("/images/moon.jpg"));
 
-        for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
-            for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
+	    Image sun = new Image(getClass().getResourceAsStream("/images/sun.png"));
+	    Image moon = new Image(getClass().getResourceAsStream("/images/moon.png"));
 
-                Position pos = new Position(row, col);
-                Image img;
-                if (GameBoard.SUN_POSITIONS.contains(pos)) {
-                    img = sun;
-                } else if (GameBoard.MOON_POSITION.equals(pos)) {
-                    img = moon;
-                } else {
-                    img = normal;
-                }
-                
-                ImageView imageView = new ImageView(img);
-                imageView.setFitWidth(75);
-                imageView.setFitHeight(75);
-                SquareView cell = new SquareView(new Position(row,col), imageView);
-                
-                manageTargetDnD(cell);
-                
-                gridPane.add(cell, col - 1, row - 1);
-            }
-        }
-		
+	    for (int row = 1; row <= Constants.NB_ROWS_GAMEBOARD; row++) {
+	        for (int col = 1; col <= Constants.NB_COLS_GAMEBOARD; col++) {
+
+	            Position pos = new Position(row, col);
+	            Image img = null;
+
+	            if (GameBoard.SUN_POSITIONS.contains(pos)) {
+	                img = sun;
+	            } else if (GameBoard.MOON_POSITION.equals(pos)) {
+	                img = moon;
+	            }
+
+	            ImageView imageView = new ImageView();
+
+	            if (img != null) {
+	                imageView.setImage(img);
+	            }
+
+	            imageView.setFitWidth(75);
+	            imageView.setFitHeight(75);
+
+	            SquareView cell = new SquareView(new Position(row, col), imageView);
+
+	            manageTargetDnD(cell);
+
+	            gridPane.add(cell, col - 1, row - 1);
+	        }
+	    }
 	}
 }
