@@ -57,11 +57,15 @@
 
          <VBox prefWidth="200" spacing="15" alignment="TOP_CENTER">
 
+    		<HBox alignment="TOP_RIGHT">
+        		<Button onAction="#quitGame" text="Quitter" styleClass="button-leave" />
+    		</HBox>
+
     		<Button onAction="#endTurn" text="Fin du tour" styleClass="button-end-turn"/>
-    		
+
     		<Label fx:id="scoreLabel" text="Score : 0" styleClass="score-label"/>
-    		
-    		<Label fx:id="turnsLeftLabel" text="Tours restants : " styleClass="score-label" />
+
+    		<Label fx:id="turnsLeftLabel" text="Tours restants : " styleClass="turns-label" />
 
 		</VBox>
 

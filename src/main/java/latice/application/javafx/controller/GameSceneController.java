@@ -20,6 +20,7 @@ import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
+import javafx.application.Platform;
 
 public class GameSceneController implements GameView{
 
@@ -41,6 +42,11 @@ public class GameSceneController implements GameView{
     
     @FXML
     private Label turnsLeftLabel;
+    
+    @FXML
+    public void quitGame() {
+        Platform.exit();
+    }
 
     @FXML
     public void initialize() {
