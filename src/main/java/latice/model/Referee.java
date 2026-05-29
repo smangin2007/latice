@@ -1,6 +1,7 @@
 package latice.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import latice.model.tile.Tile;
@@ -79,15 +80,8 @@ public class Referee {
 		return (cyclesLeft == 0);
 	}
 	
-	public Player winner() {
-		Player winningPlayer = currentPlayer;
-		
-		for(Player player : players) {
-			if(player.getNbPlayedTiles() > winningPlayer.getNbPlayedTiles()) {
-				winningPlayer = player;
-			}
-		}
-		return winningPlayer;
+	public void sortPlayesrByNbPlayedTiles() {
+		Collections.sort(players,new ComparatorNbPlayedTiles());
 	}
 	
 	public Boolean playTile(Position position,Tile tile) throws OutOfBoundsException {
