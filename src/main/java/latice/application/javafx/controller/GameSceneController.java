@@ -126,7 +126,12 @@ public class GameSceneController implements GameView{
 		    ClipboardContent content = new ClipboardContent();
 		    content.putString("tile");
 		    db.setContent(content);
-		    db.setDragView(image, 37, 37);
+		    ImageView dragView = new ImageView(image);
+		    dragView.setFitWidth(95);
+		    dragView.setFitHeight(95);
+		    dragView.setPreserveRatio(true);
+
+		    db.setDragView(dragView.snapshot(null, null),37,37);
 		    event.consume();
 		});
 	}
