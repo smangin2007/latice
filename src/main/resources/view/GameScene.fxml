@@ -60,6 +60,8 @@
     		<Button onAction="#endTurn" text="Fin du tour" styleClass="button-end-turn"/>
     		
     		<Label fx:id="scoreLabel" text="Score : 0" styleClass="score-label"/>
+    		
+    		<Label fx:id="turnsLeftLabel" text="Tours restants : " styleClass="score-label" />
 
 		</VBox>
 

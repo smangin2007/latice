@@ -163,4 +163,8 @@ public class Referee {
 	public void setCurrentPlayer(Player currentPlayer) {
 		this.currentPlayer = currentPlayer;
 	}
+	
+	public Integer getCyclesLeft() {
+	    return cyclesLeft;
+	}
 }

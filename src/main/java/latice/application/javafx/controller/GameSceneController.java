@@ -38,6 +38,9 @@ public class GameSceneController implements GameView{
     
     @FXML
     private Label scoreLabel;
+    
+    @FXML
+    private Label turnsLeftLabel;
 
     @FXML
     public void initialize() {
@@ -48,6 +51,7 @@ public class GameSceneController implements GameView{
         referee.startGame(Arrays.asList("player1","player2"));
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
         updateScoreLabel();
+        updateTurnsLeftLabel();
         showRack();
     }
     
@@ -57,16 +61,27 @@ public class GameSceneController implements GameView{
         );
     }
     
+    private void updateTurnsLeftLabel() {
+        turnsLeftLabel.setText(
+            "Tours restants : " + referee.getCyclesLeft()
+        );
+    }
+    
     @FXML
     public void endTurn(ActionEvent event) {
-    	while (referee.getCurrentPlayer().getRack().tiles().size() < Constants.NB_MAX_TILES_RACK) {
-    	    referee.getCurrentPlayer().getRack().draw(
-    	        referee.getCurrentPlayer().getPool()
-    	    );
-    	}
+        while (referee.getCurrentPlayer().getRack().tiles().size() < Constants.NB_MAX_TILES_RACK) {
+            referee.getCurrentPlayer().getRack().draw(
+                referee.getCurrentPlayer().getPool()
+            );
+        }
+
         referee.nextPlayer();
+
         updateScoreLabel();
+        updateTurnsLeftLabel();
+
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+
         showRack();
     }
 
