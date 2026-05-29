@@ -20,6 +20,7 @@ class TileBagTest {
 	@BeforeEach
 	void cleanTileBag() {
 		bag = new TileBag();
+		bag.initAllTiles();
 	}
 	
 	@Test

@@ -83,14 +83,10 @@ public class GameSceneController implements GameView{
     
     @FXML
     public void endTurn(ActionEvent event) {
-    	
-    	playButtonSound();
-    	
-        while (referee.getCurrentPlayer().getRack().tiles().size() < Constants.NB_MAX_TILES_RACK) {
-            referee.getCurrentPlayer().getRack().draw(
-                referee.getCurrentPlayer().getPool()
-            );
-        }
+
+        playButtonSound();
+
+        referee.getCurrentPlayer().drawUntillRackIsFull();
 
         referee.nextPlayer();
 

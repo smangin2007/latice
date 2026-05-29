@@ -19,7 +19,6 @@ public class TileBag {
 	
 	public TileBag() {
 		this(new ArrayList<>());
-		this.initAllTiles();
 	}
 	
 	public void initAllTiles() {
@@ -30,6 +29,7 @@ public class TileBag {
 				allTiles.add(new Tile(shape,color));
 			}
 		}
+		this.shuffle();
 	}
 	
 	public void shuffle() {
@@ -37,7 +37,6 @@ public class TileBag {
 	}
 
 	public List<Pool> splitIntoPools(Integer nbPools) {
-		this.shuffle();
 		ArrayList<Pool> pools = new ArrayList<>();
 		
 		for (int i=0; i < nbPools;i++) {
