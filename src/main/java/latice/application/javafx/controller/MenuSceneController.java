@@ -56,6 +56,6 @@ public class MenuSceneController {
 
     @FXML
     void showRules(ActionEvent event) {
-
+    	//TODO
     }
 }

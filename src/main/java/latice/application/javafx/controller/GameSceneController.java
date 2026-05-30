@@ -24,12 +24,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
-import javafx.application.Platform;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
-import javafx.fxml.FXML;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 public class GameSceneController implements GameView{
 
@@ -58,8 +54,6 @@ public class GameSceneController implements GameView{
     @FXML
     private ImageView seaBackground;
     
-    private AudioClip buttonSound;
-    
     @FXML
     public void initialize() {
     	
@@ -71,10 +65,6 @@ public class GameSceneController implements GameView{
     	
     	seaBackground.fitWidthProperty().bind(gridPane.widthProperty());
     	seaBackground.fitHeightProperty().bind(gridPane.heightProperty());
-    	
-    	buttonSound = new AudioClip(
-    		    getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
-    		);
 
         showGameBoard();
         
