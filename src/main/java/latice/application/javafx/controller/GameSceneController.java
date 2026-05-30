@@ -3,6 +3,7 @@ package latice.application.javafx.controller;
 import java.util.Arrays;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
@@ -18,10 +19,14 @@ import latice.model.Referee;
 import latice.model.tile.Tile;
 import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.application.Platform;
 import javafx.scene.media.AudioClip;
+import javafx.stage.Stage;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -48,9 +53,22 @@ public class GameSceneController implements GameView{
     private Label turnsLeftLabel;
     
     @FXML
-    public void quitGame() {
+    public void resumeGame(ActionEvent event) throws Exception{
     	playButtonSound();
-        Platform.exit();
+ 
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
+        Parent root = loader.load();
+        
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        
+        double width = stage.getScene().getWidth();
+        double height = stage.getScene().getHeight();
+        
+        Scene scene = new Scene(root, width, height);
+        
+        stage.setScene(scene);
+        stage.setMaximized(true);
+        stage.show();
     }
     
     @FXML

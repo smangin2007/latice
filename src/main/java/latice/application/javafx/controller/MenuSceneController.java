@@ -1,5 +1,6 @@
 package latice.application.javafx.controller;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -44,5 +45,17 @@ public class MenuSceneController {
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
+    }
+    
+
+    @FXML
+    void quitGame(ActionEvent event) {
+    	 playButtonSound();
+    	 Platform.exit();
+    }
+
+    @FXML
+    void showRules(ActionEvent event) {
+
     }
 }

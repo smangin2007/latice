@@ -5,22 +5,17 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="root"
-      alignment="CENTER"
-      spacing="30"
-      style="-fx-background-color: lightgray;"
-      stylesheets="@/style/style.css"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="latice.application.javafx.controller.MenuSceneController">
+<VBox fx:id="root" alignment="CENTER" spacing="30" style="-fx-background-color: lightgray;" stylesheets="@/style/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.MenuSceneController">
 
    <padding>
-      <Insets top="40.0" right="40.0" bottom="40.0" left="40.0" />
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
    </padding>
 
    <children>
-      <Label text="LATICE" style="-fx-font-size: 60px; -fx-font-weight: bold;" />
-      <Button text="Commencer" onAction="#startGame" styleClass="button-end-turn" />
+      <Label style="-fx-font-size: 60px; -fx-font-weight: bold;" text="LATICE" />
+      <Button onAction="#startGame" styleClass="button-end-turn" text="Commencer" />
+      <Button onAction="#showRules" styleClass="button-end-turn" text="Regle du jeu" />
+      <Button onAction="#quitGame" styleClass="button-leave" text="Quitter" />
    </children>
 
 </VBox>

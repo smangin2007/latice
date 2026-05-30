@@ -106,7 +106,7 @@ public class Referee {
 				int nbPoints = numberOfPoints(nbAdjacentMatchingTiles);
 				
 				if(GameBoard.SUN_POSITIONS.contains(position)) {
-					nbPoints++;
+					nbPoints = nbPoints + 2;
 				}
 				
 				givePointsToCurrentPlayer(nbPoints);
