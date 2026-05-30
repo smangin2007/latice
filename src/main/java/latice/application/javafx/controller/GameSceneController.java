@@ -53,23 +53,7 @@ public class GameSceneController implements GameView{
     private Label turnsLeftLabel;
     
     @FXML
-    public void resumeGame(ActionEvent event) throws Exception{
-    	playButtonSound();
- 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
-        Parent root = loader.load();
-        
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        
-        double width = stage.getScene().getWidth();
-        double height = stage.getScene().getHeight();
-        
-        Scene scene = new Scene(root, width, height);
-        
-        stage.setScene(scene);
-        stage.setMaximized(true);
-        stage.show();
-    }
+    private Label lblActions;
     
     @FXML
     private ImageView seaBackground;
@@ -99,6 +83,7 @@ public class GameSceneController implements GameView{
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
         updateScoreLabel();
         updateTurnsLeftLabel();
+        updateActionsLabel();
         showRack();
     }
     
@@ -114,6 +99,31 @@ public class GameSceneController implements GameView{
         );
     }
     
+    private void updateActionsLabel(){
+    	 lblActions.setText(
+    	     "Actions restants : " + referee.getNbActionsLeft()
+    	 );
+    }
+    
+    @FXML
+    public void resumeGame(ActionEvent event) throws Exception{
+    	playButtonSound();
+ 
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
+        Parent root = loader.load();
+        
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        
+        double width = stage.getScene().getWidth();
+        double height = stage.getScene().getHeight();
+        
+        Scene scene = new Scene(root, width, height);
+        
+        stage.setScene(scene);
+        stage.setMaximized(true);
+        stage.show();
+    }
+    
     @FXML
     public void endTurn(ActionEvent event) {
 
@@ -125,6 +135,7 @@ public class GameSceneController implements GameView{
 
         updateScoreLabel();
         updateTurnsLeftLabel();
+        updateActionsLabel();
 
         currentPlayerLabel.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
 
@@ -209,6 +220,7 @@ public class GameSceneController implements GameView{
 
 		    	    rackPane.getChildren().remove(draggedCell);
 		    	    updateScoreLabel();
+		    	    updateActionsLabel();
 		    	}	        
 		    }
 		    // Event drag completion
