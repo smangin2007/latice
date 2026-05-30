@@ -103,8 +103,33 @@ public class GameSceneController implements GameView{
     @FXML
     public void resumeGame(ActionEvent event) throws Exception{
     	playButtonSound();
+    	endGame(event);
+    }
+    
+    @FXML
+    public void endTurn(ActionEvent event) throws Exception{
+    	
+    	playButtonSound();
+    	
+    	referee.getCurrentPlayer().drawUntillRackIsFull();
+        referee.nextPlayer();
+        
+        if (referee.isGameEnd()) {
+        	endGame(event);
+        }
+
+        updateScoreLabel();
+        updateTurnsLeftLabel();
+        updateActionsLabel();
+
+        lblCurrentPlayer.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+
+        showRack();
+    }
+    
+    public void endGame(ActionEvent event) throws Exception{
  
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ResultScene.fxml"));
         Parent root = loader.load();
         
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -117,24 +142,6 @@ public class GameSceneController implements GameView{
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
-    }
-    
-    @FXML
-    public void endTurn(ActionEvent event) {
-
-        playButtonSound();
-
-        referee.getCurrentPlayer().drawUntillRackIsFull();
-
-        referee.nextPlayer();
-
-        updateScoreLabel();
-        updateTurnsLeftLabel();
-        updateActionsLabel();
-
-        lblCurrentPlayer.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
-
-        showRack();
     }
 
     public void showRack() {
