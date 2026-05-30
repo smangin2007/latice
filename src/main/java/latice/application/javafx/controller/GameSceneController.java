@@ -54,13 +54,18 @@ public class GameSceneController implements GameView{
     @FXML
     private ImageView seaBackground;
     
+    private AudioClip buttonSound;
+    
     @FXML
     public void initialize() {
+    	
+    	 buttonSound = new AudioClip(
+    	            getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
+    	        );
     	
     	Image seaGif = new Image(
     	        getClass().getResource("/images/sea.gif").toExternalForm()
     	);
-
     	seaBackground.setImage(seaGif);
     	
     	seaBackground.fitWidthProperty().bind(gridPane.widthProperty());
@@ -220,16 +225,8 @@ public class GameSceneController implements GameView{
 	}
     
     private void playButtonSound() {
-        try {
-        		AudioClip sound = new AudioClip(
-                getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
-            );
-
-            sound.setVolume(1.0);
-            sound.play();
-
-        } catch (Exception e) {
-            System.out.println("Sound error: " + e.getMessage());
+        if (buttonSound != null) {
+            buttonSound.play();
         }
     }
 
