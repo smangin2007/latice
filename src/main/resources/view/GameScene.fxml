@@ -20,7 +20,7 @@
 
    <children>
 
-      <Label fx:id="currentPlayerLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Joueur actuel : " />
+      <Label fx:id="lblCurrentPlayer" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Joueur actuel : " />
 
       <HBox alignment="CENTER" prefHeight="683.0" prefWidth="1000.0" spacing="30">
 
@@ -66,9 +66,9 @@
 
     		<Button onAction="#endTurn" styleClass="button-end-turn" text="Fin du tour" />
 
-    		<Label fx:id="scoreLabel" styleClass="score-label" text="Points : 0" />
+    		<Label fx:id="lblScore" styleClass="score-label" text="Points : 0" />
 
-    		<Label fx:id="turnsLeftLabel" styleClass="turns-label" text="Tours restants : " />
+    		<Label fx:id="lblTurnsLeft" styleClass="turns-label" text="Tours restants : " />
             <Label fx:id="lblActions" styleClass="score-label" text="Actions restantes :" />
 
 		</VBox>
