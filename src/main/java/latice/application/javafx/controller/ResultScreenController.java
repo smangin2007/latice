@@ -105,9 +105,16 @@ public class ResultScreenController {
 
         int row = 1;
         int rank = 1;
+        
+        Integer lastPlayerNbPlayedTiles = referee.getPlayers().getFirst().getNbPlayedTiles();
 
         for (Player player : referee.getPlayers()) {
 
+        	if (lastPlayerNbPlayedTiles < player.getNbPlayedTiles()) {
+        		lastPlayerNbPlayedTiles = player.getNbPlayedTiles();
+        		rank++;
+        	}
+        	
             Label rankLabel = new Label(String.valueOf(rank));
             rankLabel.getStyleClass().add("result-text");
 
@@ -126,7 +133,7 @@ public class ResultScreenController {
             resultsGrid.add(poolLabel, 3, row);
 
             row++;
-            rank++;
+         
         }
     }
 }
