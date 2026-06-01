@@ -3,41 +3,58 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 
-<BorderPane stylesheets="@/style/style.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="latice.application.javafx.controller.ResultScreenController"
-            style="-fx-background-image: url('/images/resultBackground.png'); -fx-background-size: cover; -fx-background-position: center center;">
+<StackPane stylesheets="@/style/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.ResultScreenController">
 
-    <top>
-    <VBox alignment="CENTER" spacing="10">
-        <padding>
-            <Insets top="30"/>
-        </padding>
+    <ImageView fx:id="backgroundImage" fitWidth="1920" fitHeight="1080" preserveRatio="false"/>
 
-        <Label text="Résultats de la partie"
-               style="-fx-font-size: 32px; -fx-font-weight: bold;" />
+    <BorderPane style="-fx-background-color: transparent;">
 
-        <Label fx:id="winnerLabel" text="Gagnant" style="-fx-font-size: 26px; -fx-font-weight: bold;" />
-    </VBox>
-</top>
+        <top>
+            <VBox alignment="CENTER" spacing="25">
+                <padding>
+                    <Insets top="30"/>
+                </padding>
 
-    <center>   
-        <GridPane fx:id="resultsGrid" alignment="CENTER" hgap="50" vgap="20" />
-    </center>
+                <Label text="Résultats de la partie" styleClass="result-title"/>
 
-    <bottom>
-        <VBox alignment="CENTER" spacing="15">
-            <padding>
-                <Insets bottom="30"/>
-            </padding>
+               <Label fx:id="winnerLabel" text="Gagnant" styleClass="winner-label">
+    				<VBox.margin>
+        				<Insets bottom="25"/>
+    				</VBox.margin>
+</Label>
+            </VBox>
+        </top>
 
-            <Button text="Retour au menu" onAction="#returnToMenu" styleClass="button-end-turn"/>
-        </VBox>
-    </bottom>
+        <center>
+    		<StackPane alignment="CENTER">
+        		<VBox alignment="CENTER" styleClass="result-card" maxWidth="750">
+            		<GridPane fx:id="resultsGrid" alignment="CENTER" hgap="30" vgap="20"/>
+        		</VBox>
+    		</StackPane>
+		</center>
 
-</BorderPane>
+        <bottom>
+    		<VBox alignment="CENTER" spacing="30">
+        		<padding>
+            		<Insets top="25" bottom="40"/>
+        		</padding>
+
+        		<HBox alignment="CENTER" spacing="20">
+
+            			<Button text="Retour au menu" onAction="#returnToMenu" styleClass="button-end-turn"/>
+						<Button text="Quitter" onAction="#quitGame" styleClass="button-leave"/>
+       			</HBox>
+
+    		</VBox>
+		</bottom>
+
+    </BorderPane>
+
+</StackPane>

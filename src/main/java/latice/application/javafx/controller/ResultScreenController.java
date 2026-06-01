@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import javafx.event.ActionEvent; 
+import javafx.event.ActionEvent;  
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -12,22 +12,38 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import latice.model.Player;
 import latice.model.Referee;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.application.Platform;
 
 public class ResultScreenController {
 
 	private AudioClip buttonSound;
     
-    @FXML
-    public void initialize() {
-        buttonSound = new AudioClip(
-            getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
-        );
-    }
+	@FXML
+	public void initialize() {
+
+	    buttonSound = new AudioClip(
+	        getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
+	    );
+
+	    Image bg = new Image(
+	        getClass().getResource("/images/resultBackground.png").toExternalForm()
+	    );
+
+	    backgroundImage.setImage(bg);
+	}
 
     private void playButtonSound() {
         if (buttonSound != null) {
             buttonSound.play();
         }
+    }
+    
+    @FXML
+    void quitGame(ActionEvent event) {
+        playButtonSound();
+        Platform.exit();
     }
     
     @FXML
@@ -55,34 +71,63 @@ public class ResultScreenController {
     @FXML
     private Label winnerLabel;
     
+    @FXML
+    private ImageView backgroundImage;
+    
     public void showResults(Referee referee) {
 
         resultsGrid.getChildren().clear();
 
         referee.sortPlayesrByNbPlayedTiles();
-        
-        if (referee.getPlayers().size() > 1 && referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
 
-        	    winnerLabel.setText("Égalité !");
+        if (referee.getPlayers().size() > 1 &&
+            referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
 
-        	} else {
-        	    winnerLabel.setText(referee.getPlayers().get(0).getName() + " a gagné !");
-        	}
+            winnerLabel.setText("Égalité !");
 
-        resultsGrid.add(new Label("Rang"), 0, 0);
-        resultsGrid.add(new Label("Joueur"), 1, 0);
-        resultsGrid.add(new Label("Tuiles jouées"), 2, 0);
-        resultsGrid.add(new Label("Réserve restante"), 3, 0);
+        } else {
+            winnerLabel.setText(referee.getPlayers().get(0).getName() + " a gagné !");
+        }
+
+        Label rankHeader = new Label("Rang");
+        rankHeader.getStyleClass().add("result-header");
+
+        Label playerHeader = new Label("Joueur");
+        playerHeader.getStyleClass().add("result-header");
+
+        Label playedTilesHeader = new Label("Tuiles jouées");
+        playedTilesHeader.getStyleClass().add("result-header");
+
+        Label poolHeader = new Label("Réserve restante");
+        poolHeader.getStyleClass().add("result-header");
+
+        resultsGrid.add(rankHeader, 0, 0);
+        resultsGrid.add(playerHeader, 1, 0);
+        resultsGrid.add(playedTilesHeader, 2, 0);
+        resultsGrid.add(poolHeader, 3, 0);
 
         int row = 1;
         int rank = 1;
 
         for (Player player : referee.getPlayers()) {
-        	resultsGrid.add(new Label(String.valueOf(rank)), 0, row);
-        	resultsGrid.add(new Label(player.getName()), 1, row);
-        	resultsGrid.add(new Label(String.valueOf(player.getNbPlayedTiles())), 2, row);
-        	resultsGrid.add(new Label(String.valueOf(player.getPool().getSize())), 3, row);
-        	
+
+            Label rankLabel = new Label(String.valueOf(rank));
+            rankLabel.getStyleClass().add("result-text");
+
+            Label nameLabel = new Label(player.getName());
+            nameLabel.getStyleClass().add("result-text");
+
+            Label playedLabel = new Label(String.valueOf(player.getNbPlayedTiles()));
+            playedLabel.getStyleClass().add("result-text");
+
+            Label poolLabel = new Label(String.valueOf(player.getPool().getSize()));
+            poolLabel.getStyleClass().add("result-text");
+
+            resultsGrid.add(rankLabel, 0, row);
+            resultsGrid.add(nameLabel, 1, row);
+            resultsGrid.add(playedLabel, 2, row);
+            resultsGrid.add(poolLabel, 3, row);
+
             row++;
             rank++;
         }
