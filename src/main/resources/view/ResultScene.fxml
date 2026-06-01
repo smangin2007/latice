@@ -12,10 +12,10 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
-            <Label styleClass="score-label" text="Joueur 1" />
-            <Label styleClass="score-label" text="Joueur 2" />
-            <Label styleClass="score-label" text="Joueur 3" />
-            <Label styleClass="score-label" text="Joueur 4" />
+            <Label fx:id="lblFirstPlayer" styleClass="score-label" text="Joueur 1" />
+            <Label fx:id="lblSecondPlayer" styleClass="score-label" text="Joueur 2" />
+            <Label fx:id="lblThirdPlayer" styleClass="score-label" text="Joueur 3" />
+            <Label fx:id="lblFourthPlayer" styleClass="score-label" text="Joueur 4" />
          </children>
       </VBox>
    </center>
