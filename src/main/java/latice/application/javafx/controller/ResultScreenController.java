@@ -110,7 +110,7 @@ public class ResultScreenController {
 
         for (Player player : referee.getPlayers()) {
 
-        	if (lastPlayerNbPlayedTiles < player.getNbPlayedTiles()) {
+        	if (lastPlayerNbPlayedTiles > player.getNbPlayedTiles()) {
         		lastPlayerNbPlayedTiles = player.getNbPlayedTiles();
         		rank++;
         	}

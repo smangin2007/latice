@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import java.util.Arrays;
+import java.util.Arrays; 
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +26,8 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+import javafx.stage.Modality;
+
 
 public class GameSceneController implements GameView{
 
@@ -145,6 +147,25 @@ public class GameSceneController implements GameView{
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
+    }
+    
+    @FXML
+    public void showRules(ActionEvent event) throws Exception {
+        playButtonSound();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RuleScene.fxml"));
+        Parent root = loader.load();
+
+        RuleSceneController controller = loader.getController();
+        controller.setOpenedAsModal(true);
+
+        Stage rulesStage = new Stage();
+        rulesStage.setTitle("Règles");
+        rulesStage.setScene(new Scene(root, 900, 700));
+        rulesStage.initOwner(((Node) event.getSource()).getScene().getWindow());
+        rulesStage.initModality(Modality.WINDOW_MODAL);
+        rulesStage.setResizable(false);
+        rulesStage.showAndWait();
     }
 
     public void showRack() {

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@/style/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.RuleSceneController">
+
+    <top>
+        <VBox alignment="CENTER">
+            <padding>
+                <Insets top="30" bottom="20"/>
+            </padding>
+            <Label text="Règles du jeu" styleClass="rules-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="rules-scroll">
+            <VBox alignment="CENTER" spacing="20">
+                <padding>
+                    <Insets top="20" right="120" bottom="20" left="120"/>
+                </padding>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="But du jeu" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="L’objectif est de poser un maximum de tuiles sur le plateau. À la fin de la partie, le joueur ayant posé le plus de tuiles remporte la victoire. En cas d’égalité, les joueurs concernés sont ex æquo."/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Début de partie" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="Chaque joueur possède un rack et une réserve de tuile personnelle. La première tuile doit être placée sur la case Lune au centre du plateau."/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Tour de jeu" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="Chacun son tour, un joueur peut poser une tuile sur le plateau. Une fois son tour terminé, son rack est complété avec des tuiles provenant de sa réserve."/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Placement des tuiles" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="Une tuile doit correspondre aux tuiles voisines déjà posées. Les correspondances peuvent se faire selon la couleur ou la forme."/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Points" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="Les points sont gagnés grâce aux placements de tuiles récompensés. Ils peuvent ensuite être utilisés pour effectuer certaines actions spéciales pendant la partie. Les placement de tuiles qui rapportent des points sont les suivants :"/>
+                    <Label wrapText="true" styleClass="rules-text" text="Placer une tuile sur une case soleil - ceci rapporte 1 point."/>
+                    <Label wrapText="true" styleClass="rules-text" text="Placer une tuile correspondant à 2 tuiles adjacentes - ceci rapporte 1 point."/>
+                    <Label wrapText="true" styleClass="rules-text" text="Placer une tuile correspondant à 3 tuiles adjacentes - ceci rapporte 2 point."/>
+                    <Label wrapText="true" styleClass="rules-text" text="Placer une tuile correspondant à 4 tuiles adjacentes - ceci rapporte 4 point."/>
+                </VBox>
+                
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Achat d'actions - Utilisation des points" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="A chaque tour, le joueur possède une action. Mais, avec les points engrengés, le joueur peut acheter une action contre 2 points. Utilisez-les intelligement !"/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="rules-card">
+                    <Label text="Fin de partie" styleClass="rules-card-title"/>
+                    <Label wrapText="true" styleClass="rules-text" text="La partie se termine lorsque le nombre de cycles prévu est atteint. Un classement final est alors affiché avec le nombre de tuiles posées par chaque joueur ainsi que le nombre qu'il lui reste. Celui qui en a posé le plus l'emporte !"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <VBox alignment="CENTER">
+            <padding>
+                <Insets top="20" bottom="30"/>
+            </padding>
+            <Button fx:id="backButton" text="Retour au menu" onAction="#handleBack" styleClass="button-end-turn"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

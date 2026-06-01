@@ -60,8 +60,24 @@ public class MenuSceneController {
     }
 
     @FXML
-    void showRules(ActionEvent event) {
+    public void showRules(ActionEvent event) throws Exception {
     	playButtonSound();
-    	//TODO
+
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/view/RuleScene.fxml")
+        );
+
+        Parent root = loader.load();
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        double width = stage.getScene().getWidth();
+        double height = stage.getScene().getHeight();
+
+        Scene scene = new Scene(root, width, height);
+
+        stage.setScene(scene);
+        stage.setMaximized(true);
+        stage.show();
     }
 }

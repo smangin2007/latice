@@ -62,6 +62,7 @@
 
     		<HBox alignment="TOP_RIGHT">
         		<Button onAction="#resumeGame" styleClass="button-leave" text="Finir la partie" />
+        		<Button text="Règles" onAction="#showRules" styleClass="button-end-turn"/>
     		</HBox>
 
     		<Button onAction="#endTurn" styleClass="button-end-turn" text="Fin du tour" />
@@ -70,6 +71,7 @@
 
     		<Label fx:id="lblTurnsLeft" styleClass="turns-label" text="Tours restants : " />
             <Label fx:id="lblActions" styleClass="score-label" text="Actions restantes :" />
+            
 
 		</VBox>
 
