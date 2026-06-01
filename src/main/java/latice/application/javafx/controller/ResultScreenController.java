@@ -61,10 +61,8 @@ public class ResultScreenController {
 
         referee.sortPlayesrByNbPlayedTiles();
         
-        if (referee.getPlayers().size() > 1 && referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
-
+        if (referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
         	    winnerLabel.setText("Égalité !");
-
         	} else {
         	    winnerLabel.setText(referee.getPlayers().get(0).getName() + " a gagné !");
         	}
@@ -77,14 +75,20 @@ public class ResultScreenController {
         int row = 1;
         int rank = 1;
 
+        Integer lastPlayerPlayedTiles = referee.getPlayers().getFirst().getNbPlayedTiles();
+        
         for (Player player : referee.getPlayers()) {
+        	
+        	if (player.getNbPlayedTiles() < lastPlayerPlayedTiles) {
+        		lastPlayerPlayedTiles = player.getNbPlayedTiles();
+        		rank++;
+        	}
         	resultsGrid.add(new Label(String.valueOf(rank)), 0, row);
         	resultsGrid.add(new Label(player.getName()), 1, row);
         	resultsGrid.add(new Label(String.valueOf(player.getNbPlayedTiles())), 2, row);
         	resultsGrid.add(new Label(String.valueOf(player.getPool().getSize())), 3, row);
         	
             row++;
-            rank++;
         }
     }
 }
