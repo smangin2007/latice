@@ -80,11 +80,8 @@ public class ResultScreenController {
 
         referee.sortPlayesrByNbPlayedTiles();
 
-        if (referee.getPlayers().size() > 1 &&
-            referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
-
+        if (referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
             winnerLabel.setText("Égalité !");
-
         } else {
             winnerLabel.setText(referee.getPlayers().get(0).getName() + " a gagné !");
         }
