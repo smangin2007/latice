@@ -9,6 +9,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 public class MenuSceneController {
 
@@ -50,12 +52,16 @@ public class MenuSceneController {
 
     @FXML
     void quitGame(ActionEvent event) {
-    	 playButtonSound();
-    	 Platform.exit();
+        playButtonSound();
+
+        PauseTransition pause = new PauseTransition(Duration.millis(200));
+        pause.setOnFinished(e -> Platform.exit());
+        pause.play();
     }
 
     @FXML
     void showRules(ActionEvent event) {
+    	playButtonSound();
     	//TODO
     }
 }
