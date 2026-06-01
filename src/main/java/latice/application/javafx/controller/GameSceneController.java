@@ -132,6 +132,9 @@ public class GameSceneController implements GameView{
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ResultScene.fxml"));
         Parent root = loader.load();
         
+        ResultScreenController controller = loader.getController();
+        controller.showResults(referee);
+        
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         
         double width = stage.getScene().getWidth();

@@ -110,12 +110,12 @@ public class Referee {
 				}
 				
 				givePointsToCurrentPlayer(nbPoints);
-				addPlayedTileToCurrentPlayer();
 			}
 		}
 		
 		if (tileIsPlayable) {
 			nbActionsLeft--;
+			addPlayedTileToCurrentPlayer();
 			return gameBoard.play(position, tile);
 		}
 		

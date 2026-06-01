@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import javafx.event.ActionEvent;
+import javafx.event.ActionEvent; 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -8,6 +8,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+import latice.model.Player;
+import latice.model.Referee;
 
 public class ResultScreenController {
 
@@ -43,5 +47,44 @@ public class ResultScreenController {
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
+    }
+    
+    @FXML
+    private GridPane resultsGrid;
+    
+    @FXML
+    private Label winnerLabel;
+    
+    public void showResults(Referee referee) {
+
+        resultsGrid.getChildren().clear();
+
+        referee.sortPlayesrByNbPlayedTiles();
+        
+        if (referee.getPlayers().size() > 1 && referee.getPlayers().get(0).getNbPlayedTiles().equals(referee.getPlayers().get(1).getNbPlayedTiles())) {
+
+        	    winnerLabel.setText("Égalité !");
+
+        	} else {
+        	    winnerLabel.setText(referee.getPlayers().get(0).getName() + " a gagné !");
+        	}
+
+        resultsGrid.add(new Label("Rang"), 0, 0);
+        resultsGrid.add(new Label("Joueur"), 1, 0);
+        resultsGrid.add(new Label("Tuiles jouées"), 2, 0);
+        resultsGrid.add(new Label("Réserve restante"), 3, 0);
+
+        int row = 1;
+        int rank = 1;
+
+        for (Player player : referee.getPlayers()) {
+        	resultsGrid.add(new Label(String.valueOf(rank)), 0, row);
+        	resultsGrid.add(new Label(player.getName()), 1, row);
+        	resultsGrid.add(new Label(String.valueOf(player.getNbPlayedTiles())), 2, row);
+        	resultsGrid.add(new Label(String.valueOf(player.getPool().getSize())), 3, row);
+        	
+            row++;
+            rank++;
+        }
     }
 }
