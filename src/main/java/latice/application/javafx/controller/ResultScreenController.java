@@ -124,7 +124,7 @@ public class ResultScreenController {
             Label playedLabel = new Label(String.valueOf(player.getNbPlayedTiles()));
             playedLabel.getStyleClass().add("result-text");
 
-            Label poolLabel = new Label(String.valueOf(player.getPool().getSize()));
+            Label poolLabel = new Label(String.valueOf(player.getPool().getSize() + player.getRack().getSize()) );
             poolLabel.getStyleClass().add("result-text");
 
             resultsGrid.add(rankLabel, 0, row);

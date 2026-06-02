@@ -77,5 +77,9 @@ public class Rack {
 		return "Rack [tiles=" + tiles + "]";
 	}
 	
+	public Integer getSize() {
+		return tiles.size();
+	}
+	
 	
 }
