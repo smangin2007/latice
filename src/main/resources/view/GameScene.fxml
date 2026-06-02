@@ -3,97 +3,97 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="root" alignment="CENTER" prefHeight="874.0" prefWidth="1114.0" spacing="20.0" style="-fx-background-color: lightgray;" stylesheets="@/style/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
-
+<VBox fx:id="root" alignment="CENTER" prefHeight="874.0" prefWidth="1114.0" spacing="18.0" style="-fx-background-color: lightgray;" stylesheets="@/style/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="latice.application.javafx.controller.GameSceneController">
    <padding>
-      <Insets top="40.0" />
+      <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
    </padding>
-
    <children>
-
-      <Label fx:id="lblCurrentPlayer" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Joueur actuel : " />
-
-      <HBox alignment="CENTER" prefHeight="683.0" prefWidth="1000.0" spacing="30">
-
-         <Region prefWidth="200" />
-
-         <StackPane alignment="CENTER" prefWidth="675">
-         
-            <ImageView fx:id="seaBackground" preserveRatio="false" />
-
-            <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
+      <HBox alignment="CENTER" prefHeight="710.0" spacing="25.0">
+         <StackPane prefHeight="675.0" prefWidth="184.0">
+            <VBox alignment="CENTER" spacing="15.0">
+               <VBox alignment="CENTER" prefWidth="280.0" spacing="8.0" styleClass="side-card">
+                  <Label styleClass="side-title" text="Tours restants" />
+                  <Label fx:id="lblTurnsLeft" styleClass="turns-label" text="0" />
+               </VBox>
+               <VBox alignment="TOP_CENTER" prefHeight="180.0" prefWidth="280.0" spacing="8.0" styleClass="side-card">
+                  <Label styleClass="side-title" text="Joueurs" />
+                  <Label styleClass="side-text" text="Player1 : -- tuiles" />
+                  <Label styleClass="side-text" text="Player2 : -- tuiles" />
+                  <VBox.margin>
+                     <Insets bottom="100.0" />
+                  </VBox.margin>
+               </VBox>
+            </VBox>
+         </StackPane>
+         <VBox alignment="CENTER" spacing="10.0">
+            <Label fx:id="lblCurrentPlayer" styleClass="player-label" text="Joueur actuel : " />
+            <StackPane alignment="CENTER" prefHeight="675.0" prefWidth="675.0" styleClass="board-container">
+               <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" hgap="0.0" styleClass="game-grid" vgap="0.0">
+                  <columnConstraints>
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                     <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                     <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
+                  </rowConstraints>
+               </GridPane>
+            </StackPane>
+         </VBox>
+         <StackPane prefHeight="675.0" prefWidth="240.0">
+            <VBox alignment="CENTER" spacing="18.0">
+               <VBox alignment="TOP_CENTER" spacing="12.0" styleClass="side-card">
+                  <Button onAction="#resumeGame" styleClass="button-leave" text="Finir la partie" />
+                  <Button onAction="#showRules" styleClass="button-end-turn" text="Règles" />
+               </VBox>
+               <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="12.0" styleClass="side-card">
+                  <Label fx:id="lblScore" styleClass="score-label" text="Points : 0" />
+                  <Label fx:id="lblActions" styleClass="score-label" text="Actions restantes :" />
+                  <VBox.margin>
+                     <Insets bottom="130.0" />
+                  </VBox.margin>
+               </VBox>
+            </VBox>
+         </StackPane>
+      </HBox>
+      <HBox alignment="CENTER" spacing="25.0">
+         <Button disable="true" styleClass="button-end-turn" text="Acheter action" />
+         <StackPane alignment="CENTER" prefWidth="440.0" styleClass="rack-container">
+            <GridPane fx:id="rackPane" alignment="CENTER" hgap="5.0" vgap="0.0">
                <columnConstraints>
                   <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
                   <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
                   <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
                   <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
                   <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-                  <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-                  <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-                  <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-                  <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
                </columnConstraints>
-
                <rowConstraints>
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-                  <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
                   <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
                </rowConstraints>
             </GridPane>
-
          </StackPane>
-
-         <VBox alignment="TOP_CENTER" prefWidth="200" spacing="15">
-
-    		<HBox alignment="TOP_RIGHT">
-        		<Button onAction="#resumeGame" styleClass="button-leave" text="Finir la partie" />
-        		<Button text="Règles" onAction="#showRules" styleClass="button-end-turn"/>
-    		</HBox>
-
-    		<Button onAction="#endTurn" styleClass="button-end-turn" text="Fin du tour" />
-
-    		<Label fx:id="lblScore" styleClass="score-label" text="Points : 0" />
-
-    		<Label fx:id="lblTurnsLeft" styleClass="turns-label" text="Tours restants : " />
-            <Label fx:id="lblActions" styleClass="score-label" text="Actions restantes :" />
-            
-
-		</VBox>
-
+         <Button onAction="#endTurn" styleClass="button-end-turn" text="Fin du tour" />
       </HBox>
-
-      <StackPane alignment="CENTER" prefWidth="675">
-
-         <GridPane fx:id="rackPane" alignment="CENTER" gridLinesVisible="true" hgap="1" vgap="1">
-            <columnConstraints>
-               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-               <ColumnConstraints maxWidth="75.0" minWidth="75.0" prefWidth="75.0" />
-            </columnConstraints>
-
-            <rowConstraints>
-               <RowConstraints maxHeight="75.0" minHeight="75.0" prefHeight="75.0" />
-            </rowConstraints>
-         </GridPane>
-
-      </StackPane>
-
    </children>
 </VBox>

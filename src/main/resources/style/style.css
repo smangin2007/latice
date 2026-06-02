@@ -167,3 +167,51 @@
     -fx-font-size: 16px;
     -fx-text-fill: #1f2937;
 }
+
+.board-container {
+    -fx-padding: 0;
+}
+
+.game-grid {
+    -fx-background-image: url("/images/sea.gif");
+    -fx-background-size: 100% 100%;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+
+.rack-container {
+    -fx-background-color: rgba(216,222,230,0.88);
+    -fx-background-radius: 16;
+    -fx-border-color: #1f2d3a;
+    -fx-border-width: 2;
+    -fx-border-radius: 16;
+    -fx-padding: 10;
+}
+
+.side-card {
+    -fx-background-color: rgba(216,222,230,0.88);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(31,45,58,0.75);
+    -fx-border-width: 2;
+    -fx-border-radius: 16;
+    -fx-padding: 16;
+}
+
+.side-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b2447;
+}
+
+.side-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+.player-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2d3a;
+    -fx-alignment: center;
+}

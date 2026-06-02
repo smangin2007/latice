@@ -53,25 +53,12 @@ public class GameSceneController implements GameView{
     @FXML
     private Label lblActions;
     
-    @FXML
-    private ImageView seaBackground;
-    
     private AudioClip buttonSound;
     
     @FXML
     public void initialize() {
     	
-    	 buttonSound = new AudioClip(
-    	            getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
-    	        );
-    	
-    	Image seaGif = new Image(
-    	        getClass().getResource("/images/sea.gif").toExternalForm()
-    	);
-    	seaBackground.setImage(seaGif);
-    	
-    	seaBackground.fitWidthProperty().bind(gridPane.widthProperty());
-    	seaBackground.fitHeightProperty().bind(gridPane.heightProperty());
+    	 buttonSound = new AudioClip(getClass().getResource("/sounds/ButtonSound.wav").toExternalForm());
 
         showGameBoard();
         
@@ -85,20 +72,16 @@ public class GameSceneController implements GameView{
     }
     
     private void updateScoreLabel() {
-        lblScore.setText(
-            "Score : " + referee.getCurrentPlayer().getNbPoints()
-        );
+    	lblScore.setText("Score : " + referee.getCurrentPlayer().getNbPoints());
     }
     
     private void updateTurnsLeftLabel() {
-        lblTurnsLeft.setText(
-            "Tours restants : " + referee.getCyclesLeft()
+        lblTurnsLeft.setText("Tours restants : " + referee.getCyclesLeft()
         );
     }
     
     private void updateActionsLabel(){
-    	 lblActions.setText(
-    	     "Actions restants : " + referee.getNbActionsLeft()
+    	 lblActions.setText("Actions restants : " + referee.getNbActionsLeft()
     	 );
     }
     
