@@ -13,7 +13,6 @@ class PoolTest {
 		Pool pool = new Pool();
 		
 		assertThrows(EmptyPoolException.class, () -> pool.drawTile());
-
 	}
 
 }

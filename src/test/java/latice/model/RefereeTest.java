@@ -146,7 +146,54 @@ class RefereeTest {
 	}
 	
 	@Test
+	void nbCyleLeft_should_decrease_after_all_players_played() {
+		
+		assertEquals(2,referee.getPlayers().size());
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS,referee.getCyclesLeft());
+		
+		for(int i=0 ; i < referee.getPlayers().size() ; i++) {
+			referee.nextPlayer();
+		}
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS-1,referee.getCyclesLeft());
+	}
+	
+	@Test
 	void game_should_not_be_end_when_it_starts() {
 		assertFalse(referee.isGameEnd());
+	}
+	
+	@Test
+	void game_should_be_end_when_everyone_passed_their_turn_nbCycles_times() {
+		assertEquals(2,referee.getPlayers().size());
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS,referee.getCyclesLeft());
+		
+		for(int i=0 ; i < referee.getPlayers().size()*Constants.NB_CYCLE_2_PLAYERS ; i++) {
+			referee.nextPlayer();
+		}
+		
+		assertTrue(referee.isGameEnd());
+	}
+	
+	@Test
+	void players_should_be_sorted_by_nbPlayedTiles() {
+		referee.sortPlayesrByNbPlayedTiles();
+		
+		int nbPlayedTilesPreviousPlayer = referee.getPlayers().getFirst().getNbPlayedTiles();
+		for (Player player : referee.getPlayers()) {
+			int nbPlayedTilesPlayer = referee.getPlayers().getFirst().getNbPlayedTiles();
+			assertTrue(nbPlayedTilesPreviousPlayer >= nbPlayedTilesPlayer);
+		}
+	}
+	
+	@Test
+	void player_cannot_playTile_if_no_actions_left() throws OutOfBoundsException {
+		assertEquals(1,referee.getNbActionsLeft());
+		assertTrue(referee.playTile(new Position(5,5), GREEN_BIRD));
+		
+		assertEquals(0,referee.getNbActionsLeft());
+		assertFalse(referee.playTile(new Position(5,4), GREEN_BIRD));
 	}
 }

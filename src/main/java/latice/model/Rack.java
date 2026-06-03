@@ -26,38 +26,12 @@ public class Rack {
 		tiles.remove(tile);
 	}
 	
-	public boolean draw(Pool pool) {
-		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
-			try {
-				this.tiles.add(pool.drawTile());
-				return true;
-			} catch (EmptyPoolException e){
-				System.out.println(e.getMessage());
-				return false;
-			}
-			
-		} 
-		return false;		
-	}
-	
-	
 	public boolean isEmpty() {
 		return tiles.isEmpty();
 	}
 	
 	public void clear() {
 		tiles.clear();
-	}
-	
-	public void initTiles(Pool pool) {
-		drawUntillFull(pool);
-	}
-	
-	public void drawUntillFull(Pool pool) {
-		boolean succesfulDraw = draw(pool);
-		while (succesfulDraw) {
-			succesfulDraw = draw(pool);
-		}
 	}
 	
 	public List<Tile> getTiles(){
@@ -73,5 +47,31 @@ public class Rack {
 		return tiles.size();
 	}
 	
+	/*Deprecated method*/
+	public void initTiles(Pool pool) {
+		drawUntillFull(pool);
+	}
 	
+	/*Deprecated method*/
+	public void drawUntillFull(Pool pool) {
+		boolean succesfulDraw = draw(pool);
+		while (succesfulDraw) {
+			succesfulDraw = draw(pool);
+		}
+	}
+	
+	/*Deprecated method*/
+	public boolean draw(Pool pool) {
+		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
+			try {
+				this.tiles.add(pool.drawTile());
+				return true;
+			} catch (EmptyPoolException e){
+				System.out.println(e.getMessage());
+				return false;
+			}
+			
+		} 
+		return false;		
+	}
 }
