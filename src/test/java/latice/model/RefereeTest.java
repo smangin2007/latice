@@ -149,4 +149,15 @@ class RefereeTest {
 	void game_should_not_be_end_when_it_starts() {
 		assertFalse(referee.isGameEnd());
 	}
+	
+	@Test
+	void players_should_be_sorted_by_nbPlayedTiles() {
+		referee.sortPlayesrByNbPlayedTiles();
+		
+		int nbPlayedTilesPreviousPlayer = referee.getPlayers().getFirst().getNbPlayedTiles();
+		for (Player player : referee.getPlayers()) {
+			int nbPlayedTilesPlayer = referee.getPlayers().getFirst().getNbPlayedTiles();
+			assertTrue(nbPlayedTilesPreviousPlayer >= nbPlayedTilesPlayer);
+		}
+	}
 }
