@@ -1,5 +1,7 @@
 package latice.model;
 
+import latice.model.tile.Tile;
+
 public class Player {
 
 	private final String name;
@@ -32,7 +34,11 @@ public class Player {
 	public void drawUntillRackIsFull() {
 		rack.drawUntillFull(pool);
 	}
-
+	
+	public void removeTile(Tile tile) {
+		rack.removeTile(tile);
+	}
+	
 	public Integer getNbPoints() {
 		return nbPoints;
 	}

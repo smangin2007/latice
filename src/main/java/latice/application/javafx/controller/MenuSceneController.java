@@ -9,6 +9,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+
+import java.io.IOException;
+
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
@@ -30,7 +33,7 @@ public class MenuSceneController {
     }
 
     @FXML
-    public void startGame(ActionEvent event) throws Exception {
+    public void startGame(ActionEvent event) throws IOException {
 
         playButtonSound();
 
@@ -60,7 +63,7 @@ public class MenuSceneController {
     }
 
     @FXML
-    public void showRules(ActionEvent event) throws Exception {
+    public void showRules(ActionEvent event) throws IOException {
     	playButtonSound();
 
         FXMLLoader loader = new FXMLLoader(

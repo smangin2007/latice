@@ -81,9 +81,6 @@ public class LaticeApplicationConsole implements GameView{
 		System.out.println("rack 1 :\n");
 		console.showRack();
 		
-		System.out.println("\n\nPlaying the first tile of rack 1 : \n");
-		System.out.println(rack1.playTile(0));
-		
 		System.out.println("\n\nrack 1 :\n");
 		console.showRack();
 		

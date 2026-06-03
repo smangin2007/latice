@@ -1,5 +1,7 @@
 package latice.application.javafx.controller;
 
+import java.io.IOException;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,7 +35,7 @@ public class RuleSceneController {
     }
 
     @FXML
-    public void handleBack(ActionEvent event) throws Exception {
+    public void handleBack(ActionEvent event) throws IOException {
         playButtonSound();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

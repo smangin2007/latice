@@ -67,9 +67,9 @@
                   <Button onAction="#resumeGame" styleClass="button-leave" text="Finir la partie" />
                   <Button onAction="#showRules" styleClass="button-end-turn" text="Règles" />
                </VBox>
-               <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="12.0" styleClass="side-card">
+               <VBox alignment="TOP_CENTER" prefWidth="240.0" spacing="12.0" styleClass="side-card">
                   <Label fx:id="lblScore" styleClass="score-label" text="Points : 0" />
-                  <Label fx:id="lblActions" styleClass="score-label" text="Actions restantes :" />
+                  <Label fx:id="lblActions" prefHeight="18.0" prefWidth="190.0" styleClass="action-label" text="Actions restantes :" />
                   <VBox.margin>
                      <Insets bottom="130.0" />
                   </VBox.margin>
