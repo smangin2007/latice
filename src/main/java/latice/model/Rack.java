@@ -25,13 +25,6 @@ public class Rack {
 		tiles.remove(tile);
 	}
 	
-	public Tile playTile(Integer index) {
-		//TODO add exception for index 
-		Tile tile = tiles.get(index);
-		this.removeTile(tile);
-		return tile;
-	}
-	
 	public void draw(Pool pool) {
 		//TODO add a proper exception
 		//TODO add exception for no tiles pool
