@@ -160,4 +160,13 @@ class RefereeTest {
 			assertTrue(nbPlayedTilesPreviousPlayer >= nbPlayedTilesPlayer);
 		}
 	}
+	
+	@Test
+	void player_cannot_playTile_if_no_actions_left() throws OutOfBoundsException {
+		assertEquals(1,referee.getNbActionsLeft());
+		assertTrue(referee.playTile(new Position(5,5), GREEN_BIRD));
+		
+		assertEquals(0,referee.getNbActionsLeft());
+		assertFalse(referee.playTile(new Position(5,4), GREEN_BIRD));
+	}
 }
