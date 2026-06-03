@@ -165,9 +165,11 @@ public class Referee {
 	}
 	
 	public void exchangeRackOfCurrentPlayer() {
-		currentPlayer.clearRack();
-		currentPlayer.drawUntillRackIsFull();
-		nbActionsLeft--;
+		if (nbActionsLeft > 0) {
+			currentPlayer.clearRack();
+			currentPlayer.drawUntillRackIsFull();
+			nbActionsLeft--;
+		}
 	}
 	
 	public void currentPlayerBuysAction() {

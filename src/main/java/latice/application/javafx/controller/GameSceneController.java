@@ -98,6 +98,16 @@ public class GameSceneController implements GameView{
     }
     
     @FXML
+    public void exchangeRack(ActionEvent event) {
+        playButtonSound();
+
+        referee.exchangeRackOfCurrentPlayer();
+
+        showRack();
+        updateActionsLabel();
+    }
+    
+    @FXML
     public void resumeGame(ActionEvent event){
     	playButtonSound();
     	try {

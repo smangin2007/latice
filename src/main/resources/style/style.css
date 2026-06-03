@@ -265,3 +265,24 @@
 .button-rule-back:pressed {
     -fx-background-color: #8a9aa8;
 }
+
+.button-change-rack {
+	-fx-background-color: #5c6b7a;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.button-change-rack:hover {
+    -fx-background-color: #708090;
+}
+
+.button-change-rack:pressed {
+    -fx-background-color: #8a9aa8;
+}
