@@ -1,9 +1,15 @@
 package latice.application.javafx.controller;
 
-import java.util.Arrays; 
+import java.io.IOException;
+import java.util.Arrays;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
@@ -11,6 +17,9 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.AudioClip;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import latice.application.GameView;
 import latice.model.Constants;
 import latice.model.GameBoard;
@@ -19,14 +28,6 @@ import latice.model.Referee;
 import latice.model.tile.Tile;
 import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.event.ActionEvent;
-import javafx.scene.media.AudioClip;
-import javafx.stage.Stage;
-import javafx.stage.Modality;
 
 
 public class GameSceneController implements GameView{
@@ -112,7 +113,7 @@ public class GameSceneController implements GameView{
         showRack();
     }
     
-    public void endGame(ActionEvent event) throws Exception{
+    public void endGame(ActionEvent event) throws IOException{
  
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ResultScene.fxml"));
         Parent root = loader.load();
@@ -133,7 +134,7 @@ public class GameSceneController implements GameView{
     }
     
     @FXML
-    public void showRules(ActionEvent event) throws Exception {
+    public void showRules(ActionEvent event) throws IOException {
         playButtonSound();
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RuleScene.fxml"));
