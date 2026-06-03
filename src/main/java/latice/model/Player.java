@@ -39,6 +39,12 @@ public class Player {
 		rack.removeTile(tile);
 	}
 	
+	public void clearRack() {
+		while(!rack.isEmpty()) {
+			pool.addTile(rack.tiles().removeFirst());
+		}
+	}
+	
 	public Integer getNbPoints() {
 		return nbPoints;
 	}
@@ -47,11 +53,9 @@ public class Player {
 		return name;
 	}
 
-
 	public Pool getPool() {
 		return pool;
 	}
-
 
 	public Rack getRack() {
 		return rack;
