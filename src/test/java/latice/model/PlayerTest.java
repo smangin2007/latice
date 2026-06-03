@@ -36,7 +36,7 @@ class PlayerTest {
 	@Test
 	void draw_returns_false_when_no_tiles_in_pool() {
 		
-		Player playerNoPool = new Player("playerNoPool",new Pool());
+		Player playerNoPool = new Player("playerNoPool",new Pool(),new Rack());
 		
 		assertEquals(0,playerNoPool.getPool().getSize());
 		assertTrue(playerNoPool.getRack().getSize() < Constants.NB_MAX_TILES_RACK);
@@ -51,6 +51,13 @@ class PlayerTest {
 		assertEquals(5,player.getRack().getSize());
 	}
 	
-	
+	@Test
+	void draw_returns_false_when_rack_is_full() {
+		player.drawUntillRackIsFull();
+		
+		assertEquals(5,player.getRack().getSize());
+		
+		assertFalse(player.draw());
+	}
 
 }
