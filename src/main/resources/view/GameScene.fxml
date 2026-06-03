@@ -92,7 +92,6 @@
                     		<ColumnConstraints prefWidth="75.0" />
                     		<ColumnConstraints prefWidth="75.0" />
                     		<ColumnConstraints prefWidth="75.0" />
-                    		<ColumnConstraints prefWidth="75.0" />
                 		</columnConstraints>
                 		<rowConstraints>
         					<RowConstraints prefHeight="75.0" />
