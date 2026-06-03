@@ -88,6 +88,16 @@ public class GameSceneController implements GameView{
     }
     
     @FXML
+    public void buyAction(ActionEvent event) {
+        playButtonSound();
+
+        referee.currentPlayerBuysAction();
+
+        updateScoreLabel();
+        updateActionsLabel();
+    }
+    
+    @FXML
     public void resumeGame(ActionEvent event){
     	playButtonSound();
     	try {

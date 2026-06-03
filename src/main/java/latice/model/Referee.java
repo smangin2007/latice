@@ -172,6 +172,7 @@ public class Referee {
 	
 	public void currentPlayerBuysAction() {
 		if (currentPlayer.getNbPoints() >= 2) {
+			currentPlayer.setNbPoints(currentPlayer.getNbPoints() - 2);
 			nbActionsLeft++;
 		}
 	}
