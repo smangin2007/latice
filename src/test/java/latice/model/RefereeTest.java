@@ -232,4 +232,47 @@ class RefereeTest {
 		assertEquals(3,referee.getNbActionsLeft());
 		
 	}
+	
+	@Test
+	void player_should_have_1_point() throws OutOfBoundsException {
+		referee.setNbActionsLeft(100);
+		
+		assertTrue(referee.playTile(new Position(5, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(5, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 4), RED_TURTLE));
+		
+		assertEquals(1,referee.getCurrentPlayer().getNbPoints());
+	}
+	
+	@Test
+	void player_should_have_2_point() throws OutOfBoundsException {
+		referee.setNbActionsLeft(100);
+		
+		assertTrue(referee.playTile(new Position(5, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(5, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(3, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(3, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 4), RED_TURTLE));
+		
+		assertEquals(2,referee.getCurrentPlayer().getNbPoints());
+	}
+	
+	@Test
+	void player_should_have_6_point() throws OutOfBoundsException {
+		/* 2 from sun square and 4 from last tile placement*/
+		referee.setNbActionsLeft(100);
+		
+		assertTrue(referee.playTile(new Position(5, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(5, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(3, 5), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(3, 4), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(3, 3), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 3), RED_TURTLE));
+		assertTrue(referee.playTile(new Position(4, 4), RED_TURTLE));
+		
+		assertEquals(6,referee.getCurrentPlayer().getNbPoints());
+	}
 }
