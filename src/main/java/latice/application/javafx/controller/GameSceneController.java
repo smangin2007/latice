@@ -211,9 +211,6 @@ public class GameSceneController implements GameView{
 		    	}
 		    	
 		    	if (success) {
-
-		    	    referee.getCurrentPlayer().getRack().removeTile(draggedTile);
-
 		    	    String shapeName = draggedTile.getShape().name().toLowerCase();
 		    	    String colorName = draggedTile.getColor().name().toLowerCase();
 		    	    String imagePath = "/images/" + shapeName + "_" + colorName + ".png";

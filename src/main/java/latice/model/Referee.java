@@ -116,6 +116,7 @@ public class Referee {
 		if (tileIsPlayable) {
 			nbActionsLeft--;
 			addPlayedTileToCurrentPlayer();
+			currentPlayer.removeTile(tile);
 			return gameBoard.play(position, tile);
 		}
 		
