@@ -146,6 +146,20 @@ class RefereeTest {
 	}
 	
 	@Test
+	void nbCyleLeft_should_decrease_after_all_players_played() {
+		
+		assertEquals(2,referee.getPlayers().size());
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS,referee.getCyclesLeft());
+		
+		for(int i=0 ; i < referee.getPlayers().size() ; i++) {
+			referee.nextPlayer();
+		}
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS-1,referee.getCyclesLeft());
+	}
+	
+	@Test
 	void game_should_not_be_end_when_it_starts() {
 		assertFalse(referee.isGameEnd());
 	}
