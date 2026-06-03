@@ -9,7 +9,7 @@ import latice.util.EmptyPoolException;
 class PoolTest {
 
 	@Test
-	void should_throw_EmptyPoolException() {
+	void return_false_when_catch_EmptyPoolException() {
 		Pool pool = new Pool();
 		
 		assertThrows(EmptyPoolException.class, () -> pool.drawTile());
