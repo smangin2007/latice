@@ -89,10 +89,10 @@ public class Referee {
 		
 		if (position.column() < 1 || position.row() < 1 || position.column() > Constants.NB_COLS_GAMEBOARD|| position.row() > Constants.NB_ROWS_GAMEBOARD) {
 			throw new OutOfBoundsException("Position is not possible");
-		} else if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
-			tileIsPlayable = true; 
 		} else if (nbActionsLeft <= 0){
 			return tileIsPlayable;
+		} else if (gameBoard.isEmpty() && position.equals(GameBoard.MOON_POSITION)) {
+			tileIsPlayable = true; 
 		} else {
 			
 			
