@@ -3,6 +3,7 @@ package latice.application.javafx.controller;
 import java.io.IOException;
 import java.util.Arrays;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -87,13 +88,17 @@ public class GameSceneController implements GameView{
     }
     
     @FXML
-    public void resumeGame(ActionEvent event) throws Exception{
+    public void resumeGame(ActionEvent event){
     	playButtonSound();
+    	try {
     	endGame(event);
+    	} catch (IOException e) {
+    		Platform.exit();
+    	}
     }
     
     @FXML
-    public void endTurn(ActionEvent event) throws Exception{
+    public void endTurn(ActionEvent event) throws IOException{
     	
     	playButtonSound();
     	

@@ -1,22 +1,28 @@
 package latice.application.javafx.controller;
 
-import javafx.event.ActionEvent;  
+import java.io.IOException;
+
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.media.AudioClip;
-import javafx.stage.Stage;
 import javafx.scene.control.Label;
-import javafx.scene.layout.GridPane;
-import latice.model.Player;
-import latice.model.Referee;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.application.Platform;
+import javafx.scene.layout.GridPane;
+import javafx.scene.media.AudioClip;
+import javafx.stage.Stage;
+import latice.model.Player;
+import latice.model.Referee;
 
 public class ResultScreenController {
+
+	private static final String RESULT_TEXT = "result-text";
+
+	private static final String RESULT_HEADER = "result-header";
 
 	private AudioClip buttonSound;
     
@@ -47,7 +53,7 @@ public class ResultScreenController {
     }
     
     @FXML
-    void returnToMenu(ActionEvent event) throws Exception{
+    void returnToMenu(ActionEvent event) throws IOException{
     	playButtonSound();
     	 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
@@ -87,16 +93,16 @@ public class ResultScreenController {
         }
 
         Label rankHeader = new Label("Rang");
-        rankHeader.getStyleClass().add("result-header");
+        rankHeader.getStyleClass().add(RESULT_HEADER);
 
         Label playerHeader = new Label("Joueur");
-        playerHeader.getStyleClass().add("result-header");
+        playerHeader.getStyleClass().add(RESULT_HEADER);
 
         Label playedTilesHeader = new Label("Tuiles jouées");
-        playedTilesHeader.getStyleClass().add("result-header");
+        playedTilesHeader.getStyleClass().add(RESULT_HEADER);
 
         Label poolHeader = new Label("Réserve restante");
-        poolHeader.getStyleClass().add("result-header");
+        poolHeader.getStyleClass().add(RESULT_HEADER);
 
         resultsGrid.add(rankHeader, 0, 0);
         resultsGrid.add(playerHeader, 1, 0);
@@ -116,16 +122,16 @@ public class ResultScreenController {
         	}
         	
             Label rankLabel = new Label(String.valueOf(rank));
-            rankLabel.getStyleClass().add("result-text");
+            rankLabel.getStyleClass().add(RESULT_TEXT);
 
             Label nameLabel = new Label(player.getName());
-            nameLabel.getStyleClass().add("result-text");
+            nameLabel.getStyleClass().add(RESULT_TEXT);
 
             Label playedLabel = new Label(String.valueOf(player.getNbPlayedTiles()));
-            playedLabel.getStyleClass().add("result-text");
+            playedLabel.getStyleClass().add(RESULT_TEXT);
 
             Label poolLabel = new Label(String.valueOf(player.getPool().getSize() + player.getRack().getSize()) );
-            poolLabel.getStyleClass().add("result-text");
+            poolLabel.getStyleClass().add(RESULT_TEXT);
 
             resultsGrid.add(rankLabel, 0, row);
             resultsGrid.add(nameLabel, 1, row);
