@@ -164,6 +164,14 @@ public class Referee {
 		return 0;
 	}
 	
+	public void exchangeRackOfCurrentPlayer() {
+		//TODO
+	}
+	
+	public void currentPlayerBuysAction() {
+		//TODO
+	}
+	
 	public void givePointsToCurrentPlayer(Integer nbPoints) {
 		currentPlayer.setNbPoints(currentPlayer.getNbPoints() + nbPoints);
 	}
