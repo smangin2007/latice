@@ -165,6 +165,19 @@ class RefereeTest {
 	}
 	
 	@Test
+	void game_should_be_end_when_everyone_passed_their_turn_nbCycles_times() {
+		assertEquals(2,referee.getPlayers().size());
+		
+		assertEquals(Constants.NB_CYCLE_2_PLAYERS,referee.getCyclesLeft());
+		
+		for(int i=0 ; i < referee.getPlayers().size()*Constants.NB_CYCLE_2_PLAYERS ; i++) {
+			referee.nextPlayer();
+		}
+		
+		assertTrue(referee.isGameEnd());
+	}
+	
+	@Test
 	void players_should_be_sorted_by_nbPlayedTiles() {
 		referee.sortPlayesrByNbPlayedTiles();
 		
