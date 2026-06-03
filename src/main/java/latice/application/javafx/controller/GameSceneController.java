@@ -188,7 +188,11 @@ public class GameSceneController implements GameView{
             ImageView imageView = new ImageView(image);
             imageView.setFitWidth(75);
             imageView.setFitHeight(75);
+            
             StackPane cell = new StackPane(imageView);
+            cell.setMinSize(75, 75);
+            cell.setPrefSize(75, 75);
+            cell.setMaxSize(75, 75);
            
             manageSourceDnD(tile, image, cell);
 
@@ -250,7 +254,7 @@ public class GameSceneController implements GameView{
 
 		    	    cell.getChildren().add(tileView);
 
-		    	    rackPane.getChildren().remove(draggedCell);
+		    	    draggedCell.getChildren().clear();
 		    	    updateScoreLabel();
 		    	    updateActionsLabel();
 		    	}	        

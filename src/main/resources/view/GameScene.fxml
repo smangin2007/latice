@@ -94,6 +94,9 @@
                     		<ColumnConstraints prefWidth="75.0" />
                     		<ColumnConstraints prefWidth="75.0" />
                 		</columnConstraints>
+                		<rowConstraints>
+        					<RowConstraints prefHeight="75.0" />
+    					</rowConstraints>
             		</GridPane>
         		</StackPane>
         	<Button onAction="#exchangeRack" prefHeight="50.0" prefWidth="200.0" styleClass="button-end-turn" text="Échanger le rack" />
