@@ -1,6 +1,7 @@
 package latice.model;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -40,5 +41,13 @@ class RackTest {
 		
 		rack.removeTile(RED_TURTLE);
 		assertTrue(rack.isEmpty());
+	}
+	
+	@Test
+	void should_catch_EmptyPoolException() {
+		Pool pool = new Pool();
+		Rack rack = new Rack();
+		
+		assertFalse(rack.draw(pool));
 	}
 }
