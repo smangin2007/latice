@@ -49,7 +49,6 @@ class RackTest {
 	@Test
 	void should_catch_EmptyPoolException() {
 		Pool pool = new Pool();
-		Rack rack = new Rack();
 		
 		assertFalse(rack.draw(pool));
 	}
