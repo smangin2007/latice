@@ -22,15 +22,14 @@
    <children>
       <HBox alignment="CENTER" prefHeight="675" spacing="25.0">
          <StackPane prefHeight="675.0" prefWidth="240.0">
-            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="215.0" spacing="18.0">
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="270.0" spacing="18.0">
                <VBox alignment="CENTER" prefWidth="280.0" spacing="8.0" styleClass="side-card">
                   <Label styleClass="side-title" text="Tours restants" />
                   <Label fx:id="lblTurnsLeft" styleClass="turns-label" text="0" />
                </VBox>
                <VBox alignment="TOP_CENTER" prefHeight="220.0" prefWidth="215.0" spacing="8.0" styleClass="side-card">
                   <Label styleClass="side-title" text="Joueurs" />
-                  <Label styleClass="side-text" text="Player1 : -- tuiles" />
-                  <Label styleClass="side-text" text="Player2 : -- tuiles" />
+                  <VBox fx:id="playersBox" alignment="TOP_CENTER" spacing="6.0" />
                   <VBox.margin>
                      <Insets bottom="130.0" />
                   </VBox.margin>
@@ -66,14 +65,14 @@
             </StackPane>
          </VBox>
          <StackPane prefHeight="675.0" prefWidth="240.0">
-            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="215.0" spacing="18.0">
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="270.0" spacing="18.0">
                <VBox alignment="TOP_CENTER" spacing="12.0" styleClass="side-card">
                   <Button onAction="#resumeGame" styleClass="button-leave" text="Finir la partie" />
                   <Button onAction="#showRules" styleClass="button-end-turn" text="Règles" />
                </VBox>
-               <VBox prefHeight="37.0" prefWidth="192.0" styleClass="side-card">
+               <VBox prefHeight="38.0" prefWidth="262.0" styleClass="side-card">
                   <children>
-                     <Label fx:id="lblCurrentPlayer" contentDisplay="CENTER" prefHeight="18.0" prefWidth="215.0" styleClass="player-label" text="Joueur actuel : " />
+                     <Label fx:id="lblCurrentPlayer" contentDisplay="CENTER" prefHeight="18.0" prefWidth="270.0" styleClass="player-label" text="Joueur actuel : " />
                   </children>
                </VBox>
                <VBox alignment="TOP_CENTER" prefWidth="240.0" spacing="12.0" styleClass="side-card">

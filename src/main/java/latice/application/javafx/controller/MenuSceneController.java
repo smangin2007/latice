@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import javafx.application.Platform;
+import javafx.application.Platform; 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,23 +9,29 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
-
 import java.io.IOException;
-
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import latice.application.javafx.util.MusicManager;
 
 public class MenuSceneController {
 
     private AudioClip buttonSound;
+    
+    private MediaPlayer mediaPlayer;
 
     @FXML
     public void initialize() {
+
         buttonSound = new AudioClip(
             getClass().getResource("/sounds/ButtonSound.wav").toExternalForm()
         );
-    }
 
+        MusicManager.playMenuMusic();
+    }
+    
     private void playButtonSound() {
         if (buttonSound != null) {
             buttonSound.play();
@@ -37,7 +43,7 @@ public class MenuSceneController {
 
         playButtonSound();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GameScene.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ChoosePlayersScene.fxml"));
         Parent root = loader.load();
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -65,6 +71,9 @@ public class MenuSceneController {
     @FXML
     public void showRules(ActionEvent event) throws IOException {
     	playButtonSound();
+    	if (mediaPlayer != null) {
+    	    mediaPlayer.stop();
+    	}
 
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/view/RuleScene.fxml")

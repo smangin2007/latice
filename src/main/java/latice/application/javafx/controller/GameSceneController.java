@@ -1,7 +1,7 @@
 package latice.application.javafx.controller;
 
 import java.io.IOException;
-import java.util.Arrays;
+import java.util.List;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -29,6 +29,8 @@ import latice.model.Referee;
 import latice.model.tile.Tile;
 import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
+import javafx.scene.layout.VBox;
+import latice.model.Player;
 
 
 public class GameSceneController implements GameView{
@@ -55,21 +57,29 @@ public class GameSceneController implements GameView{
     @FXML
     private Label lblActions;
     
+    @FXML
+    private VBox playersBox;
+    
     private AudioClip buttonSound;
     
     @FXML
     public void initialize() {
-    	
-    	 buttonSound = new AudioClip(getClass().getResource("/sounds/ButtonSound.wav").toExternalForm());
+
+        buttonSound = new AudioClip(getClass().getResource("/sounds/ButtonSound.wav").toExternalForm());
 
         showGameBoard();
-        
+    }
+    
+    public void startGameWithPlayers(List<String> playerNames) {
         referee = new Referee();
-        referee.startGame(Arrays.asList("player1","player2"));
+        referee.startGame(playerNames);
+
         lblCurrentPlayer.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+
         updateScoreLabel();
         updateTurnsLeftLabel();
         updateActionsLabel();
+        updatePlayersBox();
         showRack();
     }
     
@@ -85,6 +95,24 @@ public class GameSceneController implements GameView{
     private void updateActionsLabel(){
     	 lblActions.setText("Actions restants : " + referee.getNbActionsLeft()
     	 );
+    }
+    
+    private void updatePlayersBox() {
+        playersBox.getChildren().clear();
+
+        for (Player player : referee.getPlayers()) {
+        	Label label = new Label(
+        			player.getName() + " : " + player.getPool().getSize() + " tuiles"
+        		);
+
+            label.getStyleClass().add("side-text");
+
+            if (player == referee.getCurrentPlayer()) {
+                label.setText("> " + label.getText());
+            }
+
+            playersBox.getChildren().add(label);
+        }
     }
     
     @FXML
@@ -132,8 +160,11 @@ public class GameSceneController implements GameView{
         updateScoreLabel();
         updateTurnsLeftLabel();
         updateActionsLabel();
+        updatePlayersBox();
+        
 
         lblCurrentPlayer.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
+        
 
         showRack();
     }
