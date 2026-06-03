@@ -286,3 +286,10 @@
 .button-change-rack:pressed {
     -fx-background-color: #8a9aa8;
 }
+
+.game-background {
+    -fx-background-image: url("/images/gameBackground.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
