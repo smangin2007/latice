@@ -164,11 +164,15 @@ public class Referee {
 		return 0;
 	}
 	
-	public void exchangeRackOfCurrentPlayer() {
+	public boolean exchangeRackOfCurrentPlayer() {
 		if (nbActionsLeft > 0) {
 			currentPlayer.clearRack();
+			currentPlayer.getPool().shuffle();
 			currentPlayer.drawUntillRackIsFull();
 			nbActionsLeft--;
+			return true;
+		} else {
+			return false;
 		}
 	}
 	

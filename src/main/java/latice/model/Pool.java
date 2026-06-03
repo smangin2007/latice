@@ -1,6 +1,7 @@
 package latice.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import latice.model.tile.Tile;
 import latice.util.EmptyPoolException;
@@ -35,9 +36,17 @@ public class Pool {
         return allTiles.removeFirst();
     }
 	
+	public void shuffle() {
+		Collections.shuffle(allTiles);
+	}
+	
 	@Override
 	public String toString() {
 		return "Pool [allTiles=" + allTiles + "]";
+	}
+
+	public List<Tile> getAllTiles() {
+		return allTiles;
 	}
 
 }

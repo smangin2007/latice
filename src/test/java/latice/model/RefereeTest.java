@@ -196,4 +196,18 @@ class RefereeTest {
 		assertEquals(0,referee.getNbActionsLeft());
 		assertFalse(referee.playTile(new Position(5,4), GREEN_BIRD));
 	}
+	
+	@Test
+	void player_cannot_exchange_rack_without_actions() {
+		referee.setNbActionsLeft(0);
+		
+		assertFalse(referee.exchangeRackOfCurrentPlayer());
+	}
+	
+	@Test
+	void player_can_exchange_rack() {	
+		assertTrue(referee.getNbActionsLeft() > 0);
+		
+		assertTrue(referee.exchangeRackOfCurrentPlayer());
+	}
 }
