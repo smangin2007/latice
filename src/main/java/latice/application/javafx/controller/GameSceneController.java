@@ -88,6 +88,16 @@ public class GameSceneController implements GameView{
     }
     
     @FXML
+    public void buyAction(ActionEvent event) {
+        playButtonSound();
+
+        referee.currentPlayerBuysAction();
+
+        updateScoreLabel();
+        updateActionsLabel();
+    }
+    
+    @FXML
     public void resumeGame(ActionEvent event){
     	playButtonSound();
     	try {
@@ -160,7 +170,7 @@ public class GameSceneController implements GameView{
     public void showRack() {
         rackPane.getChildren().clear();
         int col = 0;
-        for (Tile tile : referee.getCurrentPlayer().getRack().tiles()) {
+        for (Tile tile : referee.getCurrentPlayer().getRack().getTiles()) {
             String shapeName = tile.getShape().name().toLowerCase();
             String colorName = tile.getColor().name().toLowerCase();
             String imagePath = "/images/" + shapeName + "_" + colorName + ".png";

@@ -165,11 +165,16 @@ public class Referee {
 	}
 	
 	public void exchangeRackOfCurrentPlayer() {
-		//TODO
+		currentPlayer.clearRack();
+		currentPlayer.drawUntillRackIsFull();
+		nbActionsLeft--;
 	}
 	
 	public void currentPlayerBuysAction() {
-		//TODO
+		if (currentPlayer.getNbPoints() >= 2) {
+			currentPlayer.setNbPoints(currentPlayer.getNbPoints() - 2);
+			nbActionsLeft++;
+		}
 	}
 	
 	public void givePointsToCurrentPlayer(Integer nbPoints) {

@@ -60,7 +60,7 @@ public class Rack {
 		}
 	}
 	
-	public List<Tile> tiles(){
+	public List<Tile> getTiles(){
 		return tiles;
 	}
 

@@ -1,6 +1,7 @@
 package latice.model;
 
 import latice.model.tile.Tile;
+import latice.util.EmptyPoolException;
 
 public class Player {
 
@@ -28,15 +29,38 @@ public class Player {
 	}
 
 	public void initRack() {
-		rack.initTiles(pool);
+		drawUntillRackIsFull();
+	}
+	
+	public boolean draw() {
+		if (this.rack.getSize() < Constants.NB_MAX_TILES_RACK) {
+			try {
+				rack.addTile(pool.drawTile());
+				return true;
+			} catch (EmptyPoolException e){
+				System.out.println(e.getMessage());
+				return false;
+			}
+			
+		} 
+		return false;
 	}
 	
 	public void drawUntillRackIsFull() {
-		rack.drawUntillFull(pool);
+		boolean succesfulDraw = draw();
+		while (succesfulDraw) {
+			succesfulDraw = draw();
+		}
 	}
 	
 	public void removeTile(Tile tile) {
 		rack.removeTile(tile);
+	}
+	
+	public void clearRack() {
+		while(!rack.isEmpty()) {
+			pool.addTile(rack.getTiles().removeFirst());
+		}
 	}
 	
 	public Integer getNbPoints() {
@@ -47,11 +71,9 @@ public class Player {
 		return name;
 	}
 
-
 	public Pool getPool() {
 		return pool;
 	}
-
 
 	public Rack getRack() {
 		return rack;
