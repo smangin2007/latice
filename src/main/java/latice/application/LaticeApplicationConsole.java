@@ -22,7 +22,7 @@ public class LaticeApplicationConsole implements GameView{
 	private static Rack currentPlayerRack;
 	@Override
 	public void showRack() {
-		for (Tile tile : currentPlayerRack.tiles()) {
+		for (Tile tile : currentPlayerRack.getTiles()) {
 			System.out.println(tile);
 		}
 	}

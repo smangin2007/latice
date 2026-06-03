@@ -1,6 +1,7 @@
 package latice.model;
 
 import latice.model.tile.Tile;
+import latice.util.EmptyPoolException;
 
 public class Player {
 
@@ -28,11 +29,28 @@ public class Player {
 	}
 
 	public void initRack() {
-		rack.initTiles(pool);
+		drawUntillRackIsFull();
+	}
+	
+	public boolean draw() {
+		if (this.rack.getSize() < Constants.NB_MAX_TILES_RACK) {
+			try {
+				rack.addTile(pool.drawTile());
+				return true;
+			} catch (EmptyPoolException e){
+				System.out.println(e.getMessage());
+				return false;
+			}
+			
+		} 
+		return false;
 	}
 	
 	public void drawUntillRackIsFull() {
-		rack.drawUntillFull(pool);
+		boolean succesfulDraw = draw();
+		while (succesfulDraw) {
+			succesfulDraw = draw();
+		}
 	}
 	
 	public void removeTile(Tile tile) {
@@ -41,7 +59,7 @@ public class Player {
 	
 	public void clearRack() {
 		while(!rack.isEmpty()) {
-			pool.addTile(rack.tiles().removeFirst());
+			pool.addTile(rack.getTiles().removeFirst());
 		}
 	}
 	
