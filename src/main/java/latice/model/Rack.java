@@ -26,17 +26,18 @@ public class Rack {
 		tiles.remove(tile);
 	}
 	
-	public void draw(Pool pool) {
+	public boolean draw(Pool pool) {
 		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
 			try {
 				this.tiles.add(pool.drawTile());
+				return true;
 			} catch (EmptyPoolException e){
 				System.out.println(e.getMessage());
+				return false;
 			}
 			
-		} else {
-			System.out.println("The rack already has 5 tiles");
-		}
+		} 
+		return false;		
 	}
 	
 	
@@ -53,10 +54,9 @@ public class Rack {
 	}
 	
 	public void drawUntillFull(Pool pool) {
-		int i = tiles.size();
-		while (i < Constants.NB_MAX_TILES_RACK) {
-			draw(pool);
-			i++;
+		boolean succesfulDraw = draw(pool);
+		while (succesfulDraw) {
+			succesfulDraw = draw(pool);
 		}
 	}
 	

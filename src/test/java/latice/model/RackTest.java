@@ -3,12 +3,15 @@ package latice.model;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import latice.model.tile.Tile;
 import latice.model.tile.TileColor;
 import latice.model.tile.TileShape;
+import latice.util.EmptyPoolException;
 
 class RackTest {
 	
@@ -21,10 +24,10 @@ class RackTest {
 	}
 	
 	@Test
-	void rack_should_be_empty_at_start_and_clear_method() {
+	void rack_should_be_empty_at_start_and_clear_method(){
 		assertTrue(rack.isEmpty());
 		
-		rack.initTiles(new Pool());
+		rack.addTile(RED_TURTLE);
 		assertFalse(rack.isEmpty());
 		
 		rack.clear();
