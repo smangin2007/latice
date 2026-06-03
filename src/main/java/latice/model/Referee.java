@@ -191,6 +191,10 @@ public class Referee {
 	public Integer getNbActionsLeft() {
 		return nbActionsLeft;
 	}
+	
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
+	}
 
 	public void setNbActionsLeft(Integer nbActionsLeft) {
 		this.nbActionsLeft = nbActionsLeft;

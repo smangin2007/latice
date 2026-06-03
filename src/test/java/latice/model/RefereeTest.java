@@ -127,4 +127,21 @@ class RefereeTest {
 		assertEquals(6, referee.getCyclesLeft());
 	}
 	
+	@Test
+	void nextPlayer_should_be_second_if_currentplayer_is_the_first_player() {
+		referee.setCurrentPlayer(referee.getPlayers().getFirst());
+		
+		referee.nextPlayer();
+		
+		assertEquals(referee.getPlayers().get(1), referee.getCurrentPlayer());
+	}
+	
+	@Test
+	void nextPlayer_should_be_first_if_currentplayer_is_the_last_player() {
+		referee.setCurrentPlayer(referee.getPlayers().getLast());
+		
+		referee.nextPlayer();
+		
+		assertEquals(referee.getPlayers().get(0), referee.getCurrentPlayer());
+	}
 }
