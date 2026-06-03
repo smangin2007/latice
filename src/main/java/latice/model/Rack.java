@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import latice.model.tile.Tile;
+import latice.util.EmptyPoolException;
 
 public class Rack {
 	private List<Tile> tiles;
@@ -26,12 +27,10 @@ public class Rack {
 	}
 	
 	public void draw(Pool pool) {
-		//TODO add a proper exception
-		//TODO add exception for no tiles pool
 		if (this.tiles.size() < Constants.NB_MAX_TILES_RACK) {
 			try {
 				this.tiles.add(pool.drawTile());
-			} catch (Exception e){
+			} catch (EmptyPoolException e){
 				System.out.println(e.getMessage());
 			}
 			

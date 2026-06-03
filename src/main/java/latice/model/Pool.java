@@ -3,6 +3,7 @@ package latice.model;
 import java.util.ArrayList;
 import java.util.List;
 import latice.model.tile.Tile;
+import latice.util.EmptyPoolException;
 
 public class Pool {
 	private List<Tile> allTiles;
@@ -27,10 +28,9 @@ public class Pool {
 		return allTiles.size();
 	}
 	
-	public Tile drawTile() {
-		//TODO refacto into exception
+	public Tile drawTile() throws EmptyPoolException{
         if (allTiles.isEmpty()) {
-            return null;
+            throw new EmptyPoolException("There is no tiles to draw because the pool is empty");
         }
         return allTiles.removeFirst();
     }

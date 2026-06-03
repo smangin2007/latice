@@ -112,4 +112,41 @@ class RefereeTest {
 		
 		assertFalse(referee.playTile(new Position(4, 4), GREEN_BIRD));
 	}
+	
+	@Test 
+	void nbCycle_should_be_8_when_3_players(){
+		referee.startGame(Arrays.asList("player1","player2","player3"));
+		
+		assertEquals(8, referee.getCyclesLeft());
+	}
+	
+	@Test 
+	void nbCycle_should_be_6_when_4_players(){
+		referee.startGame(Arrays.asList("player1","player2","player3","player4"));
+		
+		assertEquals(6, referee.getCyclesLeft());
+	}
+	
+	@Test
+	void nextPlayer_should_be_second_if_currentplayer_is_the_first_player() {
+		referee.setCurrentPlayer(referee.getPlayers().getFirst());
+		
+		referee.nextPlayer();
+		
+		assertEquals(referee.getPlayers().get(1), referee.getCurrentPlayer());
+	}
+	
+	@Test
+	void nextPlayer_should_be_first_if_currentplayer_is_the_last_player() {
+		referee.setCurrentPlayer(referee.getPlayers().getLast());
+		
+		referee.nextPlayer();
+		
+		assertEquals(referee.getPlayers().get(0), referee.getCurrentPlayer());
+	}
+	
+	@Test
+	void game_should_not_be_end_when_it_starts() {
+		assertFalse(referee.isGameEnd());
+	}
 }

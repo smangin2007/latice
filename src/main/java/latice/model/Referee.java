@@ -65,7 +65,7 @@ public class Referee {
 	public void nextPlayer() {
 		try {
 			currentPlayer = players.get(players.indexOf(currentPlayer)+1);
-		} catch (Exception e) {
+		} catch (IndexOutOfBoundsException e) {
 			currentPlayer = players.get(0);
 		}
 		
@@ -190,6 +190,10 @@ public class Referee {
 
 	public Integer getNbActionsLeft() {
 		return nbActionsLeft;
+	}
+	
+	public void setCurrentPlayer(Player currentPlayer) {
+		this.currentPlayer = currentPlayer;
 	}
 
 	public void setNbActionsLeft(Integer nbActionsLeft) {

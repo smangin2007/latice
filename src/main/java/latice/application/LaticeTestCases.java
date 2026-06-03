@@ -96,10 +96,6 @@ public class LaticeTestCases {
 		Console.message("addTile(Tile tile)");
 		pool.addTile(featherYellow);
 		System.out.println(pool.getSize());
-		
-		Console.message("drawTile()");
-		System.out.println(pool.drawTile());
-		System.out.println(pool.getSize());
 	}
 	
 	public static void testRack() {
