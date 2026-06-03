@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import java.io.IOException;
+import java.io.IOException; 
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;

@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import java.io.IOException;
+import java.io.IOException; 
 import java.util.List;
 
 import javafx.application.Platform;
@@ -31,6 +31,10 @@ import latice.util.OutOfBoundsException;
 import latice.view.SquareView;
 import javafx.scene.layout.VBox;
 import latice.model.Player;
+import latice.application.javafx.util.MusicManager;
+import javafx.event.EventHandler;
+import javafx.scene.input.DragEvent;
+import javafx.scene.input.MouseEvent;
 
 
 public class GameSceneController implements GameView{
@@ -71,6 +75,9 @@ public class GameSceneController implements GameView{
     }
     
     public void startGameWithPlayers(List<String> playerNames) {
+    	MusicManager.stopMenuMusic();
+    	MusicManager.playGameMusic();
+    	
         referee = new Referee();
         referee.startGame(playerNames);
 
@@ -230,76 +237,93 @@ public class GameSceneController implements GameView{
             rackPane.add(cell, col++, 0);
         }
     }
-
-	private void manageSourceDnD(Tile tile, Image image, StackPane cell) {
-		cell.setOnDragDetected(event -> {
-
-		    draggedTile = tile;
-		    draggedCell = cell;
-		    Dragboard db = cell.startDragAndDrop(TransferMode.MOVE);
-		    ClipboardContent content = new ClipboardContent();
-		    content.putString("tile");
-		    db.setContent(content);
-		    ImageView dragView = new ImageView(image);
-		    dragView.setFitWidth(95);
-		    dragView.setFitHeight(95);
-		    dragView.setPreserveRatio(true);
-
-		    db.setDragView(dragView.snapshot(null, null),37,37);
-		    event.consume();
-		});
-	}
     
-    private void manageTargetDnD(SquareView cell) {
-		cell.setOnDragOver(event -> {
-		    if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
-		        event.acceptTransferModes(TransferMode.MOVE);
-		    }
-		    event.consume();
-		});
-			
-		// Handle tile drop
-		cell.setOnDragDropped(event -> {
-		    Dragboard db = event.getDragboard();
-		    boolean success = false;
+	private void manageSourceDnD(Tile tile, Image image, StackPane cell) {
+	    cell.setOnDragDetected(new EventHandler<MouseEvent>() {
+	        @Override
+	        public void handle(MouseEvent event) {
+	            draggedTile = tile;
+	            draggedCell = cell;
+	            Dragboard db = cell.startDragAndDrop(TransferMode.MOVE);
+	            ClipboardContent content = new ClipboardContent();
+	            content.putString("tile");
+	            db.setContent(content);
+	            ImageView dragView = new ImageView(image);
+	            dragView.setFitWidth(95);
+	            dragView.setFitHeight(95);
+	            dragView.setPreserveRatio(true);
+	            db.setDragView(dragView.snapshot(null, null), 37, 37);
+	            event.consume();
+	        }
+	    });
+	}
 
-		    if (db.hasString() && draggedTile != null) {
-		    	try {
-		    		success = referee.playTile(cell.getPosition(), draggedTile);
-		    	} catch (OutOfBoundsException e) {
-		    		//TODO add label error maybe ?
-		    		System.out.println(e.getMessage());
-		    	}
-		    	
-		    	if (success) {
-		    	    String shapeName = draggedTile.getShape().name().toLowerCase();
-		    	    String colorName = draggedTile.getColor().name().toLowerCase();
-		    	    String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+	private void manageTargetDnD(SquareView cell) {
+	    cell.setOnDragOver(new EventHandler<DragEvent>() {
 
-		    	    Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
+	        @Override
+	        public void handle(DragEvent event) {
 
-		    	    ImageView tileView = new ImageView(tileImage);
+	            if (event.getGestureSource() != cell && event.getDragboard().hasString()) {
+	                event.acceptTransferModes(TransferMode.MOVE);
+	            }
 
-		    	    tileView.setFitWidth(65);
-		    	    tileView.setFitHeight(65);
+	            event.consume();
+	        }
+	    });
 
-		    	    cell.getChildren().add(tileView);
+	    cell.setOnDragDropped(new EventHandler<DragEvent>() {
 
-		    	    draggedCell.getChildren().clear();
-		    	    updateScoreLabel();
-		    	    updateActionsLabel();
-		    	}	        
-		    }
-		    // Event drag completion
-		    event.setDropCompleted(success);
-		    event.consume();
-		});
+	        @Override
+	        public void handle(DragEvent event) {
+
+	            Dragboard db = event.getDragboard();
+	            boolean success = false;;
+	            if (db.hasString() && draggedTile != null) {
+	                try {
+	                    success = referee.playTile(cell.getPosition(), draggedTile);
+	                } catch (OutOfBoundsException e) {
+	                    System.out.println(e.getMessage());
+	                }
+	                if (success) {
+	                    String shapeName = draggedTile.getShape().name().toLowerCase();
+	                    String colorName = draggedTile.getColor().name().toLowerCase();
+	                    String imagePath = "/images/" + shapeName + "_" + colorName + ".png";
+	                    Image tileImage = new Image(getClass().getResourceAsStream(imagePath));
+	                    ImageView tileView = new ImageView(tileImage);
+	                    tileView.setFitWidth(65);
+	                    tileView.setFitHeight(65);
+	                    cell.getChildren().add(tileView);
+	                    draggedCell.getChildren().clear();
+	                    updateScoreLabel();
+	                    updateActionsLabel();
+	                }
+	            }
+	            event.setDropCompleted(success);
+	            event.consume();
+	        }
+	    });
 	}
     
     private void playButtonSound() {
         if (buttonSound != null) {
-            buttonSound.play();
+            buttonSound.play(MusicManager.getSoundVolume());
         }
+    }
+    
+    @FXML
+    public void showSettings(ActionEvent event) throws IOException {
+        playButtonSound();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/SettingsScene.fxml"));
+        Parent root = loader.load();
+
+        Stage settingsStage = new Stage();
+        settingsStage.setTitle("Paramètres");
+        settingsStage.setScene(new Scene(root, 400, 320));
+        settingsStage.initOwner(((Node) event.getSource()).getScene().getWindow());
+        settingsStage.setResizable(false);
+        settingsStage.showAndWait();
     }
 
 	@Override

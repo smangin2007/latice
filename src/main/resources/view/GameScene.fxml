@@ -130,5 +130,6 @@
 		</VBox>
         </children>
     </VBox>
+    <Button onAction="#showSettings" styleClass="button-settings" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0"/>
     </children>
 </AnchorPane>

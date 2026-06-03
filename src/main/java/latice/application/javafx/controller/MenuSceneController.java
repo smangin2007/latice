@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import javafx.application.Platform; 
+import javafx.application.Platform;  
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -15,6 +15,8 @@ import javafx.util.Duration;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import latice.application.javafx.util.MusicManager;
+import javafx.event.EventHandler;
+import javafx.event.ActionEvent;
 
 public class MenuSceneController {
 
@@ -34,8 +36,23 @@ public class MenuSceneController {
     
     private void playButtonSound() {
         if (buttonSound != null) {
-            buttonSound.play();
+            buttonSound.play(MusicManager.getSoundVolume());
         }
+    }
+    
+    @FXML
+    public void showSettings(ActionEvent event) throws IOException {
+        playButtonSound();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/SettingsScene.fxml"));
+        Parent root = loader.load();
+
+        Stage settingsStage = new Stage();
+        settingsStage.setTitle("Paramètres");
+        settingsStage.setScene(new Scene(root, 400, 320));
+        settingsStage.initOwner(((Node) event.getSource()).getScene().getWindow());
+        settingsStage.setResizable(false);
+        settingsStage.showAndWait();
     }
 
     @FXML
@@ -62,9 +79,13 @@ public class MenuSceneController {
     @FXML
     void quitGame(ActionEvent event) {
         playButtonSound();
-
         PauseTransition pause = new PauseTransition(Duration.millis(200));
-        pause.setOnFinished(e -> Platform.exit());
+        pause.setOnFinished(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                Platform.exit();
+            }
+        });
         pause.play();
     }
 
@@ -74,7 +95,6 @@ public class MenuSceneController {
     	if (mediaPlayer != null) {
     	    mediaPlayer.stop();
     	}
-
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/view/RuleScene.fxml")
         );

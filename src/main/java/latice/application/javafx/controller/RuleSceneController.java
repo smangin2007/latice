@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import java.io.IOException;
+import java.io.IOException; 
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
+import latice.application.javafx.util.MusicManager;
 
 public class RuleSceneController {
 
@@ -24,7 +25,7 @@ public class RuleSceneController {
 
     private void playButtonSound() {
         if (buttonSound != null) {
-            buttonSound.play();
+            buttonSound.play(MusicManager.getSoundVolume());
         }
     }
     

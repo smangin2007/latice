@@ -1,6 +1,6 @@
 package latice.application.javafx.controller;
 
-import java.io.IOException;
+import java.io.IOException; 
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -17,6 +17,7 @@ import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import latice.model.Player;
 import latice.model.Referee;
+import latice.application.javafx.util.MusicManager;
 
 public class ResultScreenController {
 
@@ -42,7 +43,7 @@ public class ResultScreenController {
 
     private void playButtonSound() {
         if (buttonSound != null) {
-            buttonSound.play();
+            buttonSound.play(MusicManager.getSoundVolume());
         }
     }
     
@@ -55,6 +56,9 @@ public class ResultScreenController {
     @FXML
     void returnToMenu(ActionEvent event) throws IOException{
     	playButtonSound();
+    	
+    	MusicManager.stopGameMusic();
+    	MusicManager.playMenuMusic();
     	 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MenuScene.fxml"));
         Parent root = loader.load();
