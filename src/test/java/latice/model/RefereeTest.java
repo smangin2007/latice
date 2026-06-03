@@ -112,4 +112,19 @@ class RefereeTest {
 		
 		assertFalse(referee.playTile(new Position(4, 4), GREEN_BIRD));
 	}
+	
+	@Test 
+	void nbCycle_should_be_8_when_3_players(){
+		referee.startGame(Arrays.asList("player1","player2","player3"));
+		
+		assertEquals(8, referee.getCyclesLeft());
+	}
+	
+	@Test 
+	void nbCycle_should_be_6_when_4_players(){
+		referee.startGame(Arrays.asList("player1","player2","player3","player4"));
+		
+		assertEquals(6, referee.getCyclesLeft());
+	}
+	
 }
