@@ -67,7 +67,6 @@ public class Rack {
 				this.tiles.add(pool.drawTile());
 				return true;
 			} catch (EmptyPoolException e){
-				System.out.println(e.getMessage());
 				return false;
 			}
 			

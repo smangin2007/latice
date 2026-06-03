@@ -38,7 +38,6 @@ public class Player {
 				rack.addTile(pool.drawTile());
 				return true;
 			} catch (EmptyPoolException e){
-				System.out.println(e.getMessage());
 				return false;
 			}
 			
