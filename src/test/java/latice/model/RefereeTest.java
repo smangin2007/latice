@@ -144,4 +144,9 @@ class RefereeTest {
 		
 		assertEquals(referee.getPlayers().get(0), referee.getCurrentPlayer());
 	}
+	
+	@Test
+	void game_should_not_be_end_when_it_starts() {
+		assertFalse(referee.isGameEnd());
+	}
 }
