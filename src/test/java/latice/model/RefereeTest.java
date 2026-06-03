@@ -210,4 +210,26 @@ class RefereeTest {
 		
 		assertTrue(referee.exchangeRackOfCurrentPlayer());
 	}
+	
+	@Test
+	void player_cannot_buy_actions_without_points() {
+		assertEquals(0,referee.getCurrentPlayer().getNbPoints());
+		assertEquals(1,referee.getNbActionsLeft());
+		
+		assertFalse(referee.currentPlayerBuysAction());
+		assertEquals(1,referee.getNbActionsLeft());
+	}
+	
+	@Test
+	void player_can_buy_actions_with_2_points_or_more() {
+		referee.getCurrentPlayer().setNbPoints(4);
+		assertEquals(1,referee.getNbActionsLeft());
+		
+		assertTrue(referee.currentPlayerBuysAction());
+		assertEquals(2,referee.getNbActionsLeft());
+		
+		assertTrue(referee.currentPlayerBuysAction());
+		assertEquals(3,referee.getNbActionsLeft());
+		
+	}
 }
