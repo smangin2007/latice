@@ -48,14 +48,14 @@ class PlayerTest {
 	void drawUntillRackIsFull_should_draw_until_5_tiles_in_rack() {
 		player.drawUntillRackIsFull();
 		
-		assertEquals(5,player.getRack().getSize());
+		assertEquals(Constants.NB_MAX_TILES_RACK,player.getRack().getSize());
 	}
 	
 	@Test
 	void draw_returns_false_when_rack_is_full() {
 		player.drawUntillRackIsFull();
 		
-		assertEquals(5,player.getRack().getSize());
+		assertEquals(Constants.NB_MAX_TILES_RACK,player.getRack().getSize());
 		
 		assertFalse(player.draw());
 	}
