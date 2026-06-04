@@ -62,6 +62,10 @@ public class Player {
 		}
 	}
 	
+	public Integer getTotalTiles() {
+		return rack.getSize() + pool.getSize();
+	}
+	
 	public Integer getNbPoints() {
 		return nbPoints;
 	}
