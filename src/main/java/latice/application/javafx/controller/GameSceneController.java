@@ -167,6 +167,7 @@ public class GameSceneController implements GameView{
         updateScoreLabel();
         updateTurnsLeftLabel();
         updateActionsLabel();
+        updatePlayersBox();
         
 
         lblCurrentPlayer.setText("Joueur actuel : " + referee.getCurrentPlayer().getName());
