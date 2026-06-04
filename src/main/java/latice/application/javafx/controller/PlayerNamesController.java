@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import latice.application.javafx.util.MusicManager;
+import javafx.scene.media.AudioClip;
 
 public class PlayerNamesController {
 
@@ -24,9 +25,21 @@ public class PlayerNamesController {
     private int nbPlayers;
     private final List<TextField> nameFields = new ArrayList<>();
 
+    private AudioClip buttonSound;
+    
     @FXML
     public void initialize() {
         MusicManager.playMenuMusic();
+        buttonSound = new AudioClip(
+                getClass().getResource("/sounds/ButtonSound.wav")
+                    .toExternalForm()
+            );
+        }
+
+        private void playButtonSound() {
+            if (buttonSound != null) {
+                buttonSound.play();
+            }
     }
     
     public void setNbPlayers(int nbPlayers) {
@@ -48,6 +61,7 @@ public class PlayerNamesController {
 
     @FXML
     public void startGame(ActionEvent event) throws IOException {
+    			playButtonSound();
         List<String> playerNames = new ArrayList<>();
 
         for (int i = 0; i < nameFields.size(); i++) {
