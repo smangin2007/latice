@@ -109,7 +109,7 @@ public class GameSceneController implements GameView{
 
         for (Player player : referee.getPlayers()) {
         	Label label = new Label(
-        			player.getName() + " : " + player.getPool().getSize() + " tuiles"
+        			player.getName() + " : " + player.getTotalTiles() + " tuiles"
         		);
 
             label.getStyleClass().add("side-text");
@@ -297,6 +297,7 @@ public class GameSceneController implements GameView{
 	                    draggedCell.getChildren().clear();
 	                    updateScoreLabel();
 	                    updateActionsLabel();
+	                    updatePlayersBox();
 	                }
 	            }
 	            event.setDropCompleted(success);
